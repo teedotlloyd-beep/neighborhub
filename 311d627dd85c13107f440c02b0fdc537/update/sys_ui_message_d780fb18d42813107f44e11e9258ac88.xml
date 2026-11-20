@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_message">
+    <sys_ui_message action="INSERT_OR_UPDATE">
+        <application>Virtual Agent</application>
+        <code/>
+        <commented_message/>
+        <key>housing</key>
+        <language>en</language>
+        <message>Housing</message>
+        <sys_class_name>sys_ui_message</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 18:04:18</sys_created_on>
+        <sys_id>d780fb18d42813107f44e11e9258ac88</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>housing</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_ui_message_d780fb18d42813107f44e11e9258ac88</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 18:04:18</sys_updated_on>
+    </sys_ui_message>
+</record_update>

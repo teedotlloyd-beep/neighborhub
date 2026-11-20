@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>Community Impact - Container 1</name>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_page display_value="nh_impact_dashboard">f5974f00f06493107f449a66c6df22b3</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-09 20:29:39</sys_created_on>
+        <sys_id>f2384f80f06493107f449a66c6df227e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Community Impact - Container 1</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_container_f2384f80f06493107f449a66c6df227e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-09 20:29:39</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+</record_update>

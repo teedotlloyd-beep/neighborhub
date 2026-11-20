@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.nh-detail h1 { color: #032D42; font-size: 26px; margin: 6px 0 4px; }&#13;
+.nh-org { color: #525161; }&#13;
+.nh-chip { display: inline-block; background: #ECF2EF; color: #0A3867; border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 600; }&#13;
+.nh-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin: 16px 0 20px; }&#13;
+.nh-kv dt { color: #032D42; }&#13;
+.nh-kv dd { margin: 0; }&#13;
+@media (max-width: 600px) { .nh-kv { grid-template-columns: 1fr; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Shows a community program details and request help button</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_program_details</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - Program details</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+    var itemId = 'a5b2ab6a285013107f445dd8bfc97e65'; // Request Assistance
+    data.found = false;
+    var res = new GlideRecordSecure('x_1234_neighborhub_resource');
+    if (!res.get($sp.getParameter('sys_id'))) {
+        return;
+    }
+    data.found = true;
+    data.r = {
+        name: res.getValue('name'),
+        category: res.getDisplayValue('category'),
+        area: res.service_area.getDisplayValue(),
+        description: res.getValue('description'),
+        address: res.getValue('address'),
+        phone: res.getValue('phone'),
+        website: res.getValue('website'),
+        hours: res.getValue('hours'),
+        documents: res.getValue('documents_needed'),
+        org: res.provider.getDisplayValue(),
+        who: whoQualifies(res)
+    };
+    data.requestUrl = '?id=sc_cat_item&sys_id=' + itemId +
+        '&category=' + res.getValue('category') + '&resource=' + res.getUniqueValue();
+
+    function isOn(v) { return v == '1' || v == 'true'; }
+    function whoQualifies(r) {
+        var parts = [];
+        var min = r.getValue('minimum_age');
+        var max = r.getValue('maximum_age');
+        if (min && max) parts.push('Ages ' + min + ' to ' + max);
+        else if (min) parts.push('Age ' + min + ' and older');
+        else if (max) parts.push('Age ' + max + ' and younger');
+        if (r.getValue('income_limit')) parts.push('Household income up to $' + r.getValue('income_limit') + ' a month');
+        if (isOn(r.getValue('county_only'))) parts.push('Lives in Maple County');
+        if (isOn(r.getValue('must_live_in_service_area'))) parts.push('Lives in ' + r.service_area.getDisplayValue());
+        if (isOn(r.getValue('partner_review'))) parts.push('The organization reviews each referral');
+        return parts.length ? parts.join(' · ') : 'Open to everyone';
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-13 15:55:00</sys_created_on>
+        <sys_id>287fa69d7c6813107f44d6b93e120822</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>NH - Program details</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_287fa69d7c6813107f44d6b93e120822</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-13 15:56:56</sys_updated_on>
+        <template><![CDATA[<div class="nh-detail">
+  <p><a href="?id=nh_resources">&larr; All community resources</a></p>
+  <p ng-if="!data.found">We could not find that program.</p>
+  <div ng-if="data.found">
+    <span class="nh-chip">{{data.r.category}}</span>
+    <h1>{{data.r.name}}</h1>
+    <p class="nh-org">{{data.r.org}} · {{data.r.area}}</p>
+    <p>{{data.r.description}}</p>
+    <dl class="nh-kv">
+      <dt>Who qualifies</dt><dd>{{data.r.who}}</dd>
+      <dt>What to bring</dt><dd>{{data.r.documents || 'Nothing needed'}}</dd>
+      <dt>Phone</dt><dd><a ng-if="data.r.phone" ng-href="tel:{{data.r.phone}}">{{data.r.phone}}</a></dd>
+      <dt>Hours</dt><dd>{{data.r.hours}}</dd>
+      <dt>Address</dt><dd>{{data.r.address}}</dd>
+      <dt ng-if="data.r.website">Website</dt><dd ng-if="data.r.website"><a ng-href="{{data.r.website}}" target="_blank" rel="noopener">{{data.r.website}}</a></dd>
+    </dl>
+    <a class="btn btn-primary btn-lg" ng-href="{{data.requestUrl}}">Request help with this</a>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_applicability">
+    <sys_ux_applicability action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <api_name>x_1234_neighborhub.NH coordinators and executives</api_name>
+        <description/>
+        <name>NH coordinators and executives</name>
+        <role_names/>
+        <roles>01141b0e451813107f441667cf28e9e6,5a345f0e451813107f441667cf28e9cc</roles>
+        <sys_class_name>sys_ux_applicability</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-06 02:57:21</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6a7a3f3eac1853107f441800fdf9ea17</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH coordinators and executives</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_ux_applicability_6a7a3f3eac1853107f441800fdf9ea17</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-06 02:57:21</sys_updated_on>
+    </sys_ux_applicability>
+</record_update>

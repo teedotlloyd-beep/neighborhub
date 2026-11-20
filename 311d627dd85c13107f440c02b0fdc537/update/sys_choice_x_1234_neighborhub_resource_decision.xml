@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="decision" table="x_1234_neighborhub_resource" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>decision</element>
+            <name>x_1234_neighborhub_resource</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-04 20:30:21</sys_created_on>
+            <sys_id>d078dda2d49053107f44152a835c5242</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>decision</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_choice_x_1234_neighborhub_resource_decision</sys_update_name>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:30:21</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>decision</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>approved</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-04 20:30:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d878dda2d49053107f44152a835c5241</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:30:21</sys_updated_on>
+            <value>approved</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>decision</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>not approved</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-04 20:30:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5c78dda2d49053107f44152a835c5243</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:30:21</sys_updated_on>
+            <value>not_approved</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>decision</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>completed</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-04 20:30:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d078dda2d49053107f44152a835c5245</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:30:21</sys_updated_on>
+            <value>completed</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>decision</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>unsucessful</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-04 20:30:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5878dda2d49053107f44152a835c5246</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:30:21</sys_updated_on>
+            <value>unsucessful</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Fills in the Partner with the organization that runs the chosen program</description>
+        <field>resource</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>NH - Fill partner from resource</name>
+        <order/>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    // fill the partner from the program
+    if (newValue == '') return;
+    g_form.getReference('resource', function(res) {
+        if (res.provider) g_form.setValue('partner', res.provider);
+    });
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-16 21:57:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ce2f9752586c93107f44ba4ac5e07b54</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH - Fill partner from resource</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_client_ce2f9752586c93107f44ba4ac5e07b54</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-16 21:57:44</sys_updated_on>
+        <table>x_1234_neighborhub_referral</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

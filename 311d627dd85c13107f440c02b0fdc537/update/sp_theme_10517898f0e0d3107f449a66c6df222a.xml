@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>$sp-logo-margin-x: 		15px !default;&#13;
+$sp-tagline-color:		$text-color !default;&#13;
+$navbar-inverse-bg: 	#3a3f51 !default;&#13;
+$navbar-inverse-link-color: #bdc0c4 !default;&#13;
+$navbar-inverse-link-hover-color: #ffffff !default;&#13;
+$body-bg: 				#E0F9DC !default;&#13;
+$dropdown-link-disabled-color: #ccc;&#13;
+$sp-file-drop-zone-color: #666;&#13;
+&#13;
+   $navbar-inverse-bg: #032D42;            /* header bar background */&#13;
+   $navbar-inverse-link-color: #FFFFFF;    /* menu text */&#13;
+   $navbar-inverse-link-hover-color: #0D3B12;&#13;
+   $navbar-inverse-link-hover-bg: #A5D6A7; /* slightly darker green on hover */&#13;
+   &#13;
+$sp-agent-chat-bg: #438852;&#13;
+$sp-agent-chat-color: #FFFFFF;&#13;
+</css_variables>
+        <footer/>
+        <footer_fixed>false</footer_fixed>
+        <header display_value="Stock Header">bf5ec2f2cb10120000f8d856634c9c0c</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>NeighborHub Theme_New</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-10 04:08:47</sys_created_on>
+        <sys_id>10517898f0e0d3107f449a66c6df222a</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>NeighborHub Theme_New</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_theme_10517898f0e0d3107f449a66c6df222a</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 21:56:45</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=10517898f0e0d3107f449a66c6df222a"/>
+</record_update>

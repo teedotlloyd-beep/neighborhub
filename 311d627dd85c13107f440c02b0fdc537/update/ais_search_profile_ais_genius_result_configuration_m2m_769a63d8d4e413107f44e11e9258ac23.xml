@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile_ais_genius_result_configuration_m2m">
+    <ais_search_profile_ais_genius_result_configuration_m2m action="INSERT_OR_UPDATE">
+        <genius_result_configuration display_value="Now Assist Multi-Content Response">088c73a5430302104eaff03a5ab8f22f</genius_result_configuration>
+        <order>0</order>
+        <profile display_value="Now Assist in Virtual Agent - 2">029aef98d4e413107f44e11e9258acaf</profile>
+        <sys_class_name>ais_search_profile_ais_genius_result_configuration_m2m</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 17:38:20</sys_created_on>
+        <sys_id>769a63d8d4e413107f44e11e9258ac23</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Multi-Content Response.Now Assist in Virtual Agent - 2a99aaf98d4e413107f44e11e9258acba</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>ais_search_profile_ais_genius_result_configuration_m2m_769a63d8d4e413107f44e11e9258ac23</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 17:38:20</sys_updated_on>
+    </ais_search_profile_ais_genius_result_configuration_m2m>
+</record_update>

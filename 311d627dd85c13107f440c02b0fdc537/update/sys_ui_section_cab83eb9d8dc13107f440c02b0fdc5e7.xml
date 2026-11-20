@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="cab83eb9d8dc13107f440c02b0fdc5e7" sys_domain="global" table="x_1234_neighborhub_service_area" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>0</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:46:21</sys_created_on>
+            <sys_id>03e84b7dd85053107f440c02b0fdc5e2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_service_area" sys_domain="global" view="Default view">cab83eb9d8dc13107f440c02b0fdc5e7</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:46:21</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_1234_neighborhub_service_area</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 19:35:33</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cab83eb9d8dc13107f440c02b0fdc5e7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1234_neighborhub_service_area</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_ui_section_cab83eb9d8dc13107f440c02b0fdc5e7</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 19:35:33</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

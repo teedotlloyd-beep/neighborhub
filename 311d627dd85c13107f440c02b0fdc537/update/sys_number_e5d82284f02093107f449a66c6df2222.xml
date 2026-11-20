@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_1234_neighborhub_account_request">x_1234_neighborhub_account_request</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>ACR</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-09 18:12:29</sys_created_on>
+        <sys_id>e5d82284f02093107f449a66c6df2222</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ACR</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_number_e5d82284f02093107f449a66c6df2222</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-09 18:12:29</sys_updated_on>
+    </sys_number>
+</record_update>

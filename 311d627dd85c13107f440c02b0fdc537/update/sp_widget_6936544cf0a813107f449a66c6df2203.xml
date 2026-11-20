@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NeighborHubWidget</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // ---------- CONFIG: adjust to your instance ----------
+  var REQ = 'x_1234_neighborhub_assistance_request';
+  var REF = 'x_1234_neighborhub_referral';
+  var Q = {
+    openRequests:  'active=true',
+    awaiting:      'decision=approved^stateINpending,active^outcomeISEMPTY',
+    overdue:       'overdue=true',
+    waiting:       'decision=waiting_for_partner',
+    outcomeFilled: 'outcomeISNOTEMPTY',
+    activeOnly:    'active=true'
+  };
+  var PALETTE = ['#1f6feb','#2da44e','#d4a72c','#cf222e','#8250df','#0a7ea4','#bc4c00','#6e7781'];
+  // -----------------------------------------------------
+
+  data.allowed = gs.hasRole('x_1234_neighborhub.executive') ||
+                 gs.hasRole('x_1234_neighborhub.coordinator');
+  if (!data.allowed) return;
+
+  function count(table, query) {
+    var ga = new GlideAggregate(table);
+    if (query) ga.addEncodedQuery(query);
+    ga.addAggregate('COUNT');
+    ga.query();
+    return ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) : 0;
+  }
+
+  function groupBy(table, field, query) {
+    var rows = [], total = 0, max = 0;
+    var ga = new GlideAggregate(table);
+    if (query) ga.addEncodedQuery(query);
+    ga.addAggregate('COUNT');
+    ga.groupBy(field);
+    ga.orderByAggregate('COUNT');
+    ga.query();
+    while (ga.next()) {
+      var n = parseInt(ga.getAggregate('COUNT'), 10);
+      rows.push({ label: ga.getDisplayValue(field) || '(empty)', count: n });
+      total += n;
+      if (n > max) max = n;
+    }
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].pct = total ? Math.round(rows[i].count * 100 / total) : 0;
+      rows[i].width = max ? Math.round(rows[i].count * 100 / max) : 0;
+      rows[i].color = PALETTE[i % PALETTE.length];
+    }
+    return { rows: rows, total: total };
+  }
+
+  function donut(table, field, query) {
+    var g = groupBy(table, field, query), start = 0, stops = [];
+    for (var i = 0; i < g.rows.length; i++) {
+      var end = start + (g.total ? g.rows[i].count * 100 / g.total : 0);
+      stops.push(g.rows[i].color + ' ' + start + '% ' + end + '%');
+      start = end;
+    }
+    g.gradient = 'conic-gradient(' + (stops.length ? stops.join(',') : '#ddd 0 100%') + ')';
+    return g;
+  }
+
+  function stacked(table, f1, f2, query) {
+    var map = {}, order = [], legend = [], colorOf = {}, max = 0;
+    var ga = new GlideAggregate(table);
+    if (query) ga.addEncodedQuery(query);
+    ga.addAggregate('COUNT');
+    ga.groupBy(f1);
+    ga.groupBy(f2);
+    ga.query();
+    while (ga.next()) {
+      var p = ga.getDisplayValue(f1) || '(none)';
+      var s = ga.getDisplayValue(f2) || '(none)';
+      var n = parseInt(ga.getAggregate('COUNT'), 10);
+      if (!colorOf[s]) {
+        colorOf[s] = PALETTE[legend.length % PALETTE.length];
+        legend.push({ label: s, color: colorOf[s] });
+      }
+      if (!map[p]) { map[p] = { label: p, total: 0, parts: [] }; order.push(p); }
+      map[p].parts.push({ state: s, count: n, color: colorOf[s] });
+      map[p].total += n;
+    }
+    var rows = [];
+    for (var i = 0; i < order.length; i++) {
+      rows.push(map[order[i]]);
+      if (map[order[i]].total > max) max = map[order[i]].total;
+    }
+    for (var r = 0; r < rows.length; r++)
+      for (var k = 0; k < rows[r].parts.length; k++)
+        rows[r].parts[k].width = max ? rows[r].parts[k].count * 100 / max : 0;
+    return { rows: rows, legend: legend };
+  }
+
+  // Row 1: single scores
+  data.scores = [
+    { title: 'Open requests',                count: count(REQ, Q.openRequests) },
+    { title: 'Referrals awaiting follow-up', count: count(REF, Q.awaiting) },
+    { title: 'Overdue follow-ups',           count: count(REF, Q.overdue) },
+    { title: 'Waiting for the partner',      count: count(REF, Q.waiting) }
+  ];
+
+  // Rows 2-3: six charts
+  data.charts = [
+    { title: 'Requests by service category', type: 'bar',   g: groupBy(REQ, 'category', '') },
+    { title: 'Requests by service area',     type: 'bar',   g: groupBy(REQ, 'service_area', '') },
+    { title: 'Referral decisions',           type: 'donut', g: donut(REF, 'decision', '') },
+    { title: 'Requests by state',            type: 'bar',   g: groupBy(REQ, 'state', '') },
+    { title: 'Referral outcomes',            type: 'bar',   g: groupBy(REF, 'outcome', Q.outcomeFilled) },
+    { title: 'Requests by priority',         type: 'bar',   g: groupBy(REQ, 'priority_level', Q.activeOnly) }
+  ];
+
+  // Row 4: stacked
+  data.partners = stacked(REF, 'partner', 'state', '');
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-09 07:34:30</sys_created_on>
+        <sys_id>6936544cf0a813107f449a66c6df2203</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>NeighborHubWidget</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_6936544cf0a813107f449a66c6df2203</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-09 07:42:50</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+</div>]]></template>
+    </sp_widget>
+</record_update>

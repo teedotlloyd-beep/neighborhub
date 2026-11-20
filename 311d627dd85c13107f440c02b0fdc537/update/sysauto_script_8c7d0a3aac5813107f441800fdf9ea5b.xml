@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>NH - Flag overdue referrals and stale requests</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="Thomas Pfister">bcbe27fcb9d413107f44166c8f8c2fc6</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start>2026-11-05 19:00:24</run_start>
+        <run_time>1970-01-01 01:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[// Scheduled Script Execution: NH - Flag overdue referrals and stale requests
+// Run: Daily at 01:00:00. Make it while the app picker says NeighborHub.
+// 1. Approved, active referrals whose follow-up date has passed with no
+//    outcome get Overdue = true, and we fire an event so the coordinator
+//    gets an email.
+// 2. Open requests nobody has touched for 7 days get Stale = true.
+// Business rule 4 clears Overdue when an outcome is recorded.
+// Business rule 1 clears Stale when someone updates the request.
+(function() {
+    var STALE_DAYS = 7;
+    var EVENT_NAME = 'x_1234_neighborhub.referral.overdue';
+
+    // ---- 1. overdue referrals ----
+    var overdueCount = 0;
+    var ref = new GlideRecord('x_1234_neighborhub_referral');
+    ref.addEncodedQuery('follow_up_date<javascript:gs.beginningOfToday()');
+    ref.addNullQuery('outcome');
+    ref.addQuery('decision', 'approved');
+    ref.addQuery('state', '2'); // Active
+    ref.addQuery('overdue', false); // not flagged yet
+  
+    ref.query();
+   
+    while (ref.next()) {
+        ref.setValue('overdue', true);
+        ref.work_notes = 'Follow-up date ' + ref.getDisplayValue('follow_up_date') +
+            ' has passed and no outcome is recorded. Marked overdue by the nightly job.';
+        ref.update();
+        // parm1 = request number, parm2 = follow-up date (the email uses both)
+        gs.eventQueue(EVENT_NAME, ref, ref.request.getDisplayValue(), ref.getDisplayValue('follow_up_date'));
+        overdueCount++;
+    }
+
+    // ---- 2. stale requests ----
+    var cutoff = new GlideDateTime();
+    cutoff.addDaysUTC(-STALE_DAYS);
+    var staleCount = 0;
+    var req = new GlideRecord('x_1234_neighborhub_assistance_request');
+    req.addActiveQuery();
+    req.addQuery('stale', false);
+    req.addQuery('sys_updated_on', '<', cutoff.getValue());
+    req.query();
+    while (req.next()) {
+        req.setValue('stale', true);
+        req.autoSysFields(false); // keep the real Updated date for reports
+        req.update();
+        staleCount++;
+    }
+
+    gs.info('NH nightly job: ' + overdueCount + ' referral(s) marked overdue, ' +
+        staleCount + ' request(s) marked stale.');
+})();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-05 19:01:57</sys_created_on>
+        <sys_id>8c7d0a3aac5813107f441800fdf9ea5b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>NH - Flag overdue referrals and stale requests</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sysauto_script_8c7d0a3aac5813107f441800fdf9ea5b</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-07 01:23:34</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

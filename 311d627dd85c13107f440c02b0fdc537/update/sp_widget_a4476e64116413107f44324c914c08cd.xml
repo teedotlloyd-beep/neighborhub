@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};// NH - Home · Client controller (ID: nh_home)
+// The 9 illustrated icons from the NeighborHub prototype, as inline SVG (64 x 64).
+api.controller = function($sce, $location, $scope, $window) {
+  var c = this;
+
+  var STROKE = 'stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+  var ICONS = {
+    help: '<path d="M32 33c-9-6-14-10-14-16a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 6-5 10-14 16z" fill="#E5533D" ' + STROKE + '/><path d="M4 40h8v18H4z" fill="#0A3867" ' + STROKE + '/><path d="M12 42c5-1 9 0 13 3h9a3.5 3.5 0 0 1 0 7H24" fill="#F2C9A0" ' + STROKE + '/><path d="M12 56h22c4 0 7-2 10-4l12-8a3.6 3.6 0 0 0-4.5-5.6L40 45" fill="#F2C9A0" ' + STROKE + '/>',
+    briefcase: '<path d="M24 20v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" fill="none" ' + STROKE + '/><rect x="8" y="20" width="48" height="32" rx="5" fill="#9A6332" ' + STROKE + '/><path d="M8 33h48" ' + STROKE + '/><rect x="27" y="29" width="10" height="8" rx="2" fill="#F8A919" ' + STROKE + '/>',
+    grocery: '<rect x="17" y="9" width="10" height="20" rx="5" transform="rotate(-14 22 19)" fill="#F1C27D" ' + STROKE + '/><path d="M36 30l5-19 3.5 1-3 19z" fill="#F8A919" ' + STROKE + '/><path d="M41 11l-2-5M43 11l3-5" stroke="#36B34E" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="24" r="6" fill="#E5533D" ' + STROKE + '/><path d="M13 27h38l-4 29H17z" fill="#D9A066" ' + STROKE + '/><path d="M13 27h38v5H13z" fill="#C48A50" ' + STROKE + '/>',
+    house: '<rect x="15" y="29" width="34" height="27" fill="#0784DD" ' + STROKE + '/><path d="M8 32 32 11l24 21z" fill="#E5533D" ' + STROKE + '/><rect x="28" y="40" width="9" height="16" fill="#FFFFFF" ' + STROKE + '/><rect x="18" y="35" width="7" height="7" fill="#FFF3C4" ' + STROKE + '/><rect x="40" y="35" width="6" height="6" fill="#FFF3C4" ' + STROKE + '/><rect x="41" y="13" width="6" height="10" fill="#9AA7B8" ' + STROKE + '/>',
+    bus: '<rect x="12" y="8" width="40" height="44" rx="7" fill="#F8A919" ' + STROKE + '/><rect x="17" y="15" width="30" height="15" rx="2" fill="#BFE3FA" ' + STROKE + '/><rect x="25" y="10" width="14" height="3" rx="1" fill="#0F2A4F"/><circle cx="20" cy="39" r="3" fill="#FFFFFF" ' + STROKE + '/><circle cx="44" cy="39" r="3" fill="#FFFFFF" ' + STROKE + '/><path d="M16 46h32" ' + STROKE + '/><rect x="16" y="52" width="7" height="6" rx="1.5" fill="#0F2A4F"/><rect x="41" y="52" width="7" height="6" rx="1.5" fill="#0F2A4F"/>',
+    map: '<path d="M6 17l15-6 16 6 15-6v36l-15 6-16-6-15 6z" fill="#E4F5E8" ' + STROKE + '/><path d="M21 11v36M37 17v36" ' + STROKE + ' fill="none"/><path d="M22 22a7 7 0 0 1 14 0c0 6-7 12-7 12s-7-6-7-12z" fill="#E5533D" ' + STROKE + '/><circle cx="29" cy="22" r="2.4" fill="#FFFFFF"/><circle cx="45" cy="44" r="8" fill="#FFFFFF" stroke="#0F2A4F" stroke-width="3.5"/><path d="M51 50l7 7" stroke="#0F2A4F" stroke-width="5" stroke-linecap="round"/>',
+    clipboard: '<rect x="13" y="10" width="38" height="47" rx="4" fill="#C48A50" ' + STROKE + '/><rect x="18" y="16" width="28" height="36" fill="#FFFFFF" ' + STROKE + '/><rect x="25" y="7" width="14" height="7" rx="2" fill="#9AA7B8" ' + STROKE + '/><path d="M22 25l3 3 5-6M22 36l3 3 5-6" stroke="#36B34E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 26h8M34 37h8M22 46h20" stroke="#9AA7B8" stroke-width="2.5" stroke-linecap="round"/>',
+    alarm: '<circle cx="17" cy="15" r="7" fill="#F8A919" ' + STROKE + '/><circle cx="47" cy="15" r="7" fill="#F8A919" ' + STROKE + '/><path d="M19 54l-4 5M45 54l4 5" ' + STROKE + '/><circle cx="32" cy="35" r="20" fill="#E5533D" ' + STROKE + '/><circle cx="32" cy="35" r="14" fill="#FFFFFF" ' + STROKE + '/><path d="M32 35V25M32 35l7 4" stroke="#0F2A4F" stroke-width="3" stroke-linecap="round"/>',
+    chat: '<path d="M8 14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H20l-8 7v-7.5A6 6 0 0 1 8 28z" fill="#0784DD" ' + STROKE + '/><circle cx="18" cy="21" r="2.4" fill="#FFFFFF"/><circle cx="26" cy="21" r="2.4" fill="#FFFFFF"/><circle cx="34" cy="21" r="2.4" fill="#FFFFFF"/><path d="M26 34a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-2v7l-8-7H31a5 5 0 0 1-5-5z" fill="#36B34E" ' + STROKE + '/><path d="M33 38h18M33 44h12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+
+  // Wrap each icon in an <svg> once and mark it safe for ng-bind-html
+  c.icons = {};
+  Object.keys(ICONS).forEach(function(k) {
+    c.icons[k] = $sce.trustAsHtml(
+      '<svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + ICONS[k] + '</svg>');
+  });
+
+  // Grid / list toggle
+  c.view = 'grid';
+
+  // Ask bar: searches the Community Resources page (?id=nh_resources&q=...)
+  c.q = '';
+  c.chips = [
+    { label: 'I need food',    q: 'food' },
+    { label: 'Help with rent', q: 'rent' },
+    { label: 'Find a job',     q: 'job' },
+    { label: 'Get a ride',     q: 'ride' }
+  ];
+  c.go = function(q) {
+    q = (q || '').trim();
+    if (q) $location.search({ id: 'nh_resources', q: q });
+  };
+
+  // Optional voice input (Chrome and Edge)
+  var SR = $window.SpeechRecognition || $window.webkitSpeechRecognition;
+  c.canListen = !!SR;
+  c.listening = false;
+  c.listen = function() {
+    if (!SR || c.listening) return;
+    var rec = new SR();
+    rec.lang = 'en-US';
+    rec.onresult = function(e) {
+      $scope.$apply(function() { c.q = e.results[0][0].transcript; c.listening = false; c.go(c.q); });
+    };
+    rec.onerror = rec.onend = function() { $scope.$apply(function() { c.listening = false; }); };
+    c.listening = true;
+    rec.start();
+  };
+
+  // Sidebar: Service Categories starts open
+  c.catsOpen = true;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget: NH - Home (ID: nh_home) CSS — prototype look */&#13;
+.nh-home { display: block; }&#13;
+.nh-content { min-width: 0; }&#13;
+&#13;
+/* Sidebar */&#13;
+.nh-side { background: #032D42; color: #E6F0EC; border-radius: 6px; padding: 6px 0 10px; box-shadow: 0 2px 8px rgba(10, 30, 60, .18); }&#13;
+.nh-side-h { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9DC3B5; padding: 14px 20px 6px; font-weight: 700; }&#13;
+.nh-side-list { list-style: none; margin: 0; padding: 0 0 6px; }&#13;
+.nh-side-list a, .nh-side-group {&#13;
+  width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 0;&#13;
+  border-left: 4px solid transparent; color: #E6F0EC; padding: 9px 16px; text-align: left; font-size: 15px; text-decoration: none;&#13;
+}&#13;
+.nh-side-list a:hover, .nh-side-list a:focus, .nh-side-group:hover { background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; }&#13;
+.nh-side-list a.on { background: rgba(98, 216, 78, .16); border-left-color: #62D84E; font-weight: 700; color: #fff; }&#13;
+.nh-sub a { padding-left: 42px; font-size: 14px; }&#13;
+.nh-cnt { margin-left: auto; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 600; }&#13;
+.nh-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }&#13;
+.nh-exp { width: 15px; height: 15px; border: 1.5px solid currentColor; border-radius: 2px; display: inline-grid; place-items: center; font-size: 12px; line-height: 1; flex: none; }&#13;
+&#13;
+/* Banner */&#13;
+.nh-hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;&#13;
+  background: linear-gradient(120deg, #032D42 0%, #0B4F4A 55%, #1F8A4C 100%); color: #fff;&#13;
+  border-radius: 6px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(10, 30, 60, .18); }&#13;
+.nh-hero h1 { color: #fff; font-size: 30px; font-weight: 600; margin: 0 0 8px; }&#13;
+.nh-hero p { color: #DDF3E2; margin: 0; max-width: 60ch; font-size: 16px; }&#13;
+.nh-stats { display: flex; gap: 12px; flex-wrap: wrap; }&#13;
+.nh-stats div { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); border-radius: 6px; padding: 10px 16px; min-width: 110px; }&#13;
+.nh-stats strong { display: block; font-size: 26px; line-height: 1.1; }&#13;
+.nh-stats span { font-size: 13px; color: #DDF3E2; }&#13;
+&#13;
+/* Ask bar */&#13;
+.nh-box { background: #fff; border: 1px solid #D6D9DE; border-radius: 3px; box-shadow: 0 1px 3px rgba(20, 30, 45, .12); margin-bottom: 20px; }&#13;
+.nh-box-h { background: #E5F3E9; padding: 14px 20px; border-bottom: 1px solid #D6D9DE; font-size: 18px; font-weight: 600; color: #1B2330; }&#13;
+.nh-ask { padding: 16px 24px 18px; display: flex; flex-direction: column; gap: 12px; }&#13;
+.nh-ask-form { display: flex; gap: 10px; align-items: center; }&#13;
+.nh-ask-form .form-control { flex: 1; min-width: 0; height: 46px; font-size: 16px; }&#13;
+.nh-mic { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #B9BEC6; background: #fff; color: #17703D; display: grid; place-items: center; }&#13;
+.nh-mic[disabled] { opacity: .45; }&#13;
+.nh-mic.live { background: #B3261E; border-color: #B3261E; color: #fff; }&#13;
+.nh-ask-btn { background: #62D84E; color: #032D42; font-weight: 600; border: 0; padding: 10px 18px; }&#13;
+.nh-chips { display: flex; gap: 8px; flex-wrap: wrap; }&#13;
+.nh-chip { border: 1px solid #17703D; color: #17703D; background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 15px; }&#13;
+.nh-chip:hover { background: #F2F8F4; }&#13;
+&#13;
+/* Can We Help You? */&#13;
+.nh-main { background: #fff; border: 1px solid #D6D9DE; border-top: 4px solid #62D84E; border-radius: 3px; box-shadow: 0 1px 3px rgba(20, 30, 45, .12); padding: 26px 32px 30px; }&#13;
+.nh-mainhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }&#13;
+.nh-mainhead h2 { margin: 0; font-size: 22px; font-weight: 500; color: #1B2330; }&#13;
+.nh-mainhead p { margin: 12px 0 0; font-size: 16px; }&#13;
+.nh-toggle { display: flex; align-items: center; gap: 12px; }&#13;
+.nh-toggle button { background: none; border: 2px solid transparent; border-radius: 3px; padding: 6px; color: #2B2F36; display: grid; place-items: center; }&#13;
+.nh-toggle button[aria-pressed="true"] { border-color: #17703D; color: #17703D; }&#13;
+.nh-sep { width: 2px; height: 24px; background: #2B2F36; }&#13;
+&#13;
+.nh-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }&#13;
+.nh-tiles.list { grid-template-columns: 1fr; }&#13;
+.nh-tile { border: 1px solid #D6D9DE; border-top-width: 4px; background: #fff; display: flex; flex-direction: column; min-width: 0; }&#13;
+.nh-tb { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }&#13;
+.nh-tt { font-size: 21px; line-height: 1.25; color: #17703D; text-decoration: underline; text-underline-offset: 3px; }&#13;
+.nh-tt:hover, .nh-tt:focus { color: #0F5530; }&#13;
+.nh-tm { display: flex; gap: 16px; align-items: flex-start; }&#13;
+.nh-tm p { margin: 0; font-size: 16px; line-height: 1.5; color: #2B2F36; }&#13;
+.nh-ic { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; flex: none; }&#13;
+.nh-tf { border-top: 1px solid #D6D9DE; padding: 14px 20px; font-size: 16px; color: #2B2F36; background: #F3F8F5; text-decoration: none; }&#13;
+.nh-tf:hover, .nh-tf:focus { background: #E9F2EC; color: #17703D; text-decoration: none; }&#13;
+.nh-tiles.list .nh-tile { flex-direction: row; }&#13;
+.nh-tiles.list .nh-tf { border-top: 0; border-left: 1px solid #D6D9DE; white-space: nowrap; display: flex; align-items: center; }&#13;
+.nh-tiles.list .nh-ic { width: 60px; height: 60px; }&#13;
+.nh-tiles.list .nh-ic svg { width: 44px; height: 44px; }&#13;
+.nh-showing { text-align: center; margin: 30px 0 0; font-size: 16px; }&#13;
+.nh-211 { margin-top: 24px; color: #525161; }&#13;
+&#13;
+/* Phone and tablet widths */&#13;
+@media (max-width: 1100px) { .nh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }&#13;
+@media (max-width: 900px)  { .nh-home { grid-template-columns: 1fr; } }&#13;
+@media (max-width: 600px)  { .nh-tiles { grid-template-columns: 1fr; } .nh-main { padding: 18px; }&#13;
+                             .nh-tiles.list .nh-tile { flex-direction: column; }&#13;
+                             .nh-tiles.list .nh-tf { border-left: 0; border-top: 1px solid #D6D9DE; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_home2</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH-Home2</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - Home (ID: nh_home) Server script
+// Reconciled Build Guide T16 version, restyled to match the prototype home page.
+(function () {
+  // If the lookup below cannot find the form, paste the Request Assistance sys_id here.
+  var REQUEST_ITEM_SYS_ID = '';
+  // Set to true once the chat assistant (stretch goal T20) exists on page nh_chat.
+  var SHOW_ASSISTANT = false;
+  var RESOURCE = 'x_1234_neighborhub_resource';
+  var PARTNER = 'x_1234_neighborhub_partner';
+
+  var itemId = REQUEST_ITEM_SYS_ID;
+  if (!itemId) {
+    var item = new GlideRecord('sc_cat_item');
+    if (item.get('name', 'Request Assistance')) {
+      itemId = item.getUniqueValue();
+    }
+  }
+  data.formUrl = '?id=sc_cat_item&sys_id=' + itemId;
+  data.showAssistant = SHOW_ASSISTANT;
+
+  // Greeting with the resident's first name
+  var first = gs.getUser().getFirstName();
+  data.title = first ? 'Hi ' + first + ', how can we help today?' : 'How can we help you today?';
+
+  // Numbers for the banner
+  data.programs = countOf(RESOURCE, 'active=true');
+  data.partners = countOf(PARTNER, 'active=true');
+
+  // Categories with how many active programs each has (sidebar counts)
+  data.categories = [
+    { value: 'job_placement',  label: 'Job placement',      dot: '#0784DD' },
+    { value: 'food',           label: 'Food assistance',    dot: '#36B34E' },
+    { value: 'housing',        label: 'Housing assistance', dot: '#3D9BFF' },
+    { value: 'transportation', label: 'Transportation',     dot: '#F8A919' }
+  ];
+  for (var i = 0; i < data.categories.length; i++) {
+    data.categories[i].count = countOf(RESOURCE, 'active=true^category=' + data.categories[i].value);
+  }
+
+  // The prototype's "Can We Help You?" tiles. icon = key in the client controller's ICONS.
+  // tint = icon circle color, edge = card top border color.
+  data.tiles = [
+    { title: 'Request Assistance', icon: 'help', tint: '#EAF1FA', edge: '#0A3867', url: data.formUrl,
+      text: 'Get connected to help with job placement, food, housing or transportation.' },
+    { title: 'Job Placement Help', icon: 'briefcase', tint: '#E2F0FB', edge: '#0784DD', url: data.formUrl + '&category=job_placement',
+      text: 'Workshops, resume coaching, placement programs and paid pre-apprenticeships.' },
+    { title: 'Food Assistance', icon: 'grocery', tint: '#E4F5E8', edge: '#36B34E', url: data.formUrl + '&category=food',
+      text: 'Food banks, pantries, community meals and weekend meal bags for kids.' },
+    { title: 'Housing Assistance', icon: 'house', tint: '#E3E9F2', edge: '#0A3867', url: data.formUrl + '&category=housing',
+      text: 'Emergency rent help, short-term shelter and housing counseling.' },
+    { title: 'Transportation Help', icon: 'bus', tint: '#FEF2D8', edge: '#F8A919', url: data.formUrl + '&category=transportation',
+      text: 'Bus passes, rides to work and appointments, car repair help.' },
+    { title: 'Find a Community Resource', icon: 'map', tint: '#EAF1FA', edge: '#0A3867', url: '?id=nh_resources',
+      text: 'Browse ' + data.programs + ' programs by category and service area.' },
+    { title: 'Track My Requests', icon: 'clipboard', tint: '#EAF1FA', edge: '#0A3867', url: '?id=nh_my_requests',
+      text: 'See the status of your requests and every referral decision.' },
+    { title: 'I Need Help Today', icon: 'alarm', tint: '#FEF2D8', edge: '#F8A919', url: data.formUrl + '&how_soon=today',
+      text: 'Urgent need? We route it to a coordinator as Urgent.' }
+  ];
+  if (SHOW_ASSISTANT) {
+    data.tiles.push({ title: 'Talk to the NeighborHub Assistant', icon: 'chat', tint: '#EAF1FA', edge: '#0A3867', url: '?id=nh_chat',
+      text: 'Quick answers about how NeighborHub works.' });
+  }
+
+  function countOf(table, query) {
+    var ga = new GlideAggregate(table);
+    ga.addEncodedQuery(query);
+    ga.addAggregate('COUNT');
+    ga.query();
+    return ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) : 0;
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>Reena.Rani</sys_created_by>
+        <sys_created_on>2026-11-11 07:24:14</sys_created_on>
+        <sys_id>a4476e64116413107f44324c914c08cd</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>NH-Home2</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_a4476e64116413107f44324c914c08cd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-13 02:40:49</sys_updated_on>
+        <template><![CDATA[<!-- Widget: NH - Home (ID: nh_home) HTML template -->
+<div class="nh-home">
+<!-- Left: categories sidebar (prototype left navigation) -->
+  
+  
+
+  <div class="nh-content">
+    <!-- Banner with counts -->
+    <section class="nh-hero">
+      <div>
+        <h1>{{data.title}}</h1>
+        <p>Ask for help once. A NeighborHub coordinator connects you with the right local organization and follows up until you're set.</p>
+      </div>
+      <div class="nh-stats">
+        <div><strong>{{data.programs}}</strong><span>local programs</span></div>
+        <div><strong>{{data.partners}}</strong><span>partner organizations</span></div>
+        <div><strong>2 days</strong><span>typical response</span></div>
+      </div>
+    </section>
+
+    <!-- Ask bar (searches Community Resources until the T20 assistant exists) -->
+    <section class="nh-box">
+      <div class="nh-box-h">Ask the NeighborHub Assistant</div>
+      <div class="nh-ask">
+        <form class="nh-ask-form" ng-submit="c.go(c.q)" role="search">
+          <input class="form-control" type="text" ng-model="c.q"
+                 placeholder="Try: where can I get food near Riverbend?" aria-label="Your question">
+          <button type="button" class="nh-mic" ng-class="{'live': c.listening}" ng-click="c.listen()"
+                  ng-disabled="!c.canListen" aria-label="Speak your question">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          </button>
+          <button type="submit" class="btn nh-ask-btn">Ask</button>
+        </form>
+        <div class="nh-chips">
+          <button type="button" class="nh-chip" ng-repeat="chip in c.chips" ng-click="c.go(chip.q)">{{chip.label}}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Can We Help You? tiles with the prototype icons -->
+    <section class="nh-main">
+      <div class="nh-mainhead">
+        <div>
+          <h2>Can We Help You?</h2>
+          <p>Local help. One place. Ask for help once and we connect you with the right organization.</p>
+        </div>
+        <div class="nh-toggle" role="group" aria-label="Layout">
+          <button type="button" ng-click="c.view='grid'" aria-pressed="{{c.view=='grid'}}" aria-label="Grid view">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5"></rect><rect x="9.5" y="3" width="5" height="5"></rect><rect x="16" y="3" width="5" height="5"></rect><rect x="3" y="9.5" width="5" height="5"></rect><rect x="9.5" y="9.5" width="5" height="5"></rect><rect x="16" y="9.5" width="5" height="5"></rect><rect x="3" y="16" width="5" height="5"></rect><rect x="9.5" y="16" width="5" height="5"></rect><rect x="16" y="16" width="5" height="5"></rect></svg>
+          </button>
+          <span class="nh-sep" aria-hidden="true"></span>
+          <button type="button" ng-click="c.view='list'" aria-pressed="{{c.view=='list'}}" aria-label="List view">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="nh-tiles" ng-class="{'list': c.view=='list'}">
+        <article class="nh-tile" ng-repeat="t in data.tiles" ng-style="{'border-top-color': t.edge}">
+          <div class="nh-tb">
+            <a class="nh-tt" ng-href="{{t.url}}">{{t.title}}</a>
+            <div class="nh-tm">
+              <span class="nh-ic" ng-style="{'background': t.tint}" ng-bind-html="c.icons[t.icon]"></span>
+              <p>{{t.text}}</p>
+            </div>
+          </div>
+          <a class="nh-tf" ng-href="{{t.url}}" aria-label="View details: {{t.title}}">View Details</a>
+        </article>
+      </div>
+      <p class="nh-showing">Showing {{data.tiles.length}} items</p>
+    </section>
+
+    <p class="nh-211">Need help right now? Call 211.</p>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

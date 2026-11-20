@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="7ac588aed49013107f44152a835c52c0" sys_domain="global" table="x_1234_neighborhub_nh_resources" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>03c588aed49013107f44152a835c52c6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_name</element>
+            <position>1</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>07c588aed49013107f44152a835c52c7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_min_age</element>
+            <position>2</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>0fc588aed49013107f44152a835c52c7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_phone</element>
+            <position>3</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>07c588aed49013107f44152a835c52c8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_partner_review</element>
+            <position>4</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>0fc588aed49013107f44152a835c52c8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_county_resident</element>
+            <position>5</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>47c5c8aed49013107f44152a835c5220</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_service_area</element>
+            <position>6</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>4fc5c8aed49013107f44152a835c5220</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_documents</element>
+            <position>7</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:17</sys_created_on>
+            <sys_id>57c5c8aed49013107f44152a835c5221</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:17</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_category</element>
+            <position>8</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>5fc5c8aed49013107f44152a835c5221</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>9</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>57c5c8aed49013107f44152a835c5222</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_email</element>
+            <position>10</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>1fc5c8aed49013107f44152a835c5222</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_verified_date</element>
+            <position>11</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>d3c5c8aed49013107f44152a835c5223</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_provider</element>
+            <position>12</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>9bc5c8aed49013107f44152a835c5223</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_income_limit</element>
+            <position>13</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>53c5c8aed49013107f44152a835c5224</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_hours</element>
+            <position>14</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>1bc5c8aed49013107f44152a835c5224</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_in_service_area</element>
+            <position>15</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>dfc5c8aed49013107f44152a835c5224</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_active</element>
+            <position>16</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>97c5c8aed49013107f44152a835c5225</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>17</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>5fc5c8aed49013107f44152a835c5225</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_eligibility_notes</element>
+            <position>18</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>17c5c8aed49013107f44152a835c5226</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>19</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>dbc5c8aed49013107f44152a835c5226</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_website</element>
+            <position>20</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>93c5c8aed49013107f44152a835c5227</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>21</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>5bc5c8aed49013107f44152a835c5227</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_eligibility_category</element>
+            <position>22</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>13c5c8aed49013107f44152a835c5228</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>23</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>d7c5c8aed49013107f44152a835c5228</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_description</element>
+            <position>24</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>9fc5c8aed49013107f44152a835c5228</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>25</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>57c5c8aed49013107f44152a835c5229</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_address</element>
+            <position>26</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>1fc5c8aed49013107f44152a835c5229</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_req_max_age</element>
+            <position>27</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>d3c5c8aed49013107f44152a835c522a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>28</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>9bc5c8aed49013107f44152a835c522a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>u_resource_code</element>
+            <position>29</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>53c5c8aed49013107f44152a835c522b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>30</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:18</sys_created_on>
+            <sys_id>1bc5c8aed49013107f44152a835c522b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_nh_resources" sys_domain="global" view="Default view">7ac588aed49013107f44152a835c52c0</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:18</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_1234_neighborhub_nh_resources</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 14:29:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7ac588aed49013107f44152a835c52c0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1234_neighborhub_nh_resources</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_ui_section_7ac588aed49013107f44152a835c52c0</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 14:29:16</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

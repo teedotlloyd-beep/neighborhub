@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.open = false;
+  c.i = 0;
+
+  // our tour steps, change the words here if you want
+  c.steps = [
+    { icon: 'fa-home', title: 'Welcome to NeighborHub',
+      text: 'Local help. One place. We connect Maple County residents to help with food, jobs, housing, and rides.' },
+    { icon: 'fa-user-plus', title: 'Sign in or create an account',
+      text: 'You need a free account to ask for help. It keeps your information private and lets you track your requests.' },
+    { icon: 'fa-life-ring', title: 'Request Assistance',
+      text: 'Pick the kind of help you need and answer a few short questions. It takes about 3 minutes.' },
+    { icon: 'fa-list-alt', title: 'My Requests',
+      text: 'See where your request is any time. We will also contact you by email, phone, or text.' },
+    { icon: 'fa-book', title: 'Community Resources and Resident Help',
+      text: 'Browse local programs and read short how-to articles whenever you have a question.' },
+    { icon: 'fa-map-signs', title: 'More tours inside',
+      text: 'After you sign in, click Tours at the top of any page for a step-by-step walk-through of that page.' }
+  ];
+
+  c.start = function() { c.i = 0; c.open = true; };
+  c.next = function() { if (c.i < c.steps.length - 1) c.i++; };
+  c.back = function() { if (c.i > 0) c.i--; };
+  c.close = function() { c.open = false; };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.nh-tour { max-width: 420px; margin: 16px auto; text-align: center; }&#13;
+.nh-tour-open { background: #36B34E; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-weight: 600; }&#13;
+.nh-tour-open:hover, .nh-tour-open:focus { background: #1F8A4C; color: #fff; }&#13;
+.nh-tour-card { background: #fff; border: 2px solid #0784DD; border-radius: 10px; padding: 16px 20px; box-shadow: 0 4px 14px rgba(3,45,66,0.15); }&#13;
+.nh-tour-top { display: flex; justify-content: space-between; align-items: center; color: #5a6470; font-size: 13px; }&#13;
+.nh-tour-x { background: none; border: 0; font-size: 24px; line-height: 1; color: #032D42; }&#13;
+.nh-tour-icon { font-size: 40px; color: #0784DD; margin: 8px 0; }&#13;
+.nh-tour-card h3 { color: #032D42; margin: 6px 0; font-size: 20px; }&#13;
+.nh-tour-card p { color: #2B2F36; font-size: 15px; min-height: 66px; }&#13;
+.nh-tour-dots span { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #c9d6df; }&#13;
+.nh-tour-dots span.on { background: #F8A919; }&#13;
+.nh-tour-btns { display: flex; justify-content: space-between; margin-top: 12px; }&#13;
+.nh-tour-btns .btn-primary { background: #0784DD; border-color: #0784DD; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh-welcome-tour</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - Welcome Tour</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-12 21:43:12</sys_created_on>
+        <sys_id>9615bec918ac13107f446cd0eb5c5703</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH - Welcome Tour</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_9615bec918ac13107f446cd0eb5c5703</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-12 21:43:12</sys_updated_on>
+        <template><![CDATA[<div class="nh-tour">
+  <button type="button" class="btn nh-tour-open" ng-if="!c.open" ng-click="c.start()">
+    <i class="fa fa-map-signs"></i> New here? Take a quick tour
+  </button>
+  <div class="nh-tour-card" ng-if="c.open" role="dialog" aria-label="NeighborHub tour">
+    <div class="nh-tour-top">
+      <span>Step {{c.i + 1}} of {{c.steps.length}}</span>
+      <button type="button" class="nh-tour-x" ng-click="c.close()" aria-label="Close tour">&times;</button>
+    </div>
+    <div class="nh-tour-icon"><i class="fa {{c.steps[c.i].icon}}"></i></div>
+    <h3>{{c.steps[c.i].title}}</h3>
+    <p>{{c.steps[c.i].text}}</p>
+    <div class="nh-tour-dots"><span ng-repeat="s in c.steps" ng-class="{on: $index == c.i}"></span></div>
+    <div class="nh-tour-btns">
+      <button type="button" class="btn btn-default" ng-click="c.back()" ng-disabled="c.i == 0">Back</button>
+      <button type="button" class="btn btn-primary" ng-if="c.i < c.steps.length - 1" ng-click="c.next()">Next</button>
+      <button type="button" class="btn btn-primary" ng-if="c.i == c.steps.length - 1" ng-click="c.close()">Got it, let me sign in</button>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

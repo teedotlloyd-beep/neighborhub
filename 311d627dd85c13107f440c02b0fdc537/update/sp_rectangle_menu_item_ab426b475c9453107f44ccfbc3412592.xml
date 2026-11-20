@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_rectangle_menu_item">
+    <sp_rectangle_menu_item action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <color>default</color>
+        <condition/>
+        <display_1/>
+        <display_2/>
+        <display_date/>
+        <filter/>
+        <glyph>empty</glyph>
+        <hint/>
+        <kb_article/>
+        <kb_category/>
+        <kb_topic/>
+        <label>Request Assistance</label>
+        <order>300</order>
+        <record_script/>
+        <sc_cat_item/>
+        <sc_category/>
+        <short_description/>
+        <sp_page display_value="nh_request_help">331c4314d4e013107f44e11e9258acee</sp_page>
+        <sp_rectangle_menu display_value="NeighborHub Menu">4f6023435c9453107f44ccfbc34125cc</sp_rectangle_menu>
+        <sp_rectangle_menu_item/>
+        <sys_class_name>sp_rectangle_menu_item</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-06 19:52:33</sys_created_on>
+        <sys_id>ab426b475c9453107f44ccfbc3412592</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Request Assistance</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_rectangle_menu_item_ab426b475c9453107f44ccfbc3412592</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-13 20:09:09</sys_updated_on>
+        <table/>
+        <type>url</type>
+        <url>/nh?id=sc_cat_item&amp;sys_id=a5b2ab6a285013107f445dd8bfc97e65</url>
+        <url_target/>
+    </sp_rectangle_menu_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=ab426b475c9453107f44ccfbc3412592"/>
+</record_update>

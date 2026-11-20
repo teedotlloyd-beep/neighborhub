@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_css">
+    <sp_css action="INSERT_OR_UPDATE">
+        <css>/* NeighborHub: same font and navigation style on every portal page */&#13;
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap');&#13;
+&#13;
+body, .navbar, header, .sp-page-root {&#13;
+  font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;&#13;
+}&#13;
+&#13;
+/* Header menu links: the same size and weight on every page */&#13;
+.navbar .navbar-nav &gt; li &gt; a,&#13;
+header .navbar-nav &gt; li &gt; a {&#13;
+  font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;&#13;
+  font-size: 17px;&#13;
+  font-weight: 400;&#13;
+  letter-spacing: 0;&#13;
+}</css>
+        <name>NH Fonts and Navigations</name>
+        <sys_class_name>sp_css</sys_class_name>
+        <sys_created_by>Reena.Rani</sys_created_by>
+        <sys_created_on>2026-11-16 03:13:58</sys_created_on>
+        <sys_id>2efddb8a582413107f44ba4ac5e07bb3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH Fonts and Navigations</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_css_2efddb8a582413107f44ba4ac5e07bb3</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-16 03:13:58</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_css>
+</record_update>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+    <sys_user_role_contains action="INSERT_OR_UPDATE">
+        <contains display_value="x_1234_neighborhub.partnerships_manager" name="x_1234_neighborhub.partnerships_manager">f97464da45d053107f441667cf28e91d</contains>
+        <role display_value="x_1234_neighborhub.admin" name="x_1234_neighborhub.admin">521d627dd85c13107f440c02b0fdc584</role>
+        <sys_class_name>sys_user_role_contains</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-03 22:15:09</sys_created_on>
+        <sys_id>5dd66412451453107f441667cf28e9d9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1234_neighborhub.partnerships_manager.x_1234_neighborhub.admin</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_user_role_contains_5dd66412451453107f441667cf28e9d9</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-03 22:15:09</sys_updated_on>
+    </sys_user_role_contains>
+</record_update>

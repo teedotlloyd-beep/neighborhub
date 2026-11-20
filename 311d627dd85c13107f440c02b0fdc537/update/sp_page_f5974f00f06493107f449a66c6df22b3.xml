@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css>   .panel { border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+   .panel-heading { font-weight: 600; }</css>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>nh_impact_dashboard</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles>x_1234_neighborhub.coordinator,x_1234_neighborhub.executive,x_1234_neighborhub.admin</roles>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-09 20:29:30</sys_created_on>
+        <sys_id>f5974f00f06493107f449a66c6df22b3</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>nh_impact_dashboard</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_page_f5974f00f06493107f449a66c6df22b3</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-16 01:46:14</sys_updated_on>
+        <title>Community Impact</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=f5974f00f06493107f449a66c6df22b3"/>
+</record_update>

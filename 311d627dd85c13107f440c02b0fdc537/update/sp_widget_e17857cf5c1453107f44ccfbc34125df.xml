@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};
+
+// Widget: NH - My requests (ID: nh_my_requests) Client script
+api.controller = function ($location) {
+  var c = this;
+  c.q = '';
+  // The Request Assistance link is worked out in the Server Script (data.requestUrl).
+
+  // Search Catalog box: opens Community Resources with ?q=
+  c.search = function () {
+    var q = (c.q || '').trim();
+    if (q) $location.search({ id: 'nh_resources', q: q });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget: NH - My requests (ID: nh_my_requests) CSS: the prototype's styles */&#13;
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap');&#13;
+&#13;
+.nh-mr { font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #2B2F36; }&#13;
+.nh-mr * { box-sizing: border-box; }&#13;
+.nh-mr h3 { margin: 3px 0 0; font-size: 20px; font-weight: 600; line-height: 1.3; color: #1B2330; }&#13;
+.nh-mr p { margin: 0; }&#13;
+.nh-mr a { color: #17703D; }&#13;
+.nh-mr a:hover { color: #0F5530; }&#13;
+.nh-mr .muted { color: #5E6470; }&#13;
+.nh-mr .small { font-size: 16px; }&#13;
+.nh-mr .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0; }&#13;
+/* Stop the portal's Bootstrap .row spacers from pushing items to the middle */&#13;
+.nh-mr .row::before, .nh-mr .row::after { display: none; }&#13;
+.nh-mr .spread { justify-content: space-between; }&#13;
+.nh-mr .stack { display: flex; flex-direction: column; gap: 16px; }&#13;
+.nh-mr .stack.tight { gap: 8px; }&#13;
+.nh-mr .code { font-variant-numeric: tabular-nums; font-size: 15px; color: #5E6470; font-weight: 600; }&#13;
+&#13;
+/* Breadcrumb and search */&#13;
+.nh-mr .crumbbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }&#13;
+.nh-mr .crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 19px; list-style: none; padding: 0; margin: 0; }&#13;
+.nh-mr .crumbs li { display: flex; align-items: center; gap: 6px; }&#13;
+.nh-mr .crumbs li + li::before { content: ""; width: 8px; height: 8px; border-right: 2px solid #2B2F36; border-top: 2px solid #2B2F36;&#13;
+                                 transform: rotate(45deg); margin: 0 10px 0 2px; }&#13;
+.nh-mr .crumbs a { color: #2B2F36; text-decoration: none; }&#13;
+.nh-mr .crumbs a:hover { text-decoration: underline; }&#13;
+.nh-mr .crumbs [aria-current] { font-weight: 700; color: #1B2330; }&#13;
+.nh-mr .search { display: flex; flex: 0 1 500px; min-width: 0; }&#13;
+.nh-mr .search input { flex: 1; min-width: 0; border: 1px solid #B9BEC6; border-right: 0; background: #fff; padding: 10px 14px;&#13;
+                       font-size: 18px; border-radius: 3px 0 0 3px; }&#13;
+.nh-mr .search button { border: 1px solid #B9BEC6; background: #fff; width: 50px; border-radius: 0 3px 3px 0; cursor: pointer; display: grid; place-items: center; }&#13;
+&#13;
+/* The box with its green header bar */&#13;
+.nh-mr .box { background: #fff; border: 1px solid #D6D9DE; box-shadow: 0 1px 3px rgba(20, 30, 45, .12); border-radius: 3px; }&#13;
+.nh-mr .box &gt; .bh.spread { display: flex; align-items: center; justify-content: space-between; }&#13;
+.nh-mr .box &gt; .bh { padding: 14px 20px; border-bottom: 1px solid #D6D9DE; font-size: 20px; font-weight: 600; color: #1B2330; background: #E5F3E9; }&#13;
+.nh-mr .mainbox { padding: 26px 32px 30px; border-top: 4px solid #62D84E; }&#13;
+&#13;
+/* Request cards */&#13;
+.nh-mr .reqcard { border: 1px solid #D6D9DE; background: #fff; }&#13;
+.nh-mr .reqcard &gt; .hd { padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;&#13;
+                        border-bottom: 1px solid #D6D9DE; }&#13;
+.nh-mr .reqcard &gt; .bd { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }&#13;
+&#13;
+/* Referral boxes: color edge by decision */&#13;
+.nh-mr .refbox { border: 1px solid #D6D9DE; border-left-width: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; background: #fff; }&#13;
+.nh-mr .refbox.approved { border-left-color: #36B34E; }&#13;
+.nh-mr .refbox.denied { border-left-color: #C8372D; }&#13;
+.nh-mr .refbox.partner_review, .nh-mr .refbox.pending { border-left-color: #F8A919; }&#13;
+.nh-mr .refbox ul { margin: 4px 0 0; padding-left: 20px; }&#13;
+&#13;
+/* Details list */&#13;
+.nh-mr .kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 16px; margin: 0; }&#13;
+.nh-mr .kv dt { color: #5E6470; font-weight: 400; }&#13;
+.nh-mr .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }&#13;
+&#13;
+/* Badges */&#13;
+.nh-mr .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; }&#13;
+.nh-mr .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .8; }&#13;
+.nh-mr .b-ok { background: #E3F4E7; color: #14632A; }&#13;
+.nh-mr .b-warn { background: #FFF1D1; color: #6B4700; }&#13;
+.nh-mr .b-bad { background: #FCE4E2; color: #8A1F17; }&#13;
+.nh-mr .b-info { background: #E4EEFA; color: #0A3867; }&#13;
+.nh-mr .b-neutral { background: #ECEFF3; color: #5E6470; }&#13;
+.nh-mr .b-urgent { background: #F8A919; color: #0F2A4F; }&#13;
+&#13;
+/* Button and empty state */&#13;
+.nh-mr .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; font-weight: 600; text-decoration: none;&#13;
+              border: 1px solid transparent; line-height: 1.2; }&#13;
+.nh-mr .btn.primary { background: #62D84E; color: #032D42; }&#13;
+.nh-mr .btn.primary:hover { filter: brightness(1.1); color: #032D42; }&#13;
+.nh-mr button.btn { cursor: pointer; font-family: inherit; }&#13;
+.nh-mr .btn.sm { padding: 7px 13px; font-size: 16px; }&#13;
+.nh-mr .reqcard.is-new { border-color: #62D84E; box-shadow: 0 0 0 2px rgba(98, 216, 78, .35); }&#13;
+.nh-mr .empty { border: 1px dashed #B9BEC6; padding: 26px; text-align: center; color: #5E6470; background: #fff; }&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+  .nh-mr .mainbox { padding: 18px; }&#13;
+  .nh-mr .kv { grid-template-columns: 1fr; gap: 0; }&#13;
+  .nh-mr .kv dd { margin-bottom: 6px; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_my_requests</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - My requests</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - My requests (ID: nh_my_requests) Server script
+// The prototype's My Requests page: each of my requests, with every referral decision under it.
+(function () {
+  var REQUEST = 'x_1234_neighborhub_assistance_request';
+  var REFERRAL = 'x_1234_neighborhub_referral';
+  var CATS = { job_placement: 'Job placement', food: 'Food assistance', housing: 'Housing assistance', transportation: 'Transportation' };
+  var REQ_STATE = { '1': ['New', 'b-info'], '10': ['Under review', 'b-warn'], '2': ['In progress', 'b-info'], '11': ['Referred', 'b-ok'],
+                    '3': ['Closed - Resolved', 'b-neutral'], '7': ['Closed - Unable to help', 'b-neutral'] };
+  var PRIORITY = { urgent: ['Urgent', 'b-urgent'], high: ['High', 'b-warn'], standard: ['Standard', 'b-neutral'] };
+  var DECISION = { pending: ['Being checked', 'b-warn'], partner_review: ['Waiting for the partner', 'b-warn'],
+                   approved: ['Approved', 'b-ok'], denied: ['Not approved', 'b-bad'] };
+  var OUTCOMES = { connected: 'Connected to services', waitlisted: 'Waitlisted', no_response: 'Resident did not respond',
+                   partner_unable: 'Partner unable to help', not_eligible: 'Not eligible' };
+
+  // ---------- Find the working Request Assistance link automatically ----------
+  // Tries, in order: your header menu's "Request Assistance" item, the page that holds the
+  // NH - Request Assistance widget, a page with ID nh_request, then the Request Assistance catalog item.
+  var portal = $sp.getPortalRecord();
+  var base = '/' + ((portal && portal.getValue('url_suffix')) || 'nh');   // "/nh"
+  function pageExists(id) { var p = new GlideRecord('sp_page'); return !!id && p.get('id', id); }
+  function findRequestLink() {
+    // 1. The header menu item labelled "Request Assistance" (the link that already works)
+    try {
+      var mi = new GlideRecord('sp_rectangle_menu_item');
+      mi.addQuery('label', 'CONTAINS', 'Request Assistance');
+      if (portal && portal.getValue('sp_rectangle_menu')) mi.addQuery('sp_rectangle_menu', portal.getValue('sp_rectangle_menu'));
+      mi.query();
+      while (mi.next()) {
+        var type = mi.getValue('type');
+        if (type == 'page' && mi.getValue('sp_page')) {
+          var pid = mi.sp_page.id.toString();
+          if (pid) return { url: base + '?id=' + pid, from: 'header menu (page ' + pid + ')' };
+        }
+        if (type == 'url' && mi.isValidField('url') && mi.getValue('url')) {
+          var u = mi.getValue('url');
+          if (u.indexOf('?') === 0) u = base + u;
+          return { url: u, from: 'header menu (URL)' };
+        }
+        if (type == 'sc_cat_item' && mi.isValidField('sc_cat_item') && mi.getValue('sc_cat_item')) {
+          return { url: base + '?id=sc_cat_item&sys_id=' + mi.getValue('sc_cat_item'), from: 'header menu (catalog item)' };
+        }
+      }
+    } catch (e) {}
+    // 2. The page that holds the NH - Request Assistance widget (ID nh_request)
+    try {
+      var inst = new GlideRecord('sp_instance');
+      inst.addQuery('sp_widget.id', 'nh_request');
+      inst.query();
+      while (inst.next()) {
+        var pg = inst.sp_column.sp_row.sp_container.sp_page.id.toString();
+        if (pg) return { url: base + '?id=' + pg, from: 'page holding the nh_request widget (' + pg + ')' };
+      }
+    } catch (e) {}
+    // 3. A page with ID nh_request
+    if (pageExists('nh_request')) return { url: base + '?id=nh_request', from: 'page nh_request' };
+    // 4. The Request Assistance record producer
+    var item = new GlideRecord('sc_cat_item');
+    if (item.get('name', 'Request Assistance'))
+      return { url: base + '?id=sc_cat_item&sys_id=' + item.getUniqueValue(), from: 'catalog item' };
+    return { url: base + '?id=sc_home', from: 'not found: showing the catalog' };
+  }
+  var link = findRequestLink();
+  data.requestUrl = link.url;
+  data.requestFrom = link.from;
+
+  data.links = { home: base + '?id=nh_home', request: data.requestUrl, signIn: base + '?id=login', signUp: base + '?id=nh_signup' };
+  data.isGuest = !gs.isLoggedIn() || gs.getUserName() == 'guest';
+  data.requests = [];
+  data.highlight = $sp.getParameter('new') || ''; // AR number just submitted (optional)
+  if (data.isGuest) return;
+
+  function day(value) { // "Nov 13, 2026"
+    if (!value) return '';
+    var g = new GlideDateTime(value);
+    return g.getLocalDate().getByFormat('MMM d, yyyy');
+  }
+  function rec(table, id) { // plain lookup for names, phone and hours shown to the resident
+    var g = new GlideRecord(table);
+    return (id && g.get(id)) ? g : null;
+  }
+  function val(g, f) { return (g && g.isValidField(f)) ? (g.getValue(f) || '') : ''; }
+
+  // My requests, newest first
+  var byId = {};
+  var r = new GlideRecordSecure(REQUEST);
+  r.addQuery('resident', gs.getUserID());
+  r.orderByDesc('number');
+  r.setLimit(50);
+  r.query();
+  while (r.next()) {
+    var st = REQ_STATE[r.getValue('state')] || [r.getDisplayValue('state'), 'b-neutral'];
+    var pr = PRIORITY[r.getValue('priority_level')];
+    var item = {
+      sys_id: r.getUniqueValue(),
+      number: r.getValue('number'),
+      opened: day(r.getValue('opened_at') || r.getValue('sys_created_on')),
+      short: r.getValue('short_description') || ('Help needed: ' + (CATS[r.getValue('category')] || '')),
+      category: CATS[r.getValue('category')] || r.getDisplayValue('category'),
+      area: r.service_area.getDisplayValue(),
+      state: st[0], stateCls: st[1],
+      priority: pr ? pr[0] : '', priorityCls: pr ? pr[1] : '',
+      isNew: r.getValue('state') == '1',
+      isClosed: r.getValue('state') == '3' || r.getValue('state') == '7',
+      coordinator: r.assigned_to.getDisplayValue() || 'a coordinator',
+      referrals: []
+    };
+    data.requests.push(item);
+    byId[item.sys_id] = item;
+  }
+  if (!data.requests.length) return;
+
+  // Every referral for those requests (ACL S5: residents read their own referrals)
+  var f = new GlideRecordSecure(REFERRAL);
+  f.addQuery('request', 'IN', Object.keys(byId).join(','));
+  f.orderBy('number');
+  f.query();
+  while (f.next()) {
+    var owner = byId[f.getValue('request')];
+    if (!owner) continue;
+    var decision = f.getValue('decision') || 'pending';
+    var res = rec('x_1234_neighborhub_resource', f.getValue('resource'));
+    var partner = rec('x_1234_neighborhub_partner', f.getValue('partner') || val(res, 'provider'));
+    var dec = DECISION[decision] || DECISION.pending;
+    var ref = {
+      number: f.getValue('number'),
+      resource: res ? res.getDisplayValue() : f.resource.getDisplayValue(),
+      decision: decision,
+      badge: dec[0], badgeCls: dec[1],
+      org: partner ? partner.getDisplayValue() : '',
+      phone: val(partner, 'phone') || val(res, 'phone'),
+      hours: val(partner, 'hours') || val(res, 'hours'),
+      bring: val(res, 'documents_needed') || 'Nothing needed',
+      followUp: day(f.getValue('follow_up_date')),
+      outcome: OUTCOMES[f.getValue('outcome')] || '',
+      reasons: (f.getValue('decision_reasons') || '').split(/\r?\n/).filter(function (x) { return x.trim(); }),
+      suggestions: []
+    };
+    // "Other places that may help" (Suggested resources list)
+    var list = (f.getValue('suggested_resources') || '').split(',');
+    for (var i = 0; i < list.length; i++) {
+      var s = rec('x_1234_neighborhub_resource', list[i]);
+      if (!s) continue;
+      var sp = rec('x_1234_neighborhub_partner', val(s, 'provider'));
+      ref.suggestions.push({
+        name: s.getDisplayValue(),
+        url: '?id=nh_resource&sys_id=' + s.getUniqueValue(),
+        phone: val(sp, 'phone') || val(s, 'phone'),
+        hours: val(sp, 'hours') || val(s, 'hours')
+      });
+    }
+    owner.referrals.push(ref);
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-06 19:07:05</sys_created_on>
+        <sys_id>e17857cf5c1453107f44ccfbc34125df</sys_id>
+        <sys_mod_count>17</sys_mod_count>
+        <sys_name>NH - My requests</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_e17857cf5c1453107f44ccfbc34125df</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-15 15:35:48</sys_updated_on>
+        <template><![CDATA[<!-- Widget: NH - My requests (ID: nh_my_requests) HTML template: the prototype's My Requests page -->
+<div class="nh-mr">
+
+  <!-- Breadcrumb and Search Catalog -->
+  <div class="crumbbar">
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a href="?id=nh_home">Home</a></li>
+      <li><span aria-current="page">Requests</span></li>
+    </ol>
+    <form class="search" role="search" ng-submit="c.search()">
+      <input type="search" ng-model="c.q" placeholder="Search Catalog" aria-label="Search Catalog">
+      <button type="submit" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.8-4.8"></path></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Signed out -->
+  <section class="box" ng-if="data.isGuest">
+    <div class="bh">My Requests</div>
+    <div class="mainbox">
+      <div class="empty">Sign in to see your requests. <a href="?id=login">Sign in</a> or <a href="?id=nh_signup">create an account</a>.</div>
+    </div>
+  </section>
+
+  <section class="box" ng-if="!data.isGuest">
+    <div class="bh row spread">
+      <span>My Requests</span>
+      <a class="btn primary sm" ng-href="{{data.requestUrl}}" target="_self">Request Assistance</a>
+    </div>
+
+    <div class="mainbox stack">
+       <div class="empty" ng-if="!data.requests.length">
+        You haven't asked for help yet. <a ng-href="{{data.requestUrl}}" target="_self">Request help</a>
+      </div>
+
+      <!-- One card per request -->
+      <article class="reqcard" ng-repeat="r in data.requests" ng-class="{'is-new': r.number == data.highlight}">
+        <div class="hd">
+          <div>
+            <span class="code">{{r.number}} · opened {{r.opened}}</span>
+            <h3>{{r.short}}</h3>
+            <span class="small muted">{{r.category}}<span ng-if="r.area"> · {{r.area}}</span></span>
+          </div>
+          <div class="row">
+            <span class="badge {{r.priorityCls}}" ng-if="r.priority">{{r.priority}}</span>
+            <span class="badge b-ok" ng-if="r.number == data.highlight">Just submitted</span>
+            <span class="badge {{r.stateCls}}">{{r.state}}</span>
+          </div>
+        </div>
+
+        <div class="bd">
+          <!-- No referral yet -->
+          <p class="muted small" ng-if="!r.referrals.length && r.isNew">A coordinator will review your request soon.</p>
+          <p class="muted small" ng-if="!r.referrals.length && !r.isNew && !r.isClosed">Your coordinator, {{r.coordinator}}, is looking for the right program.</p>
+          <p class="muted small" ng-if="!r.referrals.length && r.isClosed">This request is closed. Need more help? <a ng-href="{{data.requestUrl}}" target="_self">Request assistance</a></p>
+
+          <!-- Each referral decision -->
+          <div class="refbox {{f.decision}}" ng-repeat="f in r.referrals">
+            <div class="row spread">
+              <div><span class="code">{{f.number}}</span> · <b>{{f.resource}}</b></div>
+              <span class="badge {{f.badgeCls}}">{{f.badge}}</span>
+            </div>
+
+            <p class="small" ng-if="f.decision == 'pending'">We are checking this referral. This usually takes a few minutes.</p>
+            <p class="small" ng-if="f.decision == 'partner_review'">The organization is reviewing your referral. We will email you when they decide.</p>
+
+            <dl class="kv" ng-if="f.decision == 'approved'">
+              <dt>Organization</dt><dd>{{f.org}}</dd>
+              <dt>Phone</dt><dd><a ng-href="tel:{{f.phone}}">{{f.phone}}</a></dd>
+              <dt>Hours</dt><dd>{{f.hours}}</dd>
+              <dt>Bring</dt><dd>{{f.bring}}</dd>
+              <dt>Follow-up</dt><dd>{{f.followUp}}<span ng-if="f.outcome"> · {{f.outcome}}</span></dd>
+            </dl>
+
+            <div ng-if="f.decision == 'denied'" class="stack tight">
+              <div ng-if="f.reasons.length">
+                <b class="small">Why</b>
+                <ul class="small"><li ng-repeat="x in f.reasons">{{x}}</li></ul>
+              </div>
+              <div ng-if="f.suggestions.length">
+                <b class="small">Other places that may help</b>
+                <ul class="small">
+                  <li ng-repeat="s in f.suggestions"><a ng-href="{{s.url}}">{{s.name}}</a><span ng-if="s.phone"> · {{s.phone}}</span><span ng-if="s.hours"> · {{s.hours}}</span></li>
+                </ul>
+              </div>
+              <p class="small">Your coordinator will contact you about next steps. You can still ask for help with another request. <a ng-href="{{data.requestUrl}}" target="_self">Request help</a></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>]]></template>
+    </sp_widget>
+</record_update>

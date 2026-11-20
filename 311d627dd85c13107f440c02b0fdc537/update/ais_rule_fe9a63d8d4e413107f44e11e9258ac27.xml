@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_rule">
+    <ais_rule action="INSERT_OR_UPDATE">
+        <condition_table>v_ais_result_improvement_rule_condition_builder_values</condition_table>
+        <end_date>2099-12-31</end_date>
+        <expand_synonyms>true</expand_synonyms>
+        <genius_only>false</genius_only>
+        <label>Now Assist Search Personalization</label>
+        <locale>en</locale>
+        <marked_for_deletion>false</marked_for_deletion>
+        <no_triggers>false</no_triggers>
+        <profile display_value="Now Assist in Virtual Agent - 2">029aef98d4e413107f44e11e9258acaf</profile>
+        <start_date>2025-01-01</start_date>
+        <state>DRAFT</state>
+        <sys_class_name>ais_rule</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 17:38:20</sys_created_on>
+        <sys_id>fe9a63d8d4e413107f44e11e9258ac27</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Search Personalization</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>ais_rule_fe9a63d8d4e413107f44e11e9258ac27</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 17:38:20</sys_updated_on>
+        <trigger table="v_ais_result_improvement_rule_condition_builder_values">query_match_dictionary!=location_synonym_dictionary^location_cityISNOTEMPTY<item display_value="Location Synonym Dictionary" endquery="false" field="query_match_dictionary" goto="false" newquery="false" operator="!=" or="false" value="location_synonym_dictionary"/>
+            <item endquery="false" field="location_city" goto="false" newquery="false" operator="ISNOTEMPTY" or="false" value=""/>
+        </trigger>
+    </ais_rule>
+</record_update>

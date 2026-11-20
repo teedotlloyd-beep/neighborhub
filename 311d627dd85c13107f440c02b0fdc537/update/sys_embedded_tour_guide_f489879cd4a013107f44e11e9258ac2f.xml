@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_embedded_tour_guide">
+    <sys_embedded_tour_guide action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <additional_parameters/>
+        <autolaunch_order>0</autolaunch_order>
+        <context>nh?id=nh_home&amp;gtd_portal_title=NeighborHub&amp;gtd_page_title=Home</context>
+        <description/>
+        <has_concl>true</has_concl>
+        <has_intro>true</has_intro>
+        <name>Welcome to NeighborHub</name>
+        <options/>
+        <roles/>
+        <route_parameters/>
+        <sn_created>false</sn_created>
+        <sp_page display_value="nh_home">a169d7435c5453107f44ccfbc3412597</sp_page>
+        <sp_portal display_value="NeighborHub">1e32f1875cd013107f44ccfbc3412508</sp_portal>
+        <status>published</status>
+        <sys_class_name>sys_embedded_tour_guide</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-10 15:13:44</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>f489879cd4a013107f44e11e9258ac2f</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Welcome to NeighborHub</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_embedded_tour_guide_f489879cd4a013107f44e11e9258ac2f</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-13 19:02:44</sys_updated_on>
+        <tour_id>TOUR0000051</tour_id>
+        <type>service_portal</type>
+    </sys_embedded_tour_guide>
+</record_update>

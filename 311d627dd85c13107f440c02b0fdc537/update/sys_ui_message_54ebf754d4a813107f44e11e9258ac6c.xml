@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_message">
+    <sys_ui_message action="INSERT_OR_UPDATE">
+        <application>Virtual Agent</application>
+        <code/>
+        <commented_message/>
+        <key>if you or someone else is in danger, call 911 now. for other urgent community help, call or text 211. neighborhub cannot respond to emergencies.</key>
+        <language>en</language>
+        <message>If you or someone else is in danger, call 911 now. For other urgent community help, call or text 211. NeighborHub cannot respond to emergencies.</message>
+        <sys_class_name>sys_ui_message</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 18:53:48</sys_created_on>
+        <sys_id>54ebf754d4a813107f44e11e9258ac6c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>if you or someone else is in danger, call 911 now. for other urgent community help, call or text 211. neighborhub cannot respond to emergencies.</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_ui_message_54ebf754d4a813107f44e11e9258ac6c</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 18:53:48</sys_updated_on>
+    </sys_ui_message>
+</record_update>

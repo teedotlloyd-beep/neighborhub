@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>NeighborHub partner role</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>Nd8Q6TIGouZfTSdWtTLXvhe2PeDhXGZDiHCIyH1vUZ8=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1234_neighborhub.partner</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>partner</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>craig.labrie</sys_created_by>
+        <sys_created_on>2026-11-03 16:14:09</sys_created_on>
+        <sys_id>b6241f0e451813107f441667cf28e91c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1234_neighborhub.partner</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_user_role_b6241f0e451813107f441667cf28e91c</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-03 16:14:09</sys_updated_on>
+    </sys_user_role>
+</record_update>

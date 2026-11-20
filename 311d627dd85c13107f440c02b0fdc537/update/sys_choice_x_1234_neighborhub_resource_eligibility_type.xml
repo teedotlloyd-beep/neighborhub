@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="eligibility_type" table="x_1234_neighborhub_resource" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>eligibility_type</element>
+            <name>x_1234_neighborhub_resource</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 19:35:25</sys_created_on>
+            <sys_id>88b8bab9d8dc13107f440c02b0fdc5f8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>eligibility_type</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_choice_x_1234_neighborhub_resource_eligibility_type</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 19:35:25</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>eligibility_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Open to everyone</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-03 15:17:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>0c378bc2459413107f441667cf28e90d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-03 15:17:16</sys_updated_on>
+            <value>open_access</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>eligibility_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Income-based</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-03 15:17:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c0378bc2459413107f441667cf28e90f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-03 15:17:16</sys_updated_on>
+            <value>needs_based</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>eligibility_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Program rules apply</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>Dominique.George</sys_created_by>
+            <sys_created_on>2026-11-03 15:17:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>88378bc2459413107f441667cf28e910</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>Dominique.George</sys_updated_by>
+            <sys_updated_on>2026-11-03 15:17:16</sys_updated_on>
+            <value>program_specific</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

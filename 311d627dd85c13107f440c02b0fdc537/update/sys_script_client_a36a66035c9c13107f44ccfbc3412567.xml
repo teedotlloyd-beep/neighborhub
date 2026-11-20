@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Creating a script that will auto-populate resident's name from the the assistance request page when going to the referral page.</description>
+        <field>request</field>
+        <global>true</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>NH - Referral resident from request</name>
+        <order/>
+        <script><![CDATA[// Client Script: NH - Referral resident from request
+// Table: Referral [x_1234_neighborhub_referral]   UI Type: All
+// Type: onChange   Field name: Request
+// When the Request is picked (or comes in from the request's Referrals
+// list), copy that request's Resident onto the referral so the
+// coordinator sees who it is for before saving.
+
+function onChange(control, oldValue, newValue, isLoading, isTemplate) {
+    if (newValue == '') {
+        return;
+    }
+    // on load only fill it for a new referral that has no resident yet
+    if (isLoading && (!g_form.isNewRecord() || g_form.getValue('resident') != '')) {
+        return;
+    }
+
+    g_form.getReference('request', function(req) {
+        if (req && req.resident) {
+            g_form.setValue('resident', req.resident);
+        }
+    });
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-06 15:48:03</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a36a66035c9c13107f44ccfbc3412567</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH - Referral resident from request</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_client_a36a66035c9c13107f44ccfbc3412567</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-06 15:48:03</sys_updated_on>
+        <table>x_1234_neighborhub_referral</table>
+        <type>onChange</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

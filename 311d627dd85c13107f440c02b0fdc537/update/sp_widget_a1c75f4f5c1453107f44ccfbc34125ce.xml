@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};
+// Widget: NH - Resource directory (ID: nh_resource_directory) Client script
+// Grid/list view, catalog search, sidebar groups, and the prototype's program icons (inline SVG, 64 x 64).
+api.controller = function ($sce, $location) {
+  var c = this;
+  c.view = 'grid';
+  c.catsOpen = true;
+  c.areasOpen = !!c.data.area;
+  c.q = c.data.q;
+
+  // Search Catalog box: reloads this page with ?q=
+  c.search = function () {
+    var q = (c.q || '').trim();
+    $location.search(q ? { id: 'nh_resources', q: q } : { id: 'nh_resources' });
+  };
+
+  var STROKE = 'stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+  var ICONS = {
+    badge: '<path d="M24 4l8 14 8-14" stroke="#0784DD" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="14" y="16" width="36" height="42" rx="4" fill="#FFFFFF" ' + STROKE + '/><rect x="26" y="13" width="12" height="6" rx="2" fill="#9AA7B8" ' + STROKE + '/><circle cx="32" cy="31" r="6" fill="#F2C9A0" ' + STROKE + '/><path d="M23 45c0-5 4-8 9-8s9 3 9 8z" fill="#36B34E" ' + STROKE + '/><path d="M22 51h20" stroke="#0784DD" stroke-width="3" stroke-linecap="round"/>',
+    bed: '<path d="M6 18v38M58 40v16" stroke="#0F2A4F" stroke-width="3.5" stroke-linecap="round"/><rect x="6" y="40" width="52" height="8" fill="#9A6332" ' + STROKE + '/><rect x="10" y="28" width="14" height="12" rx="4" fill="#FFFFFF" ' + STROKE + '/><path d="M24 30h28a6 6 0 0 1 6 6v4H24z" fill="#0784DD" ' + STROKE + '/><path d="M38 14h10l-10 10h10" stroke="#5DB8F5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    board: '<rect x="8" y="8" width="48" height="32" rx="2" fill="#FFFFFF" ' + STROKE + '/><path d="M14 32l10-9 8 6 16-14" stroke="#0784DD" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 40v6M22 58l10-12 10 12" ' + STROKE + ' fill="none"/><circle cx="50" cy="44" r="5" fill="#F2C9A0" ' + STROKE + '/><path d="M42 58c0-5 4-8 8-8s8 3 8 8" fill="#36B34E" ' + STROKE + '/>',
+    briefcase: '<path d="M24 20v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" fill="none" ' + STROKE + '/><rect x="8" y="20" width="48" height="32" rx="5" fill="#9A6332" ' + STROKE + '/><path d="M8 33h48" ' + STROKE + '/><rect x="27" y="29" width="10" height="8" rx="2" fill="#F8A919" ' + STROKE + '/>',
+    bus: '<rect x="12" y="8" width="40" height="44" rx="7" fill="#F8A919" ' + STROKE + '/><rect x="17" y="15" width="30" height="15" rx="2" fill="#BFE3FA" ' + STROKE + '/><rect x="25" y="10" width="14" height="3" rx="1" fill="#0F2A4F"/><circle cx="20" cy="39" r="3" fill="#FFFFFF" ' + STROKE + '/><circle cx="44" cy="39" r="3" fill="#FFFFFF" ' + STROKE + '/><path d="M16 46h32" ' + STROKE + '/><rect x="16" y="52" width="7" height="6" rx="1.5" fill="#0F2A4F"/><rect x="41" y="52" width="7" height="6" rx="1.5" fill="#0F2A4F"/>',
+    calendar: '<rect x="8" y="12" width="48" height="44" rx="4" fill="#FFFFFF" ' + STROKE + '/><path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v8H8z" fill="#E5533D" ' + STROKE + '/><path d="M20 7v9M44 7v9" stroke="#0F2A4F" stroke-width="3" stroke-linecap="round"/><path d="M22 40l7 7 13-14" stroke="#36B34E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    cans: '<path d="M6 54h52" stroke="#0F2A4F" stroke-width="3" stroke-linecap="round"/><rect x="9" y="26" width="13" height="28" rx="2" fill="#E5533D" ' + STROKE + '/><rect x="9" y="34" width="13" height="10" fill="#FFFFFF" ' + STROKE + '/><rect x="25" y="18" width="14" height="36" rx="2" fill="#36B34E" ' + STROKE + '/><rect x="25" y="28" width="14" height="12" fill="#FFF3C4" ' + STROKE + '/><rect x="42" y="30" width="13" height="24" rx="2" fill="#0784DD" ' + STROKE + '/><rect x="42" y="37" width="13" height="9" fill="#FFFFFF" ' + STROKE + '/>',
+    car: '<path d="M6 42l6-14a5 5 0 0 1 5-3h30a5 5 0 0 1 5 3l6 14v10H6z" fill="#36B34E" ' + STROKE + '/><path d="M15 40l4-10h26l4 10z" fill="#BFE3FA" ' + STROKE + '/><path d="M32 30v10" ' + STROKE + '/><circle cx="18" cy="53" r="6" fill="#0F2A4F"/><circle cx="18" cy="53" r="2" fill="#FFFFFF"/><circle cx="46" cy="53" r="6" fill="#0F2A4F"/><circle cx="46" cy="53" r="2" fill="#FFFFFF"/>',
+    carPin: '<path d="M8 40l5-12a5 5 0 0 1 5-3h20a5 5 0 0 1 5 3l5 12v10H8z" fill="#0784DD" ' + STROKE + '/><path d="M16 38l3-8h18l3 8z" fill="#BFE3FA" ' + STROKE + '/><circle cx="18" cy="51" r="5" fill="#0F2A4F"/><circle cx="38" cy="51" r="5" fill="#0F2A4F"/><path d="M44 12a7 7 0 0 1 14 0c0 6-7 12-7 12s-7-6-7-12z" fill="#E5533D" ' + STROKE + '/><circle cx="51" cy="12" r="2.4" fill="#FFFFFF"/>',
+    family: '<path d="M6 30 32 9l26 21" fill="none" stroke="#E5533D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="31" r="5.5" fill="#F2C9A0" ' + STROKE + '/><path d="M12 56c0-8 4-14 9-14s9 6 9 14z" fill="#0784DD" ' + STROKE + '/><circle cx="43" cy="31" r="5.5" fill="#C68B59" ' + STROKE + '/><path d="M34 56c0-8 4-14 9-14s9 6 9 14z" fill="#36B34E" ' + STROKE + '/><circle cx="32" cy="42" r="4" fill="#E0AC80" ' + STROKE + '/><path d="M26 56c0-5 2.5-9 6-9s6 4 6 9z" fill="#F8A919" ' + STROKE + '/>',
+    form: '<path d="M12 6h28l10 10v42H12z" fill="#FFFFFF" ' + STROKE + '/><path d="M18 24 27 16l9 8v10H18z" fill="#0784DD" ' + STROKE + '/><path d="M18 42h22M18 49h14" stroke="#9AA7B8" stroke-width="2.5" stroke-linecap="round"/><path d="M44 54l12-22 5 3-12 22-6 2z" fill="#F8A919" ' + STROKE + '/>',
+    fridge: '<rect x="16" y="6" width="32" height="52" rx="4" fill="#E2EEF9" ' + STROKE + '/><path d="M16 24h32" ' + STROKE + '/><path d="M21 12v7M21 30v10" stroke="#0F2A4F" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="38" r="5" fill="#36B34E"/><circle cx="36" cy="15" r="3.5" fill="#E5533D"/>',
+    giftbox: '<path d="M10 26h44v30H10z" fill="#D9A066" ' + STROKE + '/><path d="M6 18h52v10H6z" fill="#C48A50" ' + STROKE + '/><path d="M32 38c-5-3-8-6-8-9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 3-3 6-8 9z" fill="#E5533D" ' + STROKE + '/><path d="M18 46h28" stroke="#0F2A4F" stroke-width="2.5" stroke-linecap="round"/>',
+    grocery: '<rect x="17" y="9" width="10" height="20" rx="5" transform="rotate(-14 22 19)" fill="#F1C27D" ' + STROKE + '/><path d="M36 30l5-19 3.5 1-3 19z" fill="#F8A919" ' + STROKE + '/><path d="M41 11l-2-5M43 11l3-5" stroke="#36B34E" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="24" r="6" fill="#E5533D" ' + STROKE + '/><path d="M13 27h38l-4 29H17z" fill="#D9A066" ' + STROKE + '/><path d="M13 27h38v5H13z" fill="#C48A50" ' + STROKE + '/>',
+    hammer: '<rect x="8" y="32" width="28" height="24" fill="#0784DD" ' + STROKE + '/><path d="M4 34 22 18l18 16z" fill="#E5533D" ' + STROKE + '/><rect x="17" y="42" width="8" height="14" fill="#FFFFFF" ' + STROKE + '/><path d="M42 20l14 30" stroke="#9A6332" stroke-width="5" stroke-linecap="round"/><path d="M34 18l12-8 6 6-12 8z" fill="#9AA7B8" ' + STROKE + '/>',
+    hardhat: '<path d="M12 40a20 20 0 0 1 40 0z" fill="#F8A919" ' + STROKE + '/><path d="M28 21v-3h8v3" fill="#F8A919" ' + STROKE + '/><path d="M32 22v18" ' + STROKE + '/><rect x="6" y="40" width="52" height="7" rx="3" fill="#F8A919" ' + STROKE + '/><path d="M18 56l10-8m0 0 3-3a4 4 0 0 0-5-5" stroke="#0F2A4F" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    house: '<rect x="15" y="29" width="34" height="27" fill="#0784DD" ' + STROKE + '/><path d="M8 32 32 11l24 21z" fill="#E5533D" ' + STROKE + '/><rect x="28" y="40" width="9" height="16" fill="#FFFFFF" ' + STROKE + '/><rect x="18" y="35" width="7" height="7" fill="#FFF3C4" ' + STROKE + '/><rect x="40" y="35" width="6" height="6" fill="#FFF3C4" ' + STROKE + '/><rect x="41" y="13" width="6" height="10" fill="#9AA7B8" ' + STROKE + '/>',
+    houseArrow: '<rect x="14" y="30" width="26" height="24" fill="#0784DD" ' + STROKE + '/><path d="M9 32 27 16l18 16z" fill="#E5533D" ' + STROKE + '/><rect x="23" y="40" width="8" height="14" fill="#FFFFFF" ' + STROKE + '/><path d="M46 14a16 16 0 0 1 8 22" stroke="#36B34E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 34l6 3 2-7" stroke="#36B34E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    houseDollar: '<rect x="10" y="30" width="28" height="24" fill="#0784DD" ' + STROKE + '/><path d="M5 32 24 15l19 17z" fill="#E5533D" ' + STROKE + '/><rect x="20" y="40" width="8" height="14" fill="#FFFFFF" ' + STROKE + '/><circle cx="46" cy="44" r="13" fill="#36B34E" ' + STROKE + '/><path d="M50 39c-1-2-3-2-4-2-3 0-4 1.5-4 3 0 4 8 2 8 6 0 1.6-1.5 3-4 3-2 0-3.5-1-4-2.5M46 34v3M46 49v3" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+    key: '<circle cx="20" cy="32" r="12" fill="#F8A919" ' + STROKE + '/><circle cx="20" cy="32" r="4.5" fill="#FFFFFF" ' + STROKE + '/><path d="M32 32h26v8M50 32v6M42 32v5" fill="none" stroke="#0F2A4F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 29h24" stroke="#F8A919" stroke-width="0"/>',
+    laptop: '<rect x="12" y="12" width="40" height="28" rx="3" fill="#0A3867" ' + STROKE + '/><rect x="16" y="16" width="32" height="20" fill="#5DB8F5"/><path d="M22 28l5-5 4 4 7-7" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 44h56l-4 8H8z" fill="#9AA7B8" ' + STROKE + '/>',
+    lunchbag: '<path d="M14 24h36l-3 32H17z" fill="#0784DD" ' + STROKE + '/><path d="M14 24l6-10h24l6 10" fill="#5DB8F5" ' + STROKE + '/><circle cx="32" cy="40" r="8" fill="#E5533D" ' + STROKE + '/><path d="M32 32c0-3 2-5 4-5" stroke="#36B34E" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    meal: '<circle cx="32" cy="34" r="19" fill="#FFFFFF" ' + STROKE + '/><circle cx="32" cy="34" r="12" fill="#F4F1EA" ' + STROKE + '/><circle cx="28" cy="32" r="4" fill="#36B34E"/><circle cx="35" cy="30" r="3.5" fill="#F8A919"/><circle cx="34" cy="38" r="3.5" fill="#E5533D"/><path d="M7 14v12a3 3 0 0 0 6 0V14M10 14v40" ' + STROKE + ' fill="none"/><path d="M55 14c-4 2-5 8-5 14h5v26" ' + STROKE + ' fill="#9AA7B8"/>',
+    people: '<circle cx="16" cy="24" r="7" fill="#F2C9A0" ' + STROKE + '/><circle cx="48" cy="24" r="7" fill="#C68B59" ' + STROKE + '/><path d="M3 50c0-8 6-13 13-13s13 5 13 13z" fill="#36B34E" ' + STROKE + '/><path d="M35 50c0-8 6-13 13-13s13 5 13 13z" fill="#F8A919" ' + STROKE + '/><circle cx="32" cy="20" r="8" fill="#E0AC80" ' + STROKE + '/><path d="M17 54c0-9 7-15 15-15s15 6 15 15z" fill="#0784DD" ' + STROKE + '/>',
+    resume: '<path d="M14 6h26l10 10v42H14z" fill="#FFFFFF" ' + STROKE + '/><path d="M40 6v10h10" fill="#E2EEF9" ' + STROKE + '/><circle cx="26" cy="22" r="5" fill="#F2C9A0" ' + STROKE + '/><path d="M19 34c0-4 3-6 7-6s7 2 7 6z" fill="#0784DD" ' + STROKE + '/><path d="M20 42h24M20 48h24M20 54h14" stroke="#9AA7B8" stroke-width="2.5" stroke-linecap="round"/>',
+    scales: '<path d="M32 8v44M18 56h28M12 16h40" ' + STROKE + ' fill="none"/><circle cx="32" cy="9" r="3" fill="#F8A919" ' + STROKE + '/><path d="M12 16 5 34h14z" fill="none" ' + STROKE + '/><path d="M52 16l-7 18h14z" fill="none" ' + STROKE + '/><path d="M4 34a8 4 0 0 0 16 0z" fill="#F8A919" ' + STROKE + '/><path d="M44 34a8 4 0 0 0 16 0z" fill="#F8A919" ' + STROKE + '/>',
+    sun: '<circle cx="32" cy="28" r="11" fill="#F8A919" ' + STROKE + '/><path d="M32 6v6M32 44v6M10 28h6M48 28h6M16 12l4 4M48 12l-4 4M16 44l4-4M48 44l-4-4" stroke="#F8A919" stroke-width="3.5" stroke-linecap="round"/><rect x="20" y="48" width="24" height="12" rx="2" fill="#9A6332" ' + STROKE + '/><path d="M28 48v-3h8v3" fill="none" ' + STROKE + '/>',
+    ticket: '<path d="M6 18h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10z" fill="#F8A919" ' + STROKE + '/><path d="M42 18v28" stroke="#0F2A4F" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="13" y="25" width="20" height="14" rx="3" fill="#FFFFFF" ' + STROKE + '/><path d="M17 34h12M18 29h10" stroke="#0F2A4F" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="32" r="3" fill="#0F2A4F"/>',
+    truck: '<rect x="4" y="18" width="34" height="26" rx="2" fill="#36B34E" ' + STROKE + '/><path d="M38 26h11l9 10v8H38z" fill="#5DB8F5" ' + STROKE + '/><path d="M41 29h7l5 6h-12z" fill="#FFFFFF" ' + STROKE + '/><circle cx="16" cy="47" r="6" fill="#0F2A4F"/><circle cx="16" cy="47" r="2" fill="#FFFFFF"/><circle cx="47" cy="47" r="6" fill="#0F2A4F"/><circle cx="47" cy="47" r="2" fill="#FFFFFF"/><path d="M10 26h12M10 32h20" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>',
+    van: '<path d="M4 20h38l12 12h6v16H4z" fill="#F8A919" ' + STROKE + '/><path d="M42 22l9 10H42z" fill="#BFE3FA" ' + STROKE + '/><rect x="9" y="25" width="10" height="8" fill="#BFE3FA" ' + STROKE + '/><rect x="23" y="25" width="10" height="8" fill="#BFE3FA" ' + STROKE + '/><path d="M4 40h56" stroke="#FFFFFF" stroke-width="3"/><circle cx="16" cy="49" r="6" fill="#0F2A4F"/><circle cx="16" cy="49" r="2" fill="#FFFFFF"/><circle cx="48" cy="49" r="6" fill="#0F2A4F"/><circle cx="48" cy="49" r="2" fill="#FFFFFF"/>',
+    wrench: '<path d="M6 46l5-11a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l5 11v8H6z" fill="#E5533D" ' + STROKE + '/><circle cx="15" cy="55" r="4.5" fill="#0F2A4F"/><circle cx="35" cy="55" r="4.5" fill="#0F2A4F"/><path d="M40 28 52 16" stroke="#9AA7B8" stroke-width="6" stroke-linecap="round"/><path d="M48 8a8 8 0 0 0 10 10l-4-1-3-3-1-4z" fill="#9AA7B8" ' + STROKE + '/><circle cx="38" cy="30" r="5" fill="#9AA7B8" ' + STROKE + '/>'
+  };
+
+  // Wrap each icon in an <svg> once and mark it safe for ng-bind-html
+  c.icons = {};
+  Object.keys(ICONS).forEach(function (k) {
+    c.icons[k] = $sce.trustAsHtml(
+      '<svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + ICONS[k] + '</svg>');
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget: NH - Resource directory (ID: nh_resource_directory) CSS — matches the prototype */&#13;
+.nh-dir { display: block; font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', Arial, sans-serif; font-size: 17px; color: #2B2F36; }&#13;
+.nh-content { min-width: 0; }&#13;
+&#13;
+/* Sidebar */&#13;
+.nh-side { background: #032D42; color: #E6F0EC; border-radius: 6px; padding: 6px 0 10px; box-shadow: 0 2px 8px rgba(10, 30, 60, .18); }&#13;
+.nh-side-h { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9DC3B5; padding: 14px 20px 6px; font-weight: 700; }&#13;
+.nh-side-list { list-style: none; margin: 0; padding: 0 0 6px; }&#13;
+.nh-side-list a, .nh-side-group {&#13;
+  width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: none; border: 0;&#13;
+  border-left: 4px solid transparent; color: #E6F0EC; padding: 9px 16px; text-align: left; font-size: 16px; text-decoration: none;&#13;
+}&#13;
+.nh-side-list a:hover, .nh-side-list a:focus, .nh-side-group:hover { background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; }&#13;
+.nh-side-list a.on { background: rgba(98, 216, 78, .16); border-left-color: #62D84E; font-weight: 700; color: #fff; }&#13;
+.nh-sub a { padding-left: 42px; font-size: 15px; }&#13;
+.nh-cnt { margin-left: auto; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 600; }&#13;
+.nh-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }&#13;
+.nh-exp { width: 15px; height: 15px; border: 1.5px solid currentColor; border-radius: 2px; display: inline-grid; place-items: center; font-size: 12px; line-height: 1; flex: none; }&#13;
+&#13;
+/* Breadcrumb and search */&#13;
+.nh-crumbbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }&#13;
+.nh-crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 17px; list-style: none; padding: 0; margin: 0; }&#13;
+.nh-crumbs li { display: flex; align-items: center; gap: 6px; }&#13;
+.nh-crumbs li + li::before { content: ""; width: 8px; height: 8px; border-right: 2px solid #2B2F36; border-top: 2px solid #2B2F36; transform: rotate(45deg); margin: 0 10px 0 2px; }&#13;
+.nh-crumbs a { color: #2B2F36; text-decoration: none; }&#13;
+.nh-crumbs a:hover { text-decoration: underline; }&#13;
+.nh-crumbs [aria-current] { font-weight: 700; color: #1B2330; }&#13;
+.nh-search { display: flex; flex: 0 1 500px; min-width: 0; }&#13;
+.nh-search input { flex: 1; min-width: 0; border: 1px solid #B9BEC6; border-right: 0; background: #fff; padding: 9px 14px; font-size: 17px; border-radius: 3px 0 0 3px; }&#13;
+.nh-search button { border: 1px solid #B9BEC6; background: #fff; width: 50px; border-radius: 0 3px 3px 0; display: grid; place-items: center; }&#13;
+&#13;
+/* Main box */&#13;
+.nh-main { background: #fff; border: 1px solid #D6D9DE; border-top: 4px solid #62D84E; border-radius: 3px; box-shadow: 0 1px 3px rgba(20, 30, 45, .12); padding: 26px 32px 30px; }&#13;
+.nh-mainhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }&#13;
+.nh-mainhead h2 { margin: 0; font-size: 23px; font-weight: 500; color: #1B2330; }&#13;
+.nh-mainhead p { margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: #2B2F36; }&#13;
+.nh-toggle { display: flex; align-items: center; gap: 12px; }&#13;
+.nh-toggle button { background: none; border: 2px solid transparent; border-radius: 3px; padding: 6px; color: #2B2F36; display: grid; place-items: center; }&#13;
+.nh-toggle button[aria-pressed="true"] { border-color: #17703D; color: #17703D; }&#13;
+.nh-sep { width: 2px; height: 24px; background: #2B2F36; }&#13;
+&#13;
+/* Cards */&#13;
+.nh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }&#13;
+.nh-cards.list { grid-template-columns: 1fr; }&#13;
+.nh-card { border: 1px solid #D6D9DE; border-top-width: 4px; background: #fff; display: flex; flex-direction: column; min-width: 0; }&#13;
+.nh-cb { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }&#13;
+.nh-ct { font-size: 22px; line-height: 1.25; color: #17703D; text-decoration: underline; text-underline-offset: 3px; }&#13;
+.nh-ct:hover, .nh-ct:focus { color: #0F5530; }&#13;
+.nh-cm { display: flex; gap: 16px; align-items: flex-start; }&#13;
+.nh-cm p { margin: 0; font-size: 17px; line-height: 1.5; color: #2B2F36; }&#13;
+.nh-ic { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; flex: none; }&#13;
+.nh-tagrow { display: flex; gap: 6px; flex-wrap: wrap; }&#13;
+.nh-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; }&#13;
+.nh-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .8; }&#13;
+.nh-badge.b-ok   { background: #E3F4E7; color: #14632A; }&#13;
+.nh-badge.b-info { background: #E4EEFA; color: #0A3867; }&#13;
+.nh-badge.b-warn { background: #FFF1D1; color: #6B4700; }&#13;
+.nh-cf { border-top: 1px solid #D6D9DE; padding: 14px 20px; font-size: 17px; color: #2B2F36; background: #F3F8F5; text-decoration: none; }&#13;
+.nh-cf:hover, .nh-cf:focus { background: #E9F2EC; color: #17703D; text-decoration: none; }&#13;
+.nh-cards.list .nh-card { flex-direction: row; }&#13;
+.nh-cards.list .nh-cf { border-top: 0; border-left: 1px solid #D6D9DE; white-space: nowrap; display: flex; align-items: center; }&#13;
+.nh-cards.list .nh-ic { width: 60px; height: 60px; }&#13;
+.nh-cards.list .nh-ic svg { width: 44px; height: 44px; }&#13;
+.nh-showing { text-align: center; margin: 30px 0 0; font-size: 17px; }&#13;
+.nh-empty { color: #525161; font-size: 17px; }&#13;
+&#13;
+/* Tablet and phone widths */&#13;
+@media (max-width: 1180px) { .nh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }&#13;
+@media (max-width: 900px)  { .nh-dir { grid-template-columns: 1fr; } }&#13;
+@media (max-width: 600px)  { .nh-cards { grid-template-columns: 1fr; } .nh-main { padding: 18px; }&#13;
+                             .nh-cards.list .nh-card { flex-direction: column; }&#13;
+                             .nh-cards.list .nh-cf { border-left: 0; border-top: 1px solid #D6D9DE; } }&#13;
+&#13;
+.nh-cf-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; text-align: left; cursor: pointer; font: inherit; }&#13;
+.nh-caret { transition: transform .2s; }&#13;
+.nh-caret.up { transform: rotate(180deg); }&#13;
+.nh-drop { padding: 12px 20px 16px; background: #fff; border-top: 1px solid #e3e8e6; font-size: 15px; }&#13;
+.nh-drop dl { display: grid; grid-template-columns: 80px 1fr; gap: 6px 10px; margin: 8px 0 12px; }&#13;
+.nh-drop dt { color: #032D42; font-weight: 600; }&#13;
+.nh-drop dd { margin: 0; }&#13;
+.nh-full { font-weight: 600; }&#13;
+&#13;
+&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_resource_detail</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - Resource detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - Resource directory (ID: nh_resource_directory) Server script
+// Reconciled Build Guide T16 logic, laid out like the prototype's Community Resources page.
+// Reads ?category=food&area=<service area sys_id>&q=pantry from the page link.
+(function () {
+  var RESOURCE = 'x_1234_neighborhub_resource';
+  var SERVICE_AREA = 'x_1234_neighborhub_service_area';
+  var COUNTYWIDE = 'countywide_all_of_maple_county'; // stored value of the Countywide service area
+  // If the lookup below cannot find the form, paste the Request Assistance sys_id here.
+  var REQUEST_ITEM_SYS_ID = '';
+
+  data.category = $sp.getParameter('category') || '';
+  data.area = $sp.getParameter('area') || '';
+  data.q = $sp.getParameter('q') || '';
+
+  var itemId = REQUEST_ITEM_SYS_ID;
+  if (!itemId) {
+    var item = new GlideRecord('sc_cat_item');
+    if (item.get('name', 'Request Assistance')) itemId = item.getUniqueValue();
+  }
+  data.formUrl = '?id=sc_cat_item&sys_id=' + itemId;
+
+  // Category look (same colors as the prototype) and its sidebar dot
+  var CATS = {
+    job_placement:  { label: 'Job placement',      tint: '#E2F0FB', edge: '#0784DD', dot: '#0784DD', icon: 'briefcase',
+                      blurb: 'Workshops, resume and interview coaching, placement programs, paid pre-apprenticeships.' },
+    food:           { label: 'Food assistance',    tint: '#E4F5E8', edge: '#36B34E', dot: '#36B34E', icon: 'grocery',
+                      blurb: 'Food banks, pantries, community meals, weekend meal bags for children.' },
+    housing:        { label: 'Housing assistance', tint: '#E3E9F2', edge: '#0A3867', dot: '#3D9BFF', icon: 'house',
+                      blurb: 'Emergency rent help, short-term shelter, housing counseling.' },
+    transportation: { label: 'Transportation',     tint: '#FEF2D8', edge: '#F8A919', dot: '#F8A919', icon: 'bus',
+                      blurb: 'Transit passes, rides to work and appointments, vehicle repair help.' }
+  };
+
+  // Each program's illustration, by its code (same as the prototype)
+  var RES_ICON = {
+    'R-001': 'cans', 'R-002': 'truck', 'R-003': 'giftbox', 'R-004': 'board', 'R-005': 'resume', 'R-006': 'hardhat',
+    'R-007': 'meal', 'R-008': 'lunchbag', 'R-009': 'houseDollar', 'R-010': 'scales', 'R-011': 'key', 'R-012': 'bed',
+    'R-013': 'family', 'R-014': 'houseArrow', 'R-015': 'form', 'R-016': 'hammer', 'R-017': 'carPin', 'R-018': 'ticket',
+    'R-019': 'car', 'R-020': 'car', 'R-021': 'wrench', 'R-022': 'van', 'R-023': 'van', 'R-024': 'badge',
+    'R-025': 'laptop', 'R-026': 'calendar', 'R-027': 'sun', 'R-028': 'people', 'R-029': 'cans', 'R-030': 'fridge',
+    'R-031': 'grocery', 'R-032': 'grocery'
+  };
+
+  // Eligibility badge, from eligibility_type
+  var ELIG = {
+    open_access:      { label: 'Open to everyone',    cls: 'b-ok' },
+    needs_based:      { label: 'Income-based',        cls: 'b-info' },
+    program_specific: { label: 'Program rules apply', cls: 'b-warn' }
+  };
+
+  // Sidebar: categories with counts
+  data.categories = [];
+  data.total = 0;
+  for (var key in CATS) {
+    var ga = new GlideAggregate(RESOURCE);
+    ga.addQuery('active', true);
+    ga.addQuery('category', key);
+    ga.addAggregate('COUNT');
+    ga.query();
+    var n = ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) : 0;
+    data.total += n;
+    data.categories.push({ value: key, label: CATS[key].label, dot: CATS[key].dot, count: n });
+  }
+
+  // Sidebar: service areas, and the Countywide one's sys_id
+  data.areas = [];
+  var countywideId = '';
+  var areaLabel = '';
+  var sa = new GlideRecord(SERVICE_AREA);
+  sa.orderBy('name');
+  sa.query();
+  while (sa.next()) {
+    if (sa.getValue('name') == COUNTYWIDE) countywideId = sa.getUniqueValue();
+    if (sa.getUniqueValue() == data.area) areaLabel = sa.getDisplayValue('name');
+    data.areas.push({ id: sa.getUniqueValue(), label: sa.getDisplayValue('name') });
+  }
+
+  // Heading, description and breadcrumb, like the prototype
+  if (data.q) {
+    data.heading = 'Results for "' + data.q + '"';
+    data.blurb = 'Community resources that match your search.';
+  } else if (data.category && CATS[data.category]) {
+    data.heading = CATS[data.category].label;
+    data.blurb = CATS[data.category].blurb;
+  } else if (data.area && areaLabel) {
+    data.heading = areaLabel;
+    data.blurb = 'Programs that serve ' + areaLabel + ', including countywide programs.';
+  } else {
+    data.heading = 'Community Resources';
+    data.blurb = 'Programs run by partner organizations across Maple County. You don\'t have to pick one: request help and a coordinator will match you.';
+  }
+
+  // The resources (GlideRecordSecure = the visitor's own access rules apply)
+  data.resources = [];
+  var res = new GlideRecordSecure(RESOURCE);
+  res.addActiveQuery();
+  if (data.category) res.addQuery('category', data.category);
+  if (data.area) {
+    // their own area, plus programs open to the whole county
+    var qc = res.addQuery('service_area', data.area);
+    if (countywideId) qc.addOrCondition('service_area', countywideId);
+  }
+  if (data.q) {
+    var qs = res.addQuery('name', 'CONTAINS', data.q);
+    qs.addOrCondition('description', 'CONTAINS', data.q);
+  }
+  res.orderBy('code');
+  res.setLimit(100);
+  res.query();
+  while (res.next()) {
+    var cat = CATS[res.getValue('category')] || CATS.housing;
+    var elig = ELIG[res.getValue('eligibility_type')] || ELIG.open_access;
+    var area = res.service_area.getDisplayValue();
+    data.resources.push({
+      sys_id: res.getUniqueValue(),
+      name: res.getValue('name'),
+      icon: RES_ICON[res.getValue('code')] || cat.icon,
+      tint: cat.tint,
+      edge: cat.edge,
+      line: 'Run by ' + res.provider.getDisplayValue() + '.' + (area ? ' Serves ' + area + '.' : ''),
+      badge: elig.label,
+      badgeCls: elig.cls
+    });
+  }
+      // extra details for the View Details dropdown
+    (data.resources || []).forEach(function (r) {
+        var g = new GlideRecordSecure('x_1234_neighborhub_resource');
+        if (g.get(r.sys_id)) {
+            r.d = {
+                hours: g.getValue('hours') || g.provider.hours.toString(),
+                address: g.getValue('address'),
+                phone: g.getValue('phone') || g.provider.phone.toString(),
+                description: g.getValue('description')
+            };
+        }
+    });
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-06 19:05:03</sys_created_on>
+        <sys_id>a1c75f4f5c1453107f44ccfbc34125ce</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>NH - Resource detail</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_a1c75f4f5c1453107f44ccfbc34125ce</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-16 03:35:56</sys_updated_on>
+        <template><![CDATA[<!-- Widget: NH - Resource directory (ID: nh_resource_directory) HTML template -->
+<div class="nh-dir">
+
+  
+
+  <div class="nh-content">
+    <!-- Breadcrumb and Search Catalog -->
+    <div class="nh-crumbbar">
+      <ol class="nh-crumbs" aria-label="Breadcrumb">
+        <li><a href="?id=nh_home">Home</a></li>
+        <li><a href="?id=nh_home">Service Catalog</a></li>
+        <li><span aria-current="page">{{data.heading}}</span></li>
+      </ol>
+      <form class="nh-search" role="search" ng-submit="c.search()">
+        <input type="search" ng-model="c.q" placeholder="Search Catalog" aria-label="Search Catalog">
+        <button type="submit" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.8-4.8"></path></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Main box: heading, description, grid/list toggle, cards -->
+    <section class="nh-main">
+      <div class="nh-mainhead">
+        <div>
+          <h2>{{data.heading}}</h2>
+          <p>{{data.blurb}}</p>
+        </div>
+        <div class="nh-toggle" role="group" aria-label="Layout">
+          <button type="button" ng-click="c.view='grid'" aria-pressed="{{c.view=='grid'}}" aria-label="Grid view">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5"></rect><rect x="9.5" y="3" width="5" height="5"></rect><rect x="16" y="3" width="5" height="5"></rect><rect x="3" y="9.5" width="5" height="5"></rect><rect x="9.5" y="9.5" width="5" height="5"></rect><rect x="16" y="9.5" width="5" height="5"></rect><rect x="3" y="16" width="5" height="5"></rect><rect x="9.5" y="16" width="5" height="5"></rect><rect x="16" y="16" width="5" height="5"></rect></svg>
+          </button>
+          <span class="nh-sep" aria-hidden="true"></span>
+          <button type="button" ng-click="c.view='list'" aria-pressed="{{c.view=='list'}}" aria-label="List view">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <p ng-if="!data.resources.length" class="nh-empty">
+        No programs match. Try All Community Resources, or a different category or area.
+      </p>
+
+           <div class="nh-cards" ng-class="{'list': c.view=='list'}">
+        <article class="nh-card" ng-repeat="r in data.resources" ng-style="{'border-top-color': r.edge}">
+          <div class="nh-cb">
+            <a class="nh-ct" ng-href="?id=nh_resource&sys_id={{r.sys_id}}">{{r.name}}</a>
+            <div class="nh-cm">
+              <span class="nh-ic" ng-style="{'background': r.tint}" ng-bind-html="c.icons[r.icon]"></span>
+              <p>{{r.line}}</p>
+            </div>
+            <div class="nh-tagrow"><span class="nh-badge {{r.badgeCls}}">{{r.badge}}</span></div>
+          </div>
+
+          <!-- View Details opens a dropdown on the card -->
+          <button type="button" class="nh-cf nh-cf-btn" ng-click="r.open = !r.open" aria-expanded="{{!!r.open}}">
+            {{r.open ? 'Hide Details' : 'View Details'}} <span class="nh-caret" ng-class="{'up': r.open}">&#9662;</span>
+          </button>
+          <div class="nh-drop" ng-if="r.open">
+            <p ng-if="r.d.description">{{r.d.description}}</p>
+            <dl>
+              <dt>Hours</dt><dd>{{r.d.hours || 'Call for hours'}}</dd>
+              <dt>Address</dt><dd>{{r.d.address || 'Call for address'}}</dd>
+              <dt>Phone</dt><dd><a ng-if="r.d.phone" ng-href="tel:{{r.d.phone}}">{{r.d.phone}}</a><span ng-if="!r.d.phone">Not listed</span></dd>
+            </dl>
+            <a class="nh-full" ng-href="?id=nh_resource&sys_id={{r.sys_id}}">See full page &rarr;</a>
+          </div>
+        </article>
+      </div>
+      <p class="nh-showing" ng-if="data.resources.length">Showing {{data.resources.length}} items</p>
+    </section>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

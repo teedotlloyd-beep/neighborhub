@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="resident" label="Resident" language="en" table="x_1234_neighborhub_referral">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>resident</element>
+            <help/>
+            <hint/>
+            <label>Resident</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_referral</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-04 20:00:08</sys_created_on>
+            <sys_id>6d8199a2d45053107f44152a835c527d</sys_id>
+            <sys_mod_count>5</sys_mod_count>
+            <sys_name>Resident</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_documentation_x_1234_neighborhub_referral_resident_en</sys_update_name>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-06 14:35:11</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

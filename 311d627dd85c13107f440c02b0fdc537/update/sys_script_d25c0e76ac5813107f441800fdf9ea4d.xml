@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1234_neighborhub_assistance_request</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Set priority and check request</name>
+        <order>50</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[// NEW Business Rule: Set priority and check request
+// Table: Assistance Request [x_1234_neighborhub_assistance_request]
+// When: before   Insert + Update   Order: 50   Condition: (none)   Advanced: ticked
+//
+// Nothing was setting Priority level from the resident's Urgency answer.
+// CHECK: open the Urgency (urgenc0) choices and make sure the values on the
+// left match. Priority values are urgent / high / standard.
+ 
+(function executeRule(current, previous) {
+ 
+    var PRIORITY_BY_URGENCY = {
+        today: 'urgent',
+        this_week: 'high',
+        not_urgent: 'standard'
+    };
+ 
+    // priority from urgency (keeps a coordinator's hand change)
+    if (current.operation() == 'insert' || current.urgenc0.changes() || current.priority_level.nil()) {
+        current.setValue('priority_level', PRIORITY_BY_URGENCY[current.getValue('urgenc0')] || 'standard');
+    }
+ 
+    // new requests: if they want a call or text we need a phone number
+    // (new only, so old imported rows don't get stuck)
+    // CHECK: contact_method values for Phone and Text
+    var how = current.getValue('contact_method');
+    if (current.operation() == 'insert' && (how == 'phone' || how == 'text') && current.contact_phone.nil()) {
+        gs.addErrorMessage('Add a phone number, since the resident wants a call or text.');
+        current.setAbortAction(true);
+        return;
+    }
+ 
+    // don't close as "unable to help" without saying why
+    if (current.state.changesTo(7) && current.close_notes.nil()) {
+        gs.addErrorMessage('Type in Resolution notes why we could not help.');
+        current.setAbortAction(true);
+    }
+ 
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>craig.labrie</sys_created_by>
+        <sys_created_on>2026-11-05 18:57:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d25c0e76ac5813107f441800fdf9ea4d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Set priority and check request</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_d25c0e76ac5813107f441800fdf9ea4d</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-05 18:57:14</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=d25c0e76ac5813107f441800fdf9ea4d"/>
+</record_update>

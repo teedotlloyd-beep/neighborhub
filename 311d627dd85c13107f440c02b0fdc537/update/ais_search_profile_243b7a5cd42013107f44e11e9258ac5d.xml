@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile">
+    <ais_search_profile action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <creator_source/>
+        <description/>
+        <exclude_from_evaluation>true</exclude_from_evaluation>
+        <genius_result_assembly/>
+        <label>Now Assist in Virtual Agent - 1</label>
+        <name>x_1234_neighborhub_now_assist_in_virtual_agent_1ef2bf65cd42013107f44e11e9258ac29</name>
+        <publish_id/>
+        <qna_model_id>bert-qa-model-1.1.6</qna_model_id>
+        <state>DRAFT</state>
+        <sys_class_name>ais_search_profile</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 14:11:12</sys_created_on>
+        <sys_id>243b7a5cd42013107f44e11e9258ac5d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Now Assist in Virtual Agent - 1</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>ais_search_profile_243b7a5cd42013107f44e11e9258ac5d</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 14:11:18</sys_updated_on>
+    </ais_search_profile>
+</record_update>

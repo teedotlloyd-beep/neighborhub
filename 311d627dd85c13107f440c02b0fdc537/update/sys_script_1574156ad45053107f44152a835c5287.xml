@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1234_neighborhub_referral</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_1234_neighborhub_referral">decisionVALCHANGES^EQ<item display_value="-- None --" endquery="false" field="decision" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Set referral state from decision</name>
+        <order>200</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[// Business Rule: Set referral state from decision  
+// Table: Referral   When: before   Insert + Update   Order: 200
+// Condition: Decision changes
+//
+// Only change from Craig's version: every denial gets an outcome now.
+// Before, a partner or coordinator denial left Outcome blank on a closed referral.
+ 
+(function executeRule(current, previous) {
+ 
+    var decision = current.getValue('decision');
+ 
+    if (decision == 'approved') {
+        current.setValue('state', '2');          // Active
+        current.setValue('active', true);
+        current.setValue('outcome', '');
+        current.setValue('decision_reasons', '');
+ 
+    } else if (decision == 'denied') {
+        current.setValue('state', '4');          // Unsuccessful
+        current.setValue('active', false);
+        current.setValue('outcome', 'not_eligible');
+ 
+    } else {
+        current.setValue('state', '1');          // Pending
+        current.setValue('active', true);
+        current.setValue('outcome', '');
+    }
+ 
+    // remember when the decision was made (only if the field exists)
+    if (current.isValidField('decided_on') && decision != 'pending') {
+        current.setValue('decided_on', new GlideDateTime().getValue());
+    }
+ 
+})(current, previous);
+
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>craig.labrie</sys_created_by>
+        <sys_created_on>2026-11-04 20:13:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1574156ad45053107f44152a835c5287</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Set referral state from decision</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_1574156ad45053107f44152a835c5287</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-05 19:01:10</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=1574156ad45053107f44152a835c5287"/>
+</record_update>

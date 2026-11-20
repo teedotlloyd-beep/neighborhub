@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="documents_needed" label="Documents Needed" language="en" table="x_1234_neighborhub_resource">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>documents_needed</element>
+            <help/>
+            <hint/>
+            <label>Documents Needed</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_resource</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 19:35:22</sys_created_on>
+            <sys_id>9ba87ab9d8dc13107f440c02b0fdc5ce</sys_id>
+            <sys_mod_count>3</sys_mod_count>
+            <sys_name>Documents Needed</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_documentation_x_1234_neighborhub_resource_documents_needed_en</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 19:35:24</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="urgency" table="x_1234_neighborhub_assistance_request" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>urgency</element>
+            <name>x_1234_neighborhub_assistance_request</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:29:48</sys_created_on>
+            <sys_id>28254775d85053107f440c02b0fdc56a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>urgency</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_choice_x_1234_neighborhub_assistance_request_urgency</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:29:48</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>urgency</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>1 - High</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_assistance_request</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>20254775d85053107f440c02b0fdc56a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:29:48</sys_updated_on>
+            <value>1</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>urgency</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>2 - Medium</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_assistance_request</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>24254775d85053107f440c02b0fdc57b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:29:48</sys_updated_on>
+            <value>2</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>urgency</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>3 - Low</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_assistance_request</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2c254775d85053107f440c02b0fdc58b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:29:48</sys_updated_on>
+            <value>3</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

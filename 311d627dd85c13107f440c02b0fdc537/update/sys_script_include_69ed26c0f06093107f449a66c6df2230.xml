@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1234_neighborhub.NHAccountService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>NHAccountService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Script Include: NHAccountService (made in the NeighborHub scope)
+// The sign-up page widget calls register(). It checks the form, blocks
+// more than 5 tries an hour from one IP, stops duplicate emails, makes the
+// user with only the resident role and logs an Account Request.
+// The household answers go on the user record so the request form fills them in.
+// The password only goes on the user record. Never log the form.
+var NHAccountService = Class.create();
+NHAccountService.prototype = {
+
+    REQUEST_TABLE: 'x_1234_neighborhub_account_request',
+    RESIDENT_ROLE: 'x_1234_neighborhub.resident',
+    EVENT_NAME: 'x_1234_neighborhub.account.created',
+    MAX_ATTEMPTS_PER_HOUR: 5,
+
+    // contact choices match the request form
+    CONTACT_PREFERENCES: ['email', 'phone', 'text'],
+    AREA_TABLE: 'x_1234_neighborhub_service_area',
+
+    // household answers go on the new user record (all required)
+    // [form name, field on sys_user, lowest, highest]
+    HOUSEHOLD_NUMBERS: [
+        ['age', 'x_1234_neighborhub_age', 0, 120],
+        ['household_size', 'x_1234_neighborhub_household_size', 1, 20],
+        ['monthly_income', 'x_1234_neighborhub_monthly_income', 0, 1000000]
+    ],
+    COUNTY_FIELD: 'x_1234_neighborhub_county_resident',
+    COUNTY_CHOICES: ['yes', 'no', 'not_sure'],
+
+    // what the resident sees
+    MSG_DUPLICATE: 'An account with this email already exists. Sign in, or use Forgot password on the sign-in page.',
+    MSG_RATE_LIMIT: 'There have been too many sign-up attempts from this connection. Please wait an hour and try again, or call NeighborHub for help.',
+    MSG_FAILED: 'Sorry, we could not create your account right now. Please try again later, or call NeighborHub for help.',
+
+    initialize: function() {},
+
+    // makes the account from the sign-up form
+    register: function(form) {
+        var f = this._clean(form);
+
+        // 1. check the form first
+        var problem = this.validate(f);
+        if (problem) {
+            return this._result(false, problem.message, problem.field, '');
+        }
+
+        var ip = this._clientIP();
+        var acr = null; // the log record
+
+        try {
+            // 2. too many tries from this IP?
+            if (ip && this._attemptsLastHour(ip) >= this.MAX_ATTEMPTS_PER_HOUR) {
+                return this._result(false, this.MSG_RATE_LIMIT, '', '');
+            }
+
+            // 3. email already used?
+            if (this._userExists(f.email)) {
+                this._logRequest(f, ip, 'duplicate', 'Email already has an account.', '');
+                return this._result(false, this.MSG_DUPLICATE, 'email', '');
+            }
+
+            // get the role first so we never make a user with no role
+            var roleId = this._roleId(this.RESIDENT_ROLE);
+            if (!roleId) {
+                this._logRequest(f, ip, 'failed', 'Role ' + this.RESIDENT_ROLE + ' was not found.', '');
+                return this._result(false, this.MSG_FAILED, '', '');
+            }
+
+            // 4. make the user
+            var userId = this._createUser(f);
+            if (!userId) {
+                this._logRequest(f, ip, 'failed',
+                    'The User record could not be created (check cross-scope access to sys_user).', '');
+                return this._result(false, this.MSG_FAILED, '', '');
+            }
+
+            // give them the resident role, undo the user if that fails
+            if (!this._addRole(userId, roleId)) {
+                var removed = this._removeUser(userId);
+                this._logRequest(f, ip, 'failed',
+                    'The resident role could not be added (check cross-scope access to sys_user_has_role). ' +
+                    (removed ? 'The new user was removed again.' : 'The new user could NOT be removed: an admin must delete or fix ' + f.email + '.'),
+                    removed ? '' : userId);
+                return this._result(false, this.MSG_FAILED, '', '');
+            }
+
+            // log it and send the welcome email
+            acr = this._logRequest(f, ip, 'created', '', userId);
+            if (acr) {
+                gs.eventQueue(this.EVENT_NAME, acr, userId, f.email);
+            }
+            gs.info('NH - Account created for user ' + f.email + (acr ? ' (' + acr.getValue('number') + ')' : ''));
+            return this._result(true, 'Your account is ready. Sign in with your email address.', '', f.email);
+
+        } catch (e) {
+            // 5. something broke, keep the error away from the resident
+            var reason = 'Unexpected error: ' + (e && e.message ? e.message : String(e));
+            gs.error('NH - Account sign-up failed: ' + reason);
+            try {
+                this._logRequest(f, ip, 'failed', reason.substring(0, 255), '');
+            } catch (ignore) {
+                // keep going even if the log fails
+            }
+            return this._result(false, this.MSG_FAILED, '', '');
+        }
+    },
+
+    // checks the form, null means all good
+    // the page checks too but these are the ones that count
+    validate: function(f) {
+        if (!f.first_name) {
+            return this._problem('first_name', 'Please enter your first name.');
+        }
+        if (!f.last_name) {
+            return this._problem('last_name', 'Please enter your last name.');
+        }
+        if (f.first_name.length > 40 || f.last_name.length > 40) {
+            return this._problem(f.first_name.length > 40 ? 'first_name' : 'last_name',
+                'Names can be at most 40 characters.');
+        }
+        if (!f.email) {
+            return this._problem('email', 'Please enter your email address.');
+        }
+        if (f.email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) {
+            return this._problem('email', 'Please enter a valid email address, for example name@example.com.');
+        }
+        if (f.phone) {
+            var digits = f.phone.replace(/\D/g, '');
+            if (digits.length < 7 || digits.length > 15) {
+                return this._problem('phone', 'Enter a phone number with 7 to 15 digits, for example 555-0101, or leave it blank.');
+            }
+        }
+        if ((f.contact_preference == 'phone' || f.contact_preference == 'text') && !f.phone) {
+            return this._problem('phone', 'Please enter a phone number, because you chose to be contacted by phone or text.');
+        }
+        // household answers are required and have to make sense
+        var numberMsgs = {
+            age: 'Please type your age in years, for example 34.',
+            household_size: 'Please type how many people live in your home, including you, for example 3.',
+            monthly_income: 'Please type your household income per month in whole dollars, for example 2400. Type 0 if there is none.'
+        };
+        for (var i = 0; i < this.HOUSEHOLD_NUMBERS.length; i++) {
+            var n = this.HOUSEHOLD_NUMBERS[i];
+            var v = f[n[0]];
+            if (!/^[0-9]+$/.test(v) || Number(v) < n[2] || Number(v) > n[3]) {
+                return this._problem(n[0], numberMsgs[n[0]]);
+            }
+        }
+        if (!f.county_resident) {
+            return this._problem('county_resident', 'Please tell us if you live in Maple County. Pick Not sure if you do not know.');
+        }
+        if (!f.password) {
+            return this._problem('password', 'Please choose a password.');
+        }
+        if (f.password.length < 8 || f.password.length > 128 ||
+            !/[A-Za-z]/.test(f.password) || !/[0-9]/.test(f.password)) {
+            return this._problem('password', 'Your password needs at least 8 characters, with at least one letter and one number.');
+        }
+        if (f.password !== f.confirm_password) {
+            return this._problem('confirm_password', 'The two passwords do not match. Please type them again.');
+        }
+        if (!f.agreed_to_terms) {
+            return this._problem('agreed_to_terms', 'Please tick the box to agree that NeighborHub may share your request with partner organizations.');
+        }
+        return null;
+    },
+
+    // only keep the fields we expect, password stays only in here
+    _clean: function(form) {
+        form = form || {};
+        var self = this;
+
+        function txt(v) {
+            return (v === null || v === undefined) ? '' : String(v).replace(/^\s+|\s+$/g, '');
+        }
+        var pref = txt(form.contact_preference).toLowerCase();
+        var area = txt(form.service_area);
+        var terms = form.agreed_to_terms;
+        var county = txt(form.county_resident).toLowerCase();
+        // numbers: "2,400" or "$2400" -> "2400", blank stays blank
+        function num(v) {
+            return txt(v).replace(/[,$\s]/g, '');
+        }
+        return {
+            first_name: txt(form.first_name),
+            last_name: txt(form.last_name),
+            email: txt(form.email).toLowerCase(),
+            phone: txt(form.phone),
+            contact_preference: self.CONTACT_PREFERENCES.indexOf(pref) > -1 ? pref : 'email',
+            service_area: self._areaExists(area) ? area : '',
+            password: (form.password === null || form.password === undefined) ? '' : String(form.password),
+            confirm_password: (form.confirm_password === null || form.confirm_password === undefined) ? '' : String(form.confirm_password),
+            agreed_to_terms: terms === true || terms === 'true',
+            age: num(form.age),
+            household_size: num(form.household_size),
+            monthly_income: num(form.monthly_income),
+            county_resident: self.COUNTY_CHOICES.indexOf(county) > -1 ? county : ''
+        };
+    },
+
+    // area comes in as a sys_id, make sure it is a real Service Area
+    _areaExists: function(sysId) {
+        if (!sysId || !/^[0-9a-f]{32}$/.test(sysId)) {
+            return false;
+        }
+        var a = new GlideRecord(this.AREA_TABLE);
+        return a.get(sysId);
+    },
+
+    _clientIP: function() {
+        try {
+            return String(gs.getSession().getClientIP() || '');
+        } catch (e) {
+            return '';
+        }
+    },
+
+    // how many tries from this IP in the last hour
+    _attemptsLastHour: function(ip) {
+        var since = new GlideDateTime();
+        since.addSeconds(-3600);
+        var ga = new GlideAggregate(this.REQUEST_TABLE);
+        ga.addQuery('client_ip', ip);
+        ga.addQuery('sys_created_on', '>=', since);
+        ga.addAggregate('COUNT');
+        ga.query();
+        return ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) || 0 : 0;
+    },
+
+    _userExists: function(email) {
+        var u = new GlideRecord('sys_user');
+        u.addQuery('user_name', email).addOrCondition('email', email);
+        u.setLimit(1);
+        u.query();
+        return u.hasNext();
+    },
+
+    _roleId: function(roleName) {
+        var r = new GlideRecord('sys_user_role');
+        if (r.get('name', roleName)) {
+            return r.getUniqueValue();
+        }
+        return '';
+    },
+
+    _createUser: function(f) {
+        var u = new GlideRecord('sys_user');
+        u.initialize();
+        u.setValue('user_name', f.email);
+        u.setValue('first_name', f.first_name);
+        u.setValue('last_name', f.last_name);
+        u.setValue('email', f.email);
+        if (f.phone) {
+            u.setValue('mobile_phone', f.phone);
+        }
+        // household answers (the form already checked them)
+        for (var i = 0; i < this.HOUSEHOLD_NUMBERS.length; i++) {
+            var n = this.HOUSEHOLD_NUMBERS[i];
+            if (u.isValidField(n[1])) {
+                u.setValue(n[1], parseInt(f[n[0]], 10));
+            }
+        }
+        if (f.county_resident && u.isValidField(this.COUNTY_FIELD)) {
+            u.setValue(this.COUNTY_FIELD, f.county_resident);
+        }
+        u.setValue('active', true);
+        u.setValue('password_needs_reset', false);
+        // setDisplayValue encrypts the password, setValue would not
+        u.user_password.setDisplayValue(f.password);
+        return u.insert() || '';
+    },
+
+    _addRole: function(userId, roleId) {
+        var ur = new GlideRecord('sys_user_has_role');
+        ur.initialize();
+        ur.setValue('user', userId);
+        ur.setValue('role', roleId);
+        return !!ur.insert();
+    },
+
+    _removeUser: function(userId) {
+        try {
+            var u = new GlideRecord('sys_user');
+            if (u.get(userId)) {
+                return !!u.deleteRecord();
+            }
+        } catch (e) {
+            // could not remove it
+        }
+        return false;
+    },
+
+    // one log record per try, no password on it
+    _logRequest: function(f, ip, status, reason, userId) {
+        var acr = new GlideRecord(this.REQUEST_TABLE);
+        acr.initialize();
+        acr.setValue('first_name', f.first_name.substring(0, 40));
+        acr.setValue('last_name', f.last_name.substring(0, 40));
+        acr.setValue('email', f.email.substring(0, 100));
+        acr.setValue('phone', f.phone.substring(0, 40));
+        acr.setValue('contact_preference', f.contact_preference);
+        acr.setValue('service_area', f.service_area);
+        acr.setValue('agreed_to_terms', f.agreed_to_terms);
+        acr.setValue('status', status);
+        acr.setValue('failure_reason', reason || '');
+        acr.setValue('created_from', 'portal');
+        acr.setValue('client_ip', ip);
+        if (userId) {
+            acr.setValue('user', userId);
+        }
+        return acr.insert() ? acr : null;
+    },
+
+    _problem: function(field, message) {
+        return {
+            field: field,
+            message: message
+        };
+    },
+
+    _result: function(ok, message, field, userName) {
+        return {
+            ok: ok,
+            message: message,
+            field: field || '',
+            user_name: userName || ''
+        };
+    },
+
+    type: 'NHAccountService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-09 18:44:27</sys_created_on>
+        <sys_id>69ed26c0f06093107f449a66c6df2230</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>NHAccountService</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_include_69ed26c0f06093107f449a66c6df2230</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-09 20:29:21</sys_updated_on>
+    </sys_script_include>
+</record_update>

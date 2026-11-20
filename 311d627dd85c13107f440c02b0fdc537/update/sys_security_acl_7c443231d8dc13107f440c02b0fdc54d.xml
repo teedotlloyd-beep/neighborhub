@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>true</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Allow read for records in x_1234_neighborhub_assistance_request, for users with role x_1234_neighborhub.resident, and if the ACL script returns true.</description>
+        <local_or_existing>Existing</local_or_existing>
+        <name>x_1234_neighborhub_assistance_request</name>
+        <operation display_value="read">read</operation>
+        <script><![CDATA[answer = current.resident == gs.getUserID() || current.opened_by == gs.getUserID();]]></script>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-02 19:16:04</sys_created_on>
+        <sys_id>7c443231d8dc13107f440c02b0fdc54d</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>x_1234_neighborhub_assistance_request</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_security_acl_7c443231d8dc13107f440c02b0fdc54d</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-06 15:14:50</sys_updated_on>
+        <type display_value="record">record</type>
+        <u_role/>
+    </sys_security_acl>
+</record_update>

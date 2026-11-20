@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="u_groups" label="groups" language="en" table="x_1234_neighborhub_nh_resident_import">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>u_groups</element>
+            <help/>
+            <hint/>
+            <label>groups</label>
+            <language>en</language>
+            <name>x_1234_neighborhub_nh_resident_import</name>
+            <plural>groups</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-11-04 15:21:06</sys_created_on>
+            <sys_id>d2a198a6d4d413107f44152a835c5295</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>groups</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_documentation_x_1234_neighborhub_nh_resident_import_u_groups_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-11-04 15:21:06</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1234_neighborhub.NeighborHubEligibility</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>NeighborHubEligibility</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var NeighborHubEligibility = Class.create();
+NeighborHubEligibility.prototype = {
+    initialize: function() {},
+
+    _num: function(gr, field) {
+        var v = gr.getValue(field);
+        return (v === null || v === '') ? null : parseInt(v, 10);
+    },
+
+    _bool: function(gr, field) {
+        var v = gr.getValue(field);
+        return v == '1' || v == 'true';
+    },
+
+    /* Returns {reasons: [...], unknown: [...]} for one request + resource */
+    check: function(req, res) {
+        var reasons = [],
+            unknown = [];
+        var age = this._num(req, 'age');
+        var income = this._num(req, 'monthly_income');
+        var minAge = this._num(res, 'min_age');
+        var maxAge = this._num(res, 'max_age');
+        var limit = this._num(res, 'income_limit');
+
+        if (minAge !== null) {
+            if (age === null) unknown.push('age');
+            else if (age < minAge) reasons.push('This program is for people age ' + minAge + ' and older.');
+        }
+        if (maxAge !== null) {
+            if (age === null) {
+                if (unknown.indexOf('age') < 0) unknown.push('age');
+            } else if (age > maxAge) reasons.push('This program is for people age ' + maxAge + ' and younger.');
+        }
+        if (limit !== null) {
+            if (income === null) unknown.push('monthly income');
+            else if (income > limit) reasons.push('This program is for households earning up to $' + limit + ' a month.');
+        }
+        if (this._bool(res, 'county_required')) {
+            var c = req.getValue('lives_in_county');
+            if (!c) unknown.push('Maple County residency');
+            else if (c == 'no') reasons.push('This program is only for people who live in Maple County.');
+        }
+        if (this._bool(res, 'in_area_only') && res.getValue('service_area') != 'countywide' &&
+            req.getValue('service_area') != res.getValue('service_area')) {
+            reasons.push('This program only serves ' + res.getDisplayValue('service_area') + '.');
+        }
+        return {
+            reasons: reasons,
+            unknown: unknown
+        };
+    },
+
+    /* Up to 3 active resources in the same category the resident qualifies for */
+    alternatives: function(req, res) {
+        var list = [];
+        var gr = new GlideRecord('x_nbh_resource');
+        gr.addActiveQuery();
+        gr.addQuery('category', req.getValue('category'));
+        gr.addQuery('sys_id', '!=', res.getUniqueValue());
+        gr.query();
+        while (gr.next()) {
+            if (this.check(req, gr).reasons.length) continue;
+            var area = gr.getValue('service_area');
+            var score = (area == req.getValue('service_area') ? 2 : (area == 'countywide' ? 1 : 0)) +
+                (this._bool(gr, 'partner_review_required') ? 0 : 0.5);
+            list.push({
+                id: gr.getUniqueValue(),
+                score: score
+            });
+        }
+        list.sort(function(a, b) {
+            return b.score - a.score;
+        });
+        return list.slice(0, 3).map(function(x) {
+            return x.id;
+        });
+    },
+
+    /* Returns {decision, reasons[], suggestions[]} */
+    decide: function(req, res) {
+        if (!this._bool(res, 'active'))
+            return {
+                decision: 'denied',
+                reasons: ['This program is not taking referrals right now.'],
+                suggestions: this.alternatives(req, res)
+            };
+        var c = this.check(req, res);
+        if (c.reasons.length)
+            return {
+                decision: 'denied',
+                reasons: c.reasons,
+                suggestions: this.alternatives(req, res)
+            };
+        if (c.unknown.length)
+            return {
+                decision: 'partner_review',
+                reasons: ['We need the organization to check your ' + c.unknown.join(' and ') + '.'],
+                suggestions: []
+            };
+        if (this._bool(res, 'partner_review_required'))
+            return {
+                decision: 'partner_review',
+                reasons: ['This program asks the organization to review each referral.'],
+                suggestions: []
+            };
+        return {
+            decision: 'approved',
+            reasons: [],
+            suggestions: []
+        };
+    },
+
+    type: 'NeighborHubEligibility'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-04 20:08:16</sys_created_on>
+        <sys_id>a913d5a6d45053107f44152a835c52df</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NeighborHubEligibility</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_include_a913d5a6d45053107f44152a835c52df</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-04 20:08:16</sys_updated_on>
+    </sys_script_include>
+</record_update>

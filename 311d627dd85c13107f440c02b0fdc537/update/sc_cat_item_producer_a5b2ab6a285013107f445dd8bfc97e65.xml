@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_producer">
+    <sc_cat_item_producer action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <allow_edit>false</allow_edit>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <can_cancel>false</can_cancel>
+        <category display_value="NeighborHub">5994ab6e285013107f445dd8bfc97ea7</category>
+        <cc_render_type>web</cc_render_type>
+        <checked_out/>
+        <cost>0</cost>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description><![CDATA[<p>Tell us what you need and a NeighborHub coordinator will connect you with a local organization that can help, usually within two business days. The &#34;About you&#34; questions help us check whether a program fits you.</p>
+<p>You can check the status anytime under <strong>My Requests</strong>.</p>
+<div style="background: #FDF1D6; border-radius: 4px; padding: 12px 14px; color: #8a5a00; margin-top: 12px;">Only share what we need to help you. Do not include Social Security numbers, medical records or bank details.</div>]]></description>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>Request Assistance</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</owner>
+        <picture/>
+        <post_insert_script><![CDATA[/**
+* This script is executed after the record is generated. 
+* `current` Is the GlideRecord produced by Record Producer. Use `current.update()` to update the record
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></post_insert_script>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=a5b2ab6a285013107f445dd8bfc97e65&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <redirect_url>generated_record</redirect_url>
+        <request_method/>
+        <roles/>
+        <save_options/>
+        <save_script><![CDATA[/**
+* This script is executed at every step save in Catalog Builder. 
+* This script is executed before `Script` is executed.
+* `current` Is the GlideRecord produced by Record Producer. 
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></save_script>
+        <sc_catalogs>42c423ae285013107f445dd8bfc97ef3</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <script><![CDATA[// Record producer: Request Assistance  (What it will contain tab > Script)
+// The mapped answers are already on `current` when this runs.
+// `current` = the new Assistance Request, `producer` = the answers.
+
+// the request is always for the person filling in the form
+// save how they want us to contact them
+current.contact_method = producer.contact_type;
+current.resident = gs.getUserID();
+
+// give staff a readable title if it was left blank
+if (current.short_description.nil()) {
+    current.short_description = 'Help needed: ' + current.category.getDisplayValue();
+}
+
+// only keep a phone number if they want a call or a text
+if (current.getValue('contact_method') == 'email') {
+    current.contact_phone = '';
+}
+
+// About you numbers are optional. Only copy them if something was typed,
+// so a skipped answer stays blank (blank = the partner checks it) and not 0.
+// The variables have their own names (about_...) so they are never copied
+// to the fields automatically. [variable, field]
+var numberAnswers = [
+    ['about_age', 'age'],
+    ['about_household', 'household_size'],
+    ['about_income', 'monthly_income']
+];
+for (var i = 0; i < numberAnswers.length; i++) {
+    var raw = (producer[numberAnswers[i][0]] + '').replace(/[^0-9]/g, ''); // "2,400" -> "2400"
+    if (raw.length > 0) {
+        current.setValue(numberAnswers[i][1], parseInt(raw, 10));
+    }
+}
+
+gs.addInfoMessage('Thank you. We received your request. A coordinator will contact you by ' +
+    current.contact_method.getDisplayValue().toLowerCase() + ', usually within two business days.');
+
+// after submit, send portal users to their requests page
+producer.portal_redirect = '?id=nh_my_requests';
+
+// save the household answers on the resident's own user record
+// so the form fills them in next time (skipped answers are left alone)
+new x_1234_neighborhub.NHHousehold().saveAnswers({
+    age: producer.about_age + '',
+    household: producer.about_household + '',
+    income: producer.about_income + '',
+    county: producer.county_resident + ''
+});]]></script>
+        <secondary_owners/>
+        <short_description>Get connected to help with job placement, food, housing or transportation.</short_description>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item_producer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-05 06:36:39</sys_created_on>
+        <sys_id>a5b2ab6a285013107f445dd8bfc97e65</sys_id>
+        <sys_mod_count>110</sys_mod_count>
+        <sys_name>Request Assistance</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sc_cat_item_producer_a5b2ab6a285013107f445dd8bfc97e65</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-16 21:52:25</sys_updated_on>
+        <table_name>x_1234_neighborhub_assistance_request</table_name>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <turn_off_nowassist_conversation>false</turn_off_nowassist_conversation>
+        <type>item</type>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>113</version>
+        <view/>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+    </sc_cat_item_producer>
+    <sys_translated_text action="delete_multiple" query="documentkey=a5b2ab6a285013107f445dd8bfc97e65"/>
+    <fx_price action="delete_multiple" query="id=a5b2ab6a285013107f445dd8bfc97e65"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>a5b2ab6a285013107f445dd8bfc97e65</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-05 06:36:40</sys_created_on>
+        <sys_id>a133abaa285013107f445dd8bfc97e29</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-05 06:36:40</sys_updated_on>
+        <table>sc_cat_item_producer</table>
+        <type>calculated</type>
+    </fx_price>
+</record_update>

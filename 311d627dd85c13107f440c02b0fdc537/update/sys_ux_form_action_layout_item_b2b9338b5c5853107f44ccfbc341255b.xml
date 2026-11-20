@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action_layout_item">
+    <sys_ux_form_action_layout_item action="INSERT_OR_UPDATE">
+        <action display_value="Override: deny">f2b9ff4b5c5853107f44ccfbc34125b6</action>
+        <active>true</active>
+        <animate_icon>false</animate_icon>
+        <color>secondary</color>
+        <description/>
+        <icon/>
+        <item_type>action</item_type>
+        <label>Override: deny</label>
+        <layout_group/>
+        <name>Override: deny</name>
+        <order>100</order>
+        <overflow>false</overflow>
+        <sys_class_name>sys_ux_form_action_layout_item</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-06 21:32:01</sys_created_on>
+        <sys_id>b2b9338b5c5853107f44ccfbc341255b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Override: deny</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_ux_form_action_layout_item_b2b9338b5c5853107f44ccfbc341255b</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-06 21:32:01</sys_updated_on>
+        <table>x_1234_neighborhub_referral</table>
+    </sys_ux_form_action_layout_item>
+</record_update>

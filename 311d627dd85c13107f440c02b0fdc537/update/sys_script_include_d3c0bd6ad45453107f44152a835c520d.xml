@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1234_neighborhub.NHEligibility</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>NeighborHub referral eligibility rules and suggestions. Used by Flow 3 and the referral outcome rules.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>NHEligibility</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/*
+ * NHEligibility - NeighborHub Script Include
+ * Checks if a resident meets a resource's requirements and suggests other
+ * resources when they don't. Flow 3 and our referral business rules use it.
+ *
+ * How it decides:
+ *   - We only check requirements that are filled in on the resource.
+ *   - If a requirement is clearly not met, the referral is not eligible.
+ *   - If the resident left an answer blank, we don't deny them. The partner decides.
+ *   - If the resource says "Partner must review", the partner decides.
+ *
+ * Call it with: new x_1234_neighborhub.NHEligibility().check(referralSysId)
+ */
+var NHEligibility = Class.create();
+NHEligibility.prototype = {
+
+    MAX_SUGGESTIONS: 3,
+    RESOURCE_TABLE: 'x_1234_neighborhub_resource',
+    REQUEST_TABLE: 'x_1234_neighborhub_assistance_request',
+    REFERRAL_TABLE: 'x_1234_neighborhub_referral',
+    AREA_TABLE: 'x_1234_neighborhub_service_area',
+    COUNTYWIDE_VALUE: 'countywide_all_of_maple_county', // how Countywide is stored in Service Area
+
+    initialize: function() {},
+
+    // Check one referral (Flow 3 uses this first)
+    check: function(referralSysId) {
+        var out = {
+            result: 'unknown',
+            reasons: [],
+            missing: [],
+            suggestions: ''
+        };
+
+        var parts = this._load(referralSysId);
+        if (!parts) {
+            out.missing.push('The referral is missing its assistance request or community resource, so it could not be checked automatically.');
+            return out;
+        }
+
+        var ev = this.evaluate(parts.resource, parts.request);
+        out.result = ev.result;
+        out.reasons = ev.reasons;
+        out.missing = ev.missing;
+
+        if (ev.result == 'not_eligible') {
+            out.suggestions = this.suggest(parts.resource, parts.request, this.MAX_SUGGESTIONS);
+        }
+        return out;
+    },
+
+    // The partner (or the coordinator) answered the approval.
+    // Their comment becomes the reason the resident sees.
+    partnerDecision: function(referralSysId, approved) {
+        var out = {
+            result: approved ? 'eligible' : 'not_eligible',
+            reasons: [],
+            missing: [],
+            suggestions: ''
+        };
+
+        var comment = this.getApprovalComment(referralSysId, approved ? 'approved' : 'rejected');
+        if (comment) {
+            out.reasons.push(comment);
+        } else if (!approved) {
+            // Polite message if the partner didn't leave a comment
+            out.reasons.push('The partner reviewed this referral and is not able to accept it at this time.');
+        }
+
+        if (!approved) {
+            out.suggestions = this.suggestForReferral(referralSysId);
+        }
+        return out;
+    },
+
+    // Get suggestions for a denied referral (partner said no or coordinator override)
+    suggestForReferral: function(referralSysId) {
+        var parts = this._load(referralSysId);
+        if (!parts) {
+            return '';
+        }
+        return this.suggest(parts.resource, parts.request, this.MAX_SUGGESTIONS);
+    },
+
+    // Same thing, but our business rule passes in the records it already has
+    suggestFor: function(resourceGr, requestGr) {
+        return this.suggest(resourceGr, requestGr, this.MAX_SUGGESTIONS);
+    },
+
+    // Compare one resource's requirements to one request's answers.
+    // This only reads data, it doesn't save anything.
+    evaluate: function(resourceGr, requestGr) {
+        var reasons = []; // what the resident will see
+        var missing = []; // blank answers, only staff see these
+
+        var minAge = this._req(resourceGr, 'minimum_age');
+        var maxAge = this._req(resourceGr, 'maximum_age');
+        var incomeLimit = this._req(resourceGr, 'income_limit');
+        var needCounty = this._isTrue(resourceGr.getValue('county_only'));
+        var needArea = this._isTrue(resourceGr.getValue('must_live_in_service_area'));
+        var partnerReview = this._isTrue(resourceGr.getValue('partner_review'));
+
+        // Age
+        if (minAge !== null || maxAge !== null) {
+            var age = this._num(requestGr.getValue('age'));
+            if (age === null || age <= 0) {
+                missing.push('Age was not given.');
+            } else if ((minAge !== null && age < minAge) || (maxAge !== null && age > maxAge)) {
+                reasons.push(this._ageText(minAge, maxAge));
+            }
+        }
+
+        // Monthly income (0 counts as an answer, only empty is blank)
+        if (incomeLimit !== null) {
+            var income = this._num(requestGr.getValue('monthly_income'));
+            if (income === null) {
+                missing.push('Monthly household income was not given.');
+            } else if (income > incomeLimit) {
+                reasons.push('This program is for households earning up to $' +
+                    this._money(incomeLimit) + ' a month.');
+            }
+        }
+
+      // Lives in Maple County
+        if (needCounty) {
+            var county = requestGr.getValue('county_resident');
+            if (county == 'no') {
+                reasons.push('This program is for Maple County residents.');
+            } else if (county == 'not_sure') {
+                // Not sure isn't a yes, so the partner has to check where they live
+                missing.push('Resident answered "Not sure" to "Do you live in Maple County?". The partner needs to check.');
+            } else if (county != 'yes') {
+                // blank (or anything else that isn't yes) also goes to the partner
+                missing.push('"Do you live in Maple County?" was not answered.');
+            }
+        }
+
+
+        // Lives in the resource's service area
+        var resArea = resourceGr.getValue('service_area');
+        if (needArea && resArea && !this._isCountywide(resArea)) {
+            var reqArea = requestGr.getValue('service_area');
+            if (!reqArea) {
+                missing.push('Where the resident lives (Service area) was not given.');
+            } else if (reqArea != resArea) {
+                reasons.push('This program serves ' +
+                    resourceGr.getDisplayValue('service_area') + ' residents only.');
+            }
+        }
+
+        // Partner has to review it themselves
+        if (partnerReview) {
+            missing.push('This resource has a requirement the partner checks by hand (Partner must review).');
+        }
+
+        var result = 'eligible';
+        if (reasons.length > 0) {
+            result = 'not_eligible'; // a clear "no" comes first
+        } else if (missing.length > 0) {
+            result = 'unknown'; // blank answers go to the partner, never a denial
+        }
+        return {
+            result: result,
+            reasons: reasons,
+            missing: missing
+        };
+    },
+
+    // Find up to 3 other active resources in the same category that the
+    // resident qualifies for. Their own area first, then countywide, then the rest.
+    suggest: function(resourceGr, requestGr, limit) {
+        limit = limit || this.MAX_SUGGESTIONS;
+        var reqArea = requestGr.getValue('service_area');
+
+        // Sort them into three groups
+        var sameArea = [];
+        var countywide = [];
+        var others = [];
+
+        var cand = new GlideRecord(this.RESOURCE_TABLE);
+        cand.addQuery('active', true);
+        cand.addQuery('category', resourceGr.getValue('category'));
+        cand.addQuery('sys_id', '!=', resourceGr.getUniqueValue());
+        cand.orderBy('code');
+        cand.query();
+        while (cand.next()) {
+            if (this.evaluate(cand, requestGr).result != 'eligible') {
+                continue; // only suggest ones we're sure about
+            }
+            var area = cand.getValue('service_area');
+            if (reqArea && area == reqArea && !this._isCountywide(area)) {
+                sameArea.push(cand.getUniqueValue());
+            } else if (this._isCountywide(area)) {
+                countywide.push(cand.getUniqueValue());
+            } else {
+                others.push(cand.getUniqueValue());
+            }
+        }
+        return sameArea.concat(countywide, others).slice(0, limit).join(',');
+    },
+
+    // Get the partner's latest comment from the approval record.
+    // (If you get a cross-scope message, allow read access to sysapproval_approver.)
+    getApprovalComment: function(referralSysId, state) {
+        var appr = new GlideRecord('sysapproval_approver');
+        appr.addEncodedQuery('sysapproval=' + referralSysId + '^ORdocument_id=' + referralSysId);
+        appr.addQuery('state', state);
+        appr.orderByDesc('sys_updated_on');
+        appr.setLimit(1);
+        appr.query();
+        if (!appr.next()) {
+            return '';
+        }
+        // Take the newest comment and drop the date/name line at the top
+        var entry = appr.comments.getJournalEntry(1) || '';
+        var lines = entry.split('\n');
+        if (lines.length > 1 && lines[0].indexOf(' - ') > -1) {
+            lines.shift();
+        }
+        return lines.join('\n').trim();
+    },
+
+    // Helper functions
+
+    _load: function(referralSysId) {
+        var ref = new GlideRecord(this.REFERRAL_TABLE);
+        if (!referralSysId || !ref.get(referralSysId)) {
+            return null;
+        }
+        var res = new GlideRecord(this.RESOURCE_TABLE);
+        var req = new GlideRecord(this.REQUEST_TABLE);
+        if (!res.get(ref.getValue('resource')) || !req.get(ref.getValue('request'))) {
+            return null;
+        }
+        return {
+            referral: ref,
+            resource: res,
+            request: req
+        };
+    },
+
+    // Is this service area Countywide?
+    _isCountywide: function(areaSysId) {
+        if (!areaSysId) {
+            return false;
+        }
+        if (!this._areaCache) {
+            this._areaCache = {};
+        }
+        if (this._areaCache[areaSysId] === undefined) {
+            var a = new GlideRecord(this.AREA_TABLE);
+            this._areaCache[areaSysId] = a.get(areaSysId) &&
+                (a.getValue('name') == this.COUNTYWIDE_VALUE ||
+                    String(a.getDisplayValue('name')).toLowerCase().indexOf('countywide') == 0);
+        }
+        return this._areaCache[areaSysId];
+    },
+
+    // A requirement number. Blank or 0 means no requirement.
+    _req: function(gr, field) {
+        var n = this._num(gr.getValue(field));
+        return (n === null || n <= 0) ? null : n;
+    },
+
+    // Turn a field into a number (null if blank)
+    _num: function(value) {
+        if (value === null || value === undefined || String(value).trim() === '') {
+            return null;
+        }
+        var n = parseInt(value, 10);
+        return isNaN(n) ? null : n;
+    },
+
+    // True/False fields can come back as 1/0 or true/false
+    _isTrue: function(value) {
+        var v = String(value);
+        return v == '1' || v == 'true';
+    },
+
+    _ageText: function(minAge, maxAge) {
+        if (minAge !== null && maxAge !== null) {
+            return 'This program is for ages ' + minAge + ' to ' + maxAge + '.';
+        }
+        if (minAge !== null) {
+            return 'This program is for ages ' + minAge + ' and older.';
+        }
+        return 'This program is for ages ' + maxAge + ' and younger.';
+    },
+
+    // Adds the comma, like 2400 -> 2,400
+    _money: function(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    },
+
+    type: 'NHEligibility'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-04 22:26:49</sys_created_on>
+        <sys_id>d3c0bd6ad45453107f44152a835c520d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>NHEligibility</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_include_d3c0bd6ad45453107f44152a835c520d</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-06 16:17:03</sys_updated_on>
+    </sys_script_include>
+</record_update>

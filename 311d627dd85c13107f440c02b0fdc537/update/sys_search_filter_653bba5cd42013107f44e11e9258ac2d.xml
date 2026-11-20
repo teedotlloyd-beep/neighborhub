@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter">
+    <sys_search_filter action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <ais_search_source/>
+        <label>Catalog Item</label>
+        <name>Now Assist Multi-Turn Catalog Ordering</name>
+        <order>200</order>
+        <search_context_config/>
+        <sys_class_name>sys_search_filter</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 14:11:15</sys_created_on>
+        <sys_id>653bba5cd42013107f44e11e9258ac2d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Multi-Turn Catalog Ordering</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_search_filter_653bba5cd42013107f44e11e9258ac2d</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 14:11:15</sys_updated_on>
+    </sys_search_filter>
+</record_update>

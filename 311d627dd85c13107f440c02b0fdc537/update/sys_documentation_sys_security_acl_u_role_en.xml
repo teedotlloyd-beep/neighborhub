@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="u_role" label="Role" language="en" table="sys_security_acl">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>u_role</element>
+            <help/>
+            <hint/>
+            <label>Role</label>
+            <language>en</language>
+            <name>sys_security_acl</name>
+            <plural>Roles</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>craig.labrie</sys_created_by>
+            <sys_created_on>2026-11-03 16:46:07</sys_created_on>
+            <sys_id>b18b574e455813107f441667cf28e9ba</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Role</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_documentation_sys_security_acl_u_role_en</sys_update_name>
+            <sys_updated_by>craig.labrie</sys_updated_by>
+            <sys_updated_on>2026-11-03 16:46:07</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

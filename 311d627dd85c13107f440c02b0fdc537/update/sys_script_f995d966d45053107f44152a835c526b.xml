@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1234_neighborhub_referral</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_1234_neighborhub_referral">decisionVALCHANGES^EQ<item display_value="-- None --" endquery="false" field="decision" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Update request from referral</name>
+        <order>300</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[// CL: This is the updated based on the failure of the original version to 
+
+(function executeRule(current, previous) {
+
+    // Get the parent Assistance Request
+    var req = current.request.getRefRecord();
+    if (!req.isValidRecord()) {
+        gs.error('NeighborHub: Parent request not found');
+        return;
+    }
+
+    // Do not change closed requests
+    var state = req.getValue('state');
+
+    if (state !== '3' && state !== '7') {
+
+        // Look for other approved or partner-review referrals
+        var referrals = new GlideRecord(current.getTableName());
+        referrals.addQuery('request', req.getUniqueValue());
+        referrals.addQuery('decision', 'IN',
+            'approved,partner_review');
+        referrals.setLimit(1);
+        referrals.query();
+
+        // Keep request Referred if a qualifying referral exists
+        req.setValue('state',
+            referrals.hasNext() ? '11' : '10');
+    }
+
+    // Record the referral decision in Work notes
+    var note = 'Referral ' +
+        current.getValue('number') +
+        ' to ' + current.resource.getDisplayValue() +
+        ': ' + current.decision.getDisplayValue();
+
+    if (current.getValue('decision') !== 'approved' &&
+        !current.decision_reasons.nil()) {
+        note += ' (' +
+            current.getValue('decision_reasons') + ')';
+    }
+
+    req.work_notes = note + '.';
+    req.update();
+
+})(current, previous);
+
+
+/*
+(function executeRule(current, previous) {
+    var req = new GlideRecord('x_nbh_assistance_request');
+    if (!req.get(current.getValue('assistance_request'))) return;
+    var closed = ['3', '7'].indexOf(req.getValue('state')) > -1;
+    if (!closed)
+        req.state = (current.getValue('decision') == 'denied') ? 10 : 11;   // Under review : Referred
+    var note = 'Referral ' + current.number + ' to ' + current.resource.getDisplayValue() + ': ' +
+               current.decision.getDisplayValue();
+    if (current.getValue('decision') != 'approved' && !current.decision_reasons.nil())
+        note += ' (' + current.decision_reasons + ')';
+    req.work_notes = note + '.';
+    req.update();
+})(current, previous);
+*/]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>craig.labrie</sys_created_by>
+        <sys_created_on>2026-11-04 20:18:30</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>f995d966d45053107f44152a835c526b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Update request from referral</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_script_f995d966d45053107f44152a835c526b</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-04 20:43:56</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=f995d966d45053107f44152a835c526b"/>
+</record_update>

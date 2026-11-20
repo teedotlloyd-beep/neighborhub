@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_script">
+    <sys_ui_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description/>
+        <global>false</global>
+        <ignore_in_now_experience>false</ignore_in_now_experience>
+        <name>x_1234_neighborhub.nh_active_menu</name>
+        <script><![CDATA[/* UI Script: nh_active_menu
+   Highlights the header menu item for the page you are on (like the prototype's header).
+   Added to the NeighborHub theme as a JS Include, so it runs on every portal page. */
+(function () {
+  // Pages that belong to the same menu item (first page in each group = the menu item's page)
+  var GROUPS = [
+    ['nh_home', 'index', ''],                         // Home (no ?id= also means Home)
+    ['nh_resources', 'nh_resource'],                  // Community Resources + a program's page
+    ['nh_request', 'sc_cat_item'],                    // Request Assistance (+ the stock catalog form)
+    ['nh_my_requests', 'ticket', 'requests'],         // My Requests + a request's ticket page
+    ['user_profile', 'nh_settings', 'nh_profile'],    // My Profile / Settings
+    ['kb_view2', 'kb_article', 'kb_search', 'kb_category', 'kb_home'] // Resident Help (knowledge)
+  ];
+
+  // Colors: green bar under the active item, like the prototype's underline
+  var CSS =
+    '.nh-active-link{position:relative;color:#fff !important;font-weight:700 !important;' +
+    'background:rgba(98,216,78,.14) !important;box-shadow:inset 0 -4px 0 #62D84E !important;border-radius:3px 3px 0 0;}' +
+    '.nh-active-link:hover,.nh-active-link:focus{color:#fff !important;}';
+
+  function addStyle() {
+    if (document.getElementById('nh-active-menu-css')) return;
+    var s = document.createElement('style');
+    s.id = 'nh-active-menu-css';
+    s.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function param(url, name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(url || '');
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function groupOf(id) {
+    id = id || '';
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].indexOf(id) > -1) return 'g' + i;
+    return id;
+  }
+
+  var lastKey = '';
+  function apply() {
+    addStyle();
+    var here = window.location.href;
+    var hereId = param(here, 'id') || '';
+    var hereSys = param(here, 'sys_id') || '';
+    var links = document.querySelectorAll('header a[href], .navbar a[href], .navbar-nav a[href], sp-header a[href]');
+    var key = here + '|' + links.length;
+    if (key === lastKey) return;          // nothing changed since last check
+    lastKey = key;
+
+    var best = null, bestScore = 0;
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      a.classList.remove('nh-active-link');
+      if (a.getAttribute('aria-current') === 'page') a.removeAttribute('aria-current');
+      var li = a.closest ? a.closest('li') : null;
+      if (li) li.classList.remove('active');
+
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('logout') > -1 || href === '#' || href.indexOf('javascript:') === 0) continue;
+      var linkId = param(href, 'id');
+      if (linkId === null && !/^\/?[a-z0-9_]*\/?$/i.test(href)) continue; // ignore links without ?id= (except the portal home)
+      var score = 0;
+      if (linkId === hereId && linkId !== null) score = 3;                                  // exact page
+      if (score && hereSys && param(href, 'sys_id') && param(href, 'sys_id') !== hereSys) score = 0; // a different catalog item
+      if (!score && groupOf(linkId || '') === groupOf(hereId)) score = 2;                   // same menu group
+      if (score > bestScore) { best = a; bestScore = score; }
+    }
+    if (best) {
+      best.classList.add('nh-active-link');
+      best.setAttribute('aria-current', 'page');
+      var bli = best.closest ? best.closest('li') : null;
+      if (bli) bli.classList.add('active');
+    }
+  }
+
+  // The portal changes pages without reloading, and the header draws after load: check twice a second.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  setInterval(apply, 500);
+})();]]></script>
+        <script_name>nh_active_menu</script_name>
+        <sys_class_name>sys_ui_script</sys_class_name>
+        <sys_created_by>Reena.Rani</sys_created_by>
+        <sys_created_on>2026-11-15 15:42:23</sys_created_on>
+        <sys_id>ddaf3802046013107f44882ac5e88fde</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1234_neighborhub.nh_active_menu</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_ui_script_ddaf3802046013107f44882ac5e88fde</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-15 15:42:23</sys_updated_on>
+        <ui_type>10</ui_type>
+        <use_scoped_format>false</use_scoped_format>
+    </sys_ui_script>
+</record_update>

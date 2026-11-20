@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $timeout) {
+    var c = this;
+
+    // Initialize form
+    function emptyForm() {
+        return {
+            first_name: '',
+            last_name: '',
+            email: '',
+            phone: '',
+            contact_preference: 'email',
+            service_area: '',
+            password: '',
+            confirm_password: '',
+            agreed_to_terms: false,
+            age: '',
+            household_size: '',
+            monthly_income: '',
+            county_resident: ''
+        };
+    }
+
+    c.form = emptyForm();
+    c.errors = {};
+    c.message = '';
+    c.busy = false;
+    c.done = false;
+    c.userName = '';
+
+    // Trim whitespace
+    function trim(v) {
+        return (v || '').replace(/^\s+|\s+$/g, '');
+    }
+
+    // Validate registration form
+    function check(f) {
+        var email = trim(f.email).toLowerCase();
+        var phone = trim(f.phone);
+        var pw = f.password || '';
+
+        if (!trim(f.first_name)) {
+            return {
+                field: 'first_name',
+                message: 'Please enter your first name.'
+            };
+        }
+
+        if (!trim(f.last_name)) {
+            return {
+                field: 'last_name',
+                message: 'Please enter your last name.'
+            };
+        }
+
+        if (trim(f.first_name).length > 40 ||
+            trim(f.last_name).length > 40) {
+            return {
+                field: trim(f.first_name).length > 40 ?
+                    'first_name' : 'last_name',
+                message: 'Names can be at most 40 characters.'
+            };
+        }
+
+        if (!email) {
+            return {
+                field: 'email',
+                message: 'Please enter your email address.'
+            };
+        }
+
+        if (email.length > 100 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            return {
+                field: 'email',
+                message: 'Please enter a valid email address, for example name@example.com.'
+            };
+        }
+
+        if (phone) {
+            var digits = phone.replace(/\D/g, '');
+
+            if (digits.length < 7 || digits.length > 15) {
+                return {
+                    field: 'phone',
+                    message: 'Enter a phone number with 7 to 15 digits, or leave it blank.'
+                };
+            }
+        }
+
+        if ((f.contact_preference == 'phone' ||
+            f.contact_preference == 'text') && !phone) {
+            return {
+                field: 'phone',
+                message: 'Please enter a phone number.'
+            };
+        }
+
+        var numbers = [
+            ['age', 0, 120, 'Please type your age in years, for example 34.'],
+            ['household_size', 1, 20, 'Please type how many people live in your home, including you, for example 3.'],
+            ['monthly_income', 0, 1000000, 'Please type your household income per month in whole dollars, for example 2400. Type 0 if there is none.']
+        ];
+
+        for (var i = 0; i < numbers.length; i++) {
+            var v = trim(f[numbers[i][0]]).replace(/[,$\s]/g, '');
+
+            if (!/^[0-9]+$/.test(v) ||
+                Number(v) < numbers[i][1] ||
+                Number(v) > numbers[i][2]) {
+                return {
+                    field: numbers[i][0],
+                    message: numbers[i][3]
+                };
+            }
+        }
+
+        if (!f.county_resident) {
+            return {
+                field: 'county_resident',
+                message: 'Please tell us if you live in Maple County. Pick Not sure if you do not know.'
+            };
+        }
+
+        if (!pw) {
+            return {
+                field: 'password',
+                message: 'Please choose a password.'
+            };
+        }
+
+        if (pw.length < 8 || pw.length > 128 ||
+            !/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) {
+            return {
+                field: 'password',
+                message: 'Your password needs at least 8 characters, with at least one letter and one number.'
+            };
+        }
+
+        if (pw !== (f.confirm_password || '')) {
+            return {
+                field: 'confirm_password',
+                message: 'The two passwords do not match. Please type them again.'
+            };
+        }
+
+        if (!f.agreed_to_terms) {
+            return {
+                field: 'agreed_to_terms',
+                message: 'Please tick the box to agree that NeighborHub may share your request with partner organizations.'
+            };
+        }
+
+        return null;
+    }
+
+    // Password strength indicators
+    c.pwLongEnough = function() {
+        return (c.form.password || '').length >= 8;
+    };
+
+    c.pwHasLetter = function() {
+        return /[A-Za-z]/.test(c.form.password || '');
+    };
+
+    c.pwHasNumber = function() {
+        return /[0-9]/.test(c.form.password || '');
+    };
+
+    // Check field errors
+    c.hasError = function(field) {
+        return !!c.errors[field];
+    };
+
+    // Focus on field with error
+    function focusField(field) {
+        $timeout(function() {
+            var el = document.getElementById('nhca-' + field);
+
+            if (el) {
+                el.focus();
+            }
+        });
+    }
+
+    // Show error message
+    function showProblem(field, message) {
+        c.message = message;
+
+        if (field) {
+            c.errors[field] = message;
+            focusField(field);
+        } else {
+            focusField('alert');
+        }
+    }
+
+    // Clear password fields
+    function clearPasswords() {
+        c.form.password = '';
+        c.form.confirm_password = '';
+    }
+
+    // Submit registration
+    c.submit = function() {
+        if (c.busy || c.done) {
+            return;
+        }
+
+        c.errors = {};
+        c.message = '';
+
+        // Validate form
+        var problem = check(c.form);
+
+        if (problem) {
+            showProblem(problem.field, problem.message);
+            return;
+        }
+
+        c.busy = true;
+
+        // Copy form data for server request
+        var payload = angular.copy(c.form);
+
+        // Send registration request
+        c.server.get({
+            action: 'register',
+            form: payload
+        }).then(function(r) {
+
+            c.busy = false;
+            payload = null;
+
+            // Clear passwords
+            clearPasswords();
+
+            var res = (r && r.data && r.data.result) || {
+                ok: false,
+                message: 'Sorry, we could not create your account right now. Please try again later.',
+                field: ''
+            };
+
+            if (res.ok) {
+                c.done = true;
+                c.userName = res.user_name;
+
+                c.form = emptyForm();
+
+                focusField('done');
+
+            } else {
+                showProblem(res.field, res.message);
+            }
+
+        }, function() {
+
+            c.busy = false;
+            payload = null;
+
+            clearPasswords();
+
+            showProblem(
+                '',
+                'Sorry, something went wrong. Please check your connection and try again.'
+            );
+
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* NH - Create account styles, our brand colors */
+$nh-navy: #0F2A4F;
+$nh-blue: #0784DD;
+$nh-green: #36B34E;
+$nh-orange: #F8A919;
+$nh-blue-dark: #0A66B0;     // link blue: links and button hover (readable on white)
+$nh-green-dark: #1E7A2E;    // "rule met" text (readable on white)
+$nh-error: #B3261E;         // error text (readable on white)
+$nh-text: #1F2433;
+$nh-muted: #525161;
+ 
+.nhca {
+  max-width: 640px;
+  margin: 24px auto;
+  color: $nh-text;
+  font-size: 16px;
+ 
+  a {
+    color: $nh-blue-dark;
+    text-decoration: underline;
+  }
+}
+ 
+.nhca-card {
+  background: #FFFFFF;
+  border-top: 6px solid $nh-navy;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 42, 79, 0.12);
+  padding: 24px;
+}
+ 
+.nhca-success {
+  border-top-color: $nh-green;
+}
+ 
+.nhca-title {
+  color: $nh-navy;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 12px;
+ 
+  &amp;:focus {
+    outline: 3px solid $nh-orange;
+    outline-offset: 2px;
+  }
+}
+ 
+.nhca-intro {
+  color: $nh-muted;
+  margin-bottom: 8px;
+}
+ 
+.nhca-req {
+  color: $nh-error;
+  font-weight: 700;
+}
+ 
+.nhca-alert {
+  background: #FDECEA;
+  border-left: 6px solid $nh-error;
+  color: $nh-error;
+  font-weight: 600;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 4px;
+ 
+  &amp;:focus {
+    outline: 3px solid $nh-orange;
+    outline-offset: 2px;
+  }
+}
+ 
+.nhca-fieldset {
+  border: 0;
+  margin: 16px 0 8px;
+  padding: 0;
+ 
+  legend {
+    border: 0;
+    color: $nh-navy;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+}
+ 
+.nhca-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+ 
+  .nhca-field {
+    flex: 1 1 240px;
+  }
+}
+ 
+.nhca-field {
+  margin-bottom: 16px;
+ 
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+ 
+  .form-control {
+    height: 44px;              // large touch target
+    font-size: 16px;           // stops phones from zooming in
+    border: 1px solid #8A94A6;
+    border-radius: 4px;
+ 
+    &amp;:focus {
+      border-color: $nh-blue;
+      box-shadow: 0 0 0 3px rgba(7, 132, 221, 0.35);
+      outline: none;
+    }
+  }
+ 
+  &amp;.has-error .form-control {
+    border: 2px solid $nh-error;
+  }
+}
+ 
+.nhca-help {
+  color: $nh-muted;
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+ 
+.nhca-err {
+  color: $nh-error;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+ 
+.nhca-rules {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: $nh-muted;
+ 
+  li.ok {
+    color: $nh-green-dark;
+    font-weight: 600;
+  }
+}
+ 
+.nhca-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+ 
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    min-height: 44px;
+    margin: 0;
+    cursor: pointer;
+  }
+ 
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+ 
+    &amp;:focus {
+      outline: 3px solid $nh-orange;
+      outline-offset: 2px;
+    }
+  }
+}
+ 
+.nhca-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+ 
+  input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex: 0 0 22px;
+ 
+    &amp;:focus {
+      outline: 3px solid $nh-orange;
+      outline-offset: 2px;
+    }
+  }
+ 
+  label {
+    flex: 1 1 200px;
+    font-weight: 400;
+  }
+ 
+  .nhca-err {
+    flex-basis: 100%;
+  }
+}
+ 
+.nhca-btn-primary {
+  background: $nh-navy;
+  border: 0;
+  border-radius: 6px;
+  color: #FFFFFF !important;
+  font-size: 17px;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 12px 24px;
+  text-decoration: none !important;
+ 
+  &amp;:hover,
+  &amp;:focus {
+    background: $nh-blue-dark;
+    color: #FFFFFF;
+  }
+ 
+  &amp;:focus {
+    outline: 3px solid $nh-orange;
+    outline-offset: 2px;
+  }
+ 
+  &amp;[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+ 
+.nhca-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+ 
+.nhca-small {
+  color: $nh-muted;
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+ 
+@media (max-width: 480px) {
+  .nhca {
+    margin: 8px auto;
+  }
+ 
+  .nhca-card {
+    padding: 16px;
+  }
+}
+ 
+.nhca-fieldset-inner {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+ 
+.nhca-legend-small {
+  border: 0;
+  color: $nh-text;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh-create-account</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - Create account</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - Create account (ID: nh-create-account)  Server script
+// Sends the form to NHAccountService and passes back the answer.
+// The password is never put in data, so it never comes back to the page.
+(function () {
+    data.loggedIn = gs.isLoggedIn();
+    data.userName = data.loggedIn ? gs.getUserDisplayName() : '';
+ 
+    // service areas for the drop-down, value is the sys_id
+    data.serviceAreas = [];
+    var area = new GlideRecord('x_1234_neighborhub_service_area');
+    area.orderBy('name');
+    area.query();
+    while (area.next()) {
+        data.serviceAreas.push({ value: area.getUniqueValue(), label: area.getDisplayValue() });
+    }
+ 
+    if (input && input.action == 'register') {
+        if (data.loggedIn) {
+            data.result = { ok: false, message: 'You are already signed in, so you already have an account.', field: '', user_name: '' };
+        } else {
+            data.result = new x_1234_neighborhub.NHAccountService().register(input.form);
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-09 19:23:15</sys_created_on>
+        <sys_id>cfe8360cf0a093107f449a66c6df2277</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>NH - Create account</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_cfe8360cf0a093107f449a66c6df2277</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-09 20:51:47</sys_updated_on>
+        <template><![CDATA[<!-- NH - Create account page. Links go to nh_login and nh_home. -->
+<div class="nhca">
+ 
+  <!-- Already signed in -->
+  <div ng-if="data.loggedIn" class="nhca-card">
+    <h2 class="nhca-title">You already have an account</h2>
+    <p>You are signed in<span ng-if="data.userName"> as <strong>{{data.userName}}</strong></span>.</p>
+    <a class="btn nhca-btn-primary" href="?id=nh_home">Go to Resident Home</a>
+  </div>
+ 
+  <!-- Account created -->
+  <div ng-if="!data.loggedIn && c.done" class="nhca-card nhca-success">
+    <h2 id="nhca-done" class="nhca-title" tabindex="-1">Your account is ready. Sign in with your email address.</h2>
+    <p>Welcome to NeighborHub. Your User ID is <strong>{{c.userName}}</strong>. Use it with the password you just chose.</p>
+    <p>After you sign in you can ask for help with job placement, food, housing or transportation.</p>
+    <a class="btn nhca-btn-primary" href="?id=nh_login">Sign in</a>
+  </div>
+ 
+  <!-- Sign-up form -->
+  <div ng-if="!data.loggedIn && !c.done" class="nhca-card">
+    <h2 class="nhca-title">Create your NeighborHub account</h2>
+    <p class="nhca-intro">It takes 2 minutes. Your User ID is your email address. Fields marked <span class="nhca-req" aria-hidden="true">*</span><span class="sr-only">with a star</span> are required.</p>
+    <p class="nhca-intro">Already have an account? <a href="?id=nh_login">Sign in</a></p>
+ 
+    <div id="nhca-alert" class="nhca-alert" role="alert" aria-live="assertive" tabindex="-1" ng-show="c.message">
+      {{c.message}}
+    </div>
+ 
+    <form name="nhcaForm" novalidate ng-submit="c.submit()" autocomplete="on">
+ 
+      <fieldset class="nhca-fieldset">
+        <legend>About you</legend>
+ 
+        <div class="nhca-row">
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('first_name')}">
+            <label for="nhca-first_name">First name <span class="nhca-req" aria-hidden="true">*</span></label>
+            <input id="nhca-first_name" class="form-control" type="text" maxlength="40" autocomplete="given-name"
+                   ng-model="c.form.first_name" aria-required="true"
+                   aria-invalid="{{c.hasError('first_name')}}" aria-describedby="nhca-first_name-err">
+            <p id="nhca-first_name-err" class="nhca-err" ng-show="c.hasError('first_name')">{{c.errors.first_name}}</p>
+          </div>
+ 
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('last_name')}">
+            <label for="nhca-last_name">Last name <span class="nhca-req" aria-hidden="true">*</span></label>
+            <input id="nhca-last_name" class="form-control" type="text" maxlength="40" autocomplete="family-name"
+                   ng-model="c.form.last_name" aria-required="true"
+                   aria-invalid="{{c.hasError('last_name')}}" aria-describedby="nhca-last_name-err">
+            <p id="nhca-last_name-err" class="nhca-err" ng-show="c.hasError('last_name')">{{c.errors.last_name}}</p>
+          </div>
+        </div>
+ 
+        <div class="nhca-field" ng-class="{'has-error': c.hasError('email')}">
+          <label for="nhca-email">Email address <span class="nhca-req" aria-hidden="true">*</span></label>
+          <input id="nhca-email" class="form-control" type="email" maxlength="100" autocomplete="email"
+                 ng-model="c.form.email" aria-required="true"
+                 aria-invalid="{{c.hasError('email')}}" aria-describedby="nhca-email-help nhca-email-err">
+          <p id="nhca-email-help" class="nhca-help">This will be your User ID when you sign in.</p>
+          <p id="nhca-email-err" class="nhca-err" ng-show="c.hasError('email')">{{c.errors.email}}</p>
+        </div>
+ 
+        <div class="nhca-field" ng-class="{'has-error': c.hasError('phone')}">
+          <label for="nhca-phone">Phone number (optional)</label>
+          <input id="nhca-phone" class="form-control" type="tel" maxlength="40" autocomplete="tel"
+                 ng-model="c.form.phone"
+                 aria-invalid="{{c.hasError('phone')}}" aria-describedby="nhca-phone-help nhca-phone-err">
+          <p id="nhca-phone-help" class="nhca-help">For example 555-0101. Needed if you want us to call or text you.</p>
+          <p id="nhca-phone-err" class="nhca-err" ng-show="c.hasError('phone')">{{c.errors.phone}}</p>
+        </div>
+ 
+        <div class="nhca-row">
+          <fieldset class="nhca-field nhca-fieldset-inner">
+            <legend class="nhca-legend-small">How should we contact you?</legend>
+            <div class="nhca-radios">
+              <label><input id="nhca-contact_preference" type="radio" name="nhcaPref" value="email" ng-model="c.form.contact_preference"> Email</label>
+              <label><input type="radio" name="nhcaPref" value="phone" ng-model="c.form.contact_preference"> Phone call</label>
+              <label><input type="radio" name="nhcaPref" value="text" ng-model="c.form.contact_preference"> Text message</label>
+            </div>
+          </fieldset>
+ 
+          <div class="nhca-field">
+            <label for="nhca-service_area">Where do you live? (optional)</label>
+            <select id="nhca-service_area" class="form-control" ng-model="c.form.service_area">
+              <option value="">Choose your area</option>
+              <option ng-repeat="a in data.serviceAreas" value="{{a.value}}">{{a.label}}</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+ 
+      <fieldset class="nhca-fieldset">
+        <legend>About your household</legend>
+        <p class="nhca-help">These help us check whether a program fits you. We fill them in for you each time you ask for help, and you can change them then.</p>
+ 
+        <div class="nhca-row">
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('age')}">
+            <label for="nhca-age">Your age <span class="nhca-req" aria-hidden="true">*</span></label>
+            <input id="nhca-age" class="form-control" type="text" inputmode="numeric" maxlength="3"
+                   ng-model="c.form.age" aria-required="true"
+                   aria-invalid="{{c.hasError('age')}}" aria-describedby="nhca-age-err">
+            <p id="nhca-age-err" class="nhca-err" ng-show="c.hasError('age')">{{c.errors.age}}</p>
+          </div>
+ 
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('household_size')}">
+            <label for="nhca-household_size">People in your home, including you <span class="nhca-req" aria-hidden="true">*</span></label>
+            <input id="nhca-household_size" class="form-control" type="text" inputmode="numeric" maxlength="2"
+                   ng-model="c.form.household_size" aria-required="true"
+                   aria-invalid="{{c.hasError('household_size')}}" aria-describedby="nhca-household_size-err">
+            <p id="nhca-household_size-err" class="nhca-err" ng-show="c.hasError('household_size')">{{c.errors.household_size}}</p>
+          </div>
+        </div>
+ 
+        <div class="nhca-row">
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('monthly_income')}">
+            <label for="nhca-monthly_income">Household income per month ($) <span class="nhca-req" aria-hidden="true">*</span></label>
+            <input id="nhca-monthly_income" class="form-control" type="text" inputmode="numeric" maxlength="10"
+                   ng-model="c.form.monthly_income" aria-required="true"
+                   aria-invalid="{{c.hasError('monthly_income')}}" aria-describedby="nhca-monthly_income-help nhca-monthly_income-err">
+            <p id="nhca-monthly_income-help" class="nhca-help">An estimate is fine, for example 2400.</p>
+            <p id="nhca-monthly_income-err" class="nhca-err" ng-show="c.hasError('monthly_income')">{{c.errors.monthly_income}}</p>
+          </div>
+ 
+          <div class="nhca-field" ng-class="{'has-error': c.hasError('county_resident')}">
+            <label for="nhca-county_resident">Do you live in Maple County? <span class="nhca-req" aria-hidden="true">*</span></label>
+            <select id="nhca-county_resident" class="form-control" ng-model="c.form.county_resident" aria-required="true"
+                    aria-invalid="{{c.hasError('county_resident')}}" aria-describedby="nhca-county_resident-err">
+              <option value="">Choose one</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="not_sure">Not sure</option>
+            </select>
+            <p id="nhca-county_resident-err" class="nhca-err" ng-show="c.hasError('county_resident')">{{c.errors.county_resident}}</p>
+          </div>
+        </div>
+      </fieldset>
+ 
+      <fieldset class="nhca-fieldset">
+        <legend>Choose a password</legend>
+ 
+        <div class="nhca-field" ng-class="{'has-error': c.hasError('password')}">
+          <label for="nhca-password">Password <span class="nhca-req" aria-hidden="true">*</span></label>
+          <input id="nhca-password" class="form-control" type="password" maxlength="128" autocomplete="new-password"
+                 ng-model="c.form.password" aria-required="true"
+                 aria-invalid="{{c.hasError('password')}}" aria-describedby="nhca-password-rules nhca-password-err">
+          <ul id="nhca-password-rules" class="nhca-rules">
+            <li ng-class="{'ok': c.pwLongEnough()}"><span aria-hidden="true">{{c.pwLongEnough() ? '&#10003;' : '&#8226;'}}</span> At least 8 characters</li>
+            <li ng-class="{'ok': c.pwHasLetter()}"><span aria-hidden="true">{{c.pwHasLetter() ? '&#10003;' : '&#8226;'}}</span> At least one letter</li>
+            <li ng-class="{'ok': c.pwHasNumber()}"><span aria-hidden="true">{{c.pwHasNumber() ? '&#10003;' : '&#8226;'}}</span> At least one number</li>
+          </ul>
+          <p id="nhca-password-err" class="nhca-err" ng-show="c.hasError('password')">{{c.errors.password}}</p>
+        </div>
+ 
+        <div class="nhca-field" ng-class="{'has-error': c.hasError('confirm_password')}">
+          <label for="nhca-confirm_password">Confirm password <span class="nhca-req" aria-hidden="true">*</span></label>
+          <input id="nhca-confirm_password" class="form-control" type="password" maxlength="128" autocomplete="new-password"
+                 ng-model="c.form.confirm_password" aria-required="true"
+                 aria-invalid="{{c.hasError('confirm_password')}}" aria-describedby="nhca-confirm_password-err">
+          <p id="nhca-confirm_password-err" class="nhca-err" ng-show="c.hasError('confirm_password')">{{c.errors.confirm_password}}</p>
+        </div>
+      </fieldset>
+ 
+      <div class="nhca-field nhca-terms" ng-class="{'has-error': c.hasError('agreed_to_terms')}">
+        <input id="nhca-agreed_to_terms" type="checkbox" ng-model="c.form.agreed_to_terms"
+               aria-required="true" aria-invalid="{{c.hasError('agreed_to_terms')}}" aria-describedby="nhca-agreed_to_terms-err">
+        <label for="nhca-agreed_to_terms">I agree that NeighborHub may share my request with partner organizations to find me help. <span class="nhca-req" aria-hidden="true">*</span></label>
+        <p id="nhca-agreed_to_terms-err" class="nhca-err" ng-show="c.hasError('agreed_to_terms')">{{c.errors.agreed_to_terms}}</p>
+      </div>
+ 
+      <button type="submit" class="btn nhca-btn-primary nhca-submit" ng-disabled="c.busy" aria-busy="{{c.busy}}">
+        <span ng-if="!c.busy">Create account</span>
+        <span ng-if="c.busy">Creating your account...</span>
+      </button>
+    </form>
+ 
+    <p class="nhca-small">We never share your password. NeighborHub staff cannot see it. If you forget it, use <strong>Forgot password</strong> on the sign-in page.</p>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

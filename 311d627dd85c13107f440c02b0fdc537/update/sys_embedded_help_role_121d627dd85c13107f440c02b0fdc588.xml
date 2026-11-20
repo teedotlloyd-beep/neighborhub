@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>10</order>
+        <role display_value="x_1234_neighborhub.admin" name="x_1234_neighborhub.admin">521d627dd85c13107f440c02b0fdc584</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>craig.labrie</sys_created_by>
+        <sys_created_on>2026-11-02 18:44:47</sys_created_on>
+        <sys_id>121d627dd85c13107f440c02b0fdc588</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>521d627dd85c13107f440c02b0fdc584</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sys_embedded_help_role_121d627dd85c13107f440c02b0fdc588</sys_update_name>
+        <sys_updated_by>craig.labrie</sys_updated_by>
+        <sys_updated_on>2026-11-02 18:44:47</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

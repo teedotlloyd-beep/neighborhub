@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="c2848bf1d85053107f440c02b0fdc578" sys_domain="global" table="x_1234_neighborhub_assistance_request" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:27:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>16848bf1d85053107f440c02b0fdc57d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1234_neighborhub_assistance_request" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">c2848bf1d85053107f440c02b0fdc578</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">03d4ba71d8dc13107f440c02b0fdc553</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:27:11</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:27:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5a848bf1d85053107f440c02b0fdc57e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1234_neighborhub_assistance_request" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">c2848bf1d85053107f440c02b0fdc578</sys_ui_form>
+            <sys_ui_section caption="About the Household" display_value="About the Household" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">0e848bf1d85053107f440c02b0fdc574</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:27:11</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:29:16</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f8054375d85053107f440c02b0fdc59d</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1234_neighborhub_assistance_request" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">c2848bf1d85053107f440c02b0fdc578</sys_ui_form>
+            <sys_ui_section caption="Notes" display_value="Notes" name="x_1234_neighborhub_assistance_request" sys_domain="global" view="Default view">7c054375d85053107f440c02b0fdc595</sys_ui_section>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-04 20:33:26</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1234_neighborhub_assistance_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-02 20:27:10</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c2848bf1d85053107f440c02b0fdc578</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1234_neighborhub_assistance_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_ui_form_sections_c2848bf1d85053107f440c02b0fdc578</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-02 20:27:10</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

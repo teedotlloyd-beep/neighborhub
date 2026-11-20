@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_regex">
+    <question_regex action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <name>NH-Whole number </name>
+        <regex>"Please type a whole number using digits only, for example 2400."&#13;
+</regex>
+        <regex_flag/>
+        <sys_class_name>question_regex</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-06 14:33:24</sys_created_on>
+        <sys_id>5ea996075cd813107f44ccfbc3412510</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH-Whole number </sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>question_regex_5ea996075cd813107f44ccfbc3412510</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-06 14:33:24</sys_updated_on>
+        <validation_message>Input is not correct</validation_message>
+    </question_regex>
+    <sys_translated_text action="delete_multiple" query="documentkey=5ea996075cd813107f44ccfbc3412510"/>
+</record_update>

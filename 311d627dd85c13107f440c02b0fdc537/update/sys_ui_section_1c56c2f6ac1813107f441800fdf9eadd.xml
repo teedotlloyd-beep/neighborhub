@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Follow-up" section_id="1c56c2f6ac1813107f441800fdf9eadd" sys_domain="global" table="x_1234_neighborhub_referral" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>follow_up_date</element>
+            <position>0</position>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 18:42:30</sys_created_on>
+            <sys_id>42590ebeac1813107f441800fdf9eaa0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Follow-up" display_value="Follow-up" name="x_1234_neighborhub_referral" sys_domain="global" view="Default view">1c56c2f6ac1813107f441800fdf9eadd</sys_ui_section>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 18:42:30</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>outcome</element>
+            <position>1</position>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 18:42:30</sys_created_on>
+            <sys_id>0a590ebeac1813107f441800fdf9eaa0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Follow-up" display_value="Follow-up" name="x_1234_neighborhub_referral" sys_domain="global" view="Default view">1c56c2f6ac1813107f441800fdf9eadd</sys_ui_section>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 18:42:30</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 18:42:30</sys_created_on>
+            <sys_id>ce590ebeac1813107f441800fdf9eaa0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Follow-up" display_value="Follow-up" name="x_1234_neighborhub_referral" sys_domain="global" view="Default view">1c56c2f6ac1813107f441800fdf9eadd</sys_ui_section>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 18:42:30</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>overdue</element>
+            <position>3</position>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 18:42:30</sys_created_on>
+            <sys_id>86590ebeac1813107f441800fdf9eaa1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Follow-up" display_value="Follow-up" name="x_1234_neighborhub_referral" sys_domain="global" view="Default view">1c56c2f6ac1813107f441800fdf9eadd</sys_ui_section>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 18:42:30</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Follow-up</caption>
+            <header>false</header>
+            <name>x_1234_neighborhub_referral</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 18:29:17</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>1c56c2f6ac1813107f441800fdf9eadd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1234_neighborhub_referral</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_ui_section_1c56c2f6ac1813107f441800fdf9eadd</sys_update_name>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 18:29:17</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

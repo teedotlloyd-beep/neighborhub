@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <caller_access/>
+        <derived_priority>100</derived_priority>
+        <description>Approved referral passed its follow-up date with no outcome.</description>
+        <event_name>x_1234_neighborhub.referral.overdue</event_name>
+        <fired_by>NH nightly job.</fired_by>
+        <priority>100</priority>
+        <queue/>
+        <suffix>referral.overdue</suffix>
+        <sys_class_name>sysevent_register</sys_class_name>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-05 18:59:28</sys_created_on>
+        <sys_id>d30dc6f6ac5813107f441800fdf9ea4d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1234_neighborhub.referral.overdue</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sysevent_register_d30dc6f6ac5813107f441800fdf9ea4d</sys_update_name>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-05 18:59:28</sys_updated_on>
+        <table>x_1234_neighborhub_referral</table>
+    </sysevent_register>
+</record_update>

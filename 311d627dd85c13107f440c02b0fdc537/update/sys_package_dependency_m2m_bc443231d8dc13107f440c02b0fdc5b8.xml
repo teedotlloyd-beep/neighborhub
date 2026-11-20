@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="Task table schema" source="com.glide.task">68a46ebf292103107f44f3a98c1824cb</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>thomas.pfister</sys_created_by>
+        <sys_created_on>2026-11-02 19:16:05</sys_created_on>
+        <sys_id>bc443231d8dc13107f440c02b0fdc5b8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_updated_by>thomas.pfister</sys_updated_by>
+        <sys_updated_on>2026-11-02 19:16:05</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

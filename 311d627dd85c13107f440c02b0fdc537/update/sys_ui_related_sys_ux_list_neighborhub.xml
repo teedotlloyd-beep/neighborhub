@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_related sys_domain="global" table="sys_ux_list" version="2" view="neighborhub">
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <group_by_field/>
+            <list_id display_value="UX List - NeighborHub" name="sys_ux_list" related_list="NULL" sys_domain="global" view="8dcbfbbeac1853107f441800fdf9ea62">e6fbbffeac1853107f441800fdf9ea23</list_id>
+            <order_by/>
+            <position>0</position>
+            <related_list>sys_ux_applicability_m2m_list.list</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-06 03:03:21</sys_created_on>
+            <sys_id>66fbbffeac1853107f441800fdf9ea24</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-06 03:03:21</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list action="INSERT_OR_UPDATE">
+            <calculated_name>UX List - NeighborHub</calculated_name>
+            <filter/>
+            <name>sys_ux_list</name>
+            <order_by/>
+            <position/>
+            <related_list/>
+            <sys_class_name>sys_ui_related_list</sys_class_name>
+            <sys_created_by>thomas.pfister</sys_created_by>
+            <sys_created_on>2026-11-06 03:03:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e6fbbffeac1853107f441800fdf9ea23</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>UX List - NeighborHub</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_ui_related_sys_ux_list_neighborhub</sys_update_name>
+            <sys_updated_by>thomas.pfister</sys_updated_by>
+            <sys_updated_on>2026-11-06 03:03:21</sys_updated_on>
+            <sys_user/>
+            <view display_value="NeighborHub" name="neighborhub">8dcbfbbeac1853107f441800fdf9ea62</view>
+            <view_name/>
+        </sys_ui_related_list>
+    </sys_ui_related>
+</record_update>

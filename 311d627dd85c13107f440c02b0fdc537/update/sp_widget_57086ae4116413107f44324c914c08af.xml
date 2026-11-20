@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.nh-home { color: #2B2F36; }&#13;
+.nh-hero { background: linear-gradient(120deg, #032D42, #0B4F4A 55%, #1F8A4C); color: #fff;&#13;
+  border-radius: 12px; padding: 28px 24px; margin-bottom: 24px; }&#13;
+.nh-hero h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; }&#13;
+.nh-hero p { max-width: 640px; font-size: 16px; }&#13;
+.nh-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }&#13;
+.nh-stats strong { display: block; font-size: 24px; }&#13;
+.nh-stats span { font-size: 13px; opacity: .9; }&#13;
+.nh-h2 { color: #032D42; font-size: 20px; margin: 24px 0 12px; }&#13;
+.nh-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }&#13;
+.nh-tile { display: block; background: #fff; border: 1px solid #C9D1DC; border-radius: 10px;&#13;
+  padding: 16px; color: #032D42; text-decoration: none; }&#13;
+.nh-tile:hover, .nh-tile:focus { border-color: #0784DD; text-decoration: none; }&#13;
+.nh-tile i { font-size: 22px; color: #0784DD; display: block; margin-bottom: 8px; }&#13;
+.nh-tile strong { display: block; font-size: 16px; }&#13;
+.nh-tile span { color: #525161; font-size: 13px; }&#13;
+.nh-main { background: #032D42; color: #fff; }&#13;
+.nh-main i, .nh-main span { color: #fff; }&#13;
+.nh-today i { color: #B26A00; }&#13;
+.nh-cats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }&#13;
+.nh-cats li { background: #ECF2EF; border-radius: 16px; padding: 6px 12px; }&#13;
+.nh-cats a { color: #0A3867; font-weight: 600; }&#13;
+.nh-count { margin-left: 6px; color: #525161; }&#13;
+.nh-211 { margin-top: 24px; color: #525161; }&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_home3</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH-Home 3</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - Home   (ID: nh_home)   Server script
+(function () {
+    // If the lookup below cannot find the form, paste the Request Assistance sys_id here.
+    var REQUEST_ITEM_SYS_ID = '';
+    // Set to true once the chat assistant (stretch goal) exists.
+    var SHOW_ASSISTANT = false;
+ 
+    var itemId = REQUEST_ITEM_SYS_ID;
+    if (!itemId) {
+        var item = new GlideRecord('sc_cat_item');
+        if (item.get('name', 'Request Assistance')) {
+            itemId = item.getUniqueValue();
+        }
+    }
+    data.formUrl = '?id=sc_cat_item&sys_id=' + itemId;
+    data.showAssistant = SHOW_ASSISTANT;
+ 
+    // numbers for the banner
+    data.programs = countOf('x_1234_neighborhub_resource', 'active=true');
+    data.partners = countOf('x_1234_neighborhub_partner', 'active=true');
+ 
+    // categories with how many active programs each has
+    data.categories = [
+        { value: 'job_placement', label: 'Job placement', icon: 'fa-briefcase', text: 'Job search, training and placement' },
+        { value: 'food', label: 'Food assistance', icon: 'fa-shopping-basket', text: 'Pantries, meals and grocery help' },
+        { value: 'housing', label: 'Housing assistance', icon: 'fa-home', text: 'Shelter, rent help and housing programs' },
+        { value: 'transportation', label: 'Transportation', icon: 'fa-bus', text: 'Rides, bus passes and transit help' }
+    ];
+    for (var i = 0; i < data.categories.length; i++) {
+        data.categories[i].count = countOf('x_1234_neighborhub_resource',
+            'active=true^category=' + data.categories[i].value);
+    }
+ 
+    function countOf(table, query) {
+        var ga = new GlideAggregate(table);
+        ga.addEncodedQuery(query);
+        ga.addAggregate('COUNT');
+        ga.query();
+        return ga.next() ? ga.getAggregate('COUNT') : 0;
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>Reena.Rani</sys_created_by>
+        <sys_created_on>2026-11-11 07:27:21</sys_created_on>
+        <sys_id>57086ae4116413107f44324c914c08af</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>NH-Home 3</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_57086ae4116413107f44324c914c08af</sys_update_name>
+        <sys_updated_by>Reena.Rani</sys_updated_by>
+        <sys_updated_on>2026-11-11 07:27:21</sys_updated_on>
+        <template><![CDATA[<div>
+<h2 class="nh-h2">Browse by category</h2>
+  <ul class="nh-cats">
+    <li ng-repeat="c in data.categories">
+      <a ng-href="?id=nh_resources&category={{c.value}}">{{c.label}}</a>
+      <span class="nh-count">{{c.count}}</span></li>
+  </ul>
+ 
+  <p class="nh-211">Need help right now? Call 211.</p>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

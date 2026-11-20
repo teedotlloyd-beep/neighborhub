@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+};
+// Widget: NH - Request Assistance (ID: nh_request) Client script
+api.controller = function ($location, $timeout, $window, $element) {
+  var c = this;
+  c.q = '';
+  c.done = null;
+  c.busy = false;
+
+  function blank() {
+    return { category: '', short: '', desc: '', how_soon: '', area: '', contact: 'email',
+             phone: '', age: '', hh: '', inc: '', county: '', resource: '' };
+  }
+  function start() {
+    c.f = blank();
+    if (c.data.prefill) {
+      c.f.category = c.data.prefill.category || '';
+      c.f.how_soon = c.data.prefill.how_soon || '';
+      c.f.resource = c.data.prefill.resource || '';
+      c.f.short = c.data.prefill.short || '';
+    }
+    c.err = {};
+    c.formErr = false;
+    c.message = '';
+  }
+  start();
+
+  // Search Catalog box: opens Community Resources with ?q=
+  c.search = function () {
+    var q = (c.q || '').trim();
+    if (q) $location.search({ id: 'nh_resources', q: q });
+  };
+
+  // Order box previews, like the prototype
+  c.priorityPreview = function () {
+    return c.f.how_soon ? c.data.priorityFromUrg[c.f.how_soon] : 'Set from \u201cHow soon\u201d';
+  };
+  c.routePreview = function () {
+    return c.f.category ? c.data.routeNames[c.f.category] + ', Resource Coordinator' : 'Set from the kind of help';
+  };
+
+  function validate() {
+    var f = c.f, err = {};
+    var val = function (k) { return String(f[k] == null ? '' : f[k]).trim(); };
+    if (!val('category')) err.category = 'Choose the kind of help you need.';
+    if (!val('desc')) err.desc = 'Tell us a little about your situation.';
+    if (!val('how_soon')) err.how_soon = 'Choose how soon you need help.';
+    if (!val('area')) err.area = 'Choose where you live.';
+    if (f.contact !== 'email' && !/^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$|^\d{3}-\d{4}$/.test(val('phone')))
+      err.phone = 'Type a phone number like 555-0101 or 312-555-0101.';
+    ['age', 'hh', 'inc'].forEach(function (k) {
+      var v = val(k).replace(/,/g, '');
+      if (v !== '' && !/^[0-9]{1,7}$/.test(v)) err[k] = 'Please type a whole number using digits only, for example 2400.';
+    });
+    return err;
+  }
+
+  function showFirstError() {
+    $timeout(function () {
+      var first = $element[0].querySelector('.err:not(.ng-hide)');
+      if (first) first.scrollIntoView({ block: 'center' });
+    });
+  }
+
+  c.submit = function () {
+    if (c.busy) return;
+    c.err = validate();
+    c.formErr = Object.keys(c.err).length > 0;
+    c.message = '';
+    if (c.formErr) { showFirstError(); return; }
+    c.busy = true;
+    c.server.get({ action: 'submit', form: c.f }).then(function (r) {
+      c.busy = false;
+      var res = r.data.result || {};
+      if (!res.ok) {
+        c.err = res.errors || {};
+        c.formErr = Object.keys(c.err).length > 0;
+        c.message = res.message || '';
+        showFirstError();
+        return;
+      }
+      c.done = res;   // show the confirmation
+      start();        // and empty every field for next time
+      $window.scrollTo(0, 0);
+    }, function () {
+      c.busy = false;
+      c.message = 'We could not save your request. Please try again or call 211.';
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Widget: NH - Request Assistance (ID: nh_request) CSS: the prototype's styles */&#13;
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap');&#13;
+&#13;
+.nh-ra { font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #2B2F36; }&#13;
+.nh-ra * { box-sizing: border-box; }&#13;
+.nh-ra h1, .nh-ra h2 { color: #1B2330; line-height: 1.2; margin: 0; font-weight: 600; }&#13;
+.nh-ra h1 { font-size: 30px; font-weight: 500; }&#13;
+.nh-ra h2 { font-size: 24px; font-weight: 500; }&#13;
+.nh-ra p { margin: 0; }&#13;
+.nh-ra a { color: #17703D; }&#13;
+.nh-ra a:hover { color: #0F5530; }&#13;
+.nh-ra button, .nh-ra input, .nh-ra select, .nh-ra textarea { font: inherit; color: inherit; }&#13;
+.nh-ra :focus-visible { outline: 2px solid #17703D; outline-offset: 2px; }&#13;
+.nh-ra .muted { color: #5E6470; }&#13;
+.nh-ra .small { font-size: 15px; }&#13;
+.nh-ra .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }&#13;
+&#13;
+/* Breadcrumb and search */&#13;
+.nh-ra .crumbbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }&#13;
+.nh-ra .crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 19px; list-style: none; padding: 0; margin: 0; }&#13;
+.nh-ra .crumbs li { display: flex; align-items: center; gap: 6px; }&#13;
+.nh-ra .crumbs li + li::before { content: ""; width: 8px; height: 8px; border-right: 2px solid #2B2F36; border-top: 2px solid #2B2F36;&#13;
+                                 transform: rotate(45deg); margin: 0 10px 0 2px; }&#13;
+.nh-ra .crumbs a { color: #2B2F36; text-decoration: none; }&#13;
+.nh-ra .crumbs a:hover { text-decoration: underline; }&#13;
+.nh-ra .crumbs [aria-current] { font-weight: 700; color: #1B2330; }&#13;
+.nh-ra .search { display: flex; flex: 0 1 500px; min-width: 0; }&#13;
+.nh-ra .search input { flex: 1; min-width: 0; border: 1px solid #B9BEC6; border-right: 0; background: #fff; padding: 10px 14px;&#13;
+                       font-size: 18px; border-radius: 3px 0 0 3px; }&#13;
+.nh-ra .search button { border: 1px solid #B9BEC6; background: #fff; width: 50px; border-radius: 0 3px 3px 0; cursor: pointer;&#13;
+                        display: grid; place-items: center; }&#13;
+.nh-ra .search button:hover { background: #F7F8FA; }&#13;
+&#13;
+/* Two columns: form on the left, order box on the right */&#13;
+.nh-ra .sp.item { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }&#13;
+.nh-ra .box { background: #fff; border: 1px solid #D6D9DE; box-shadow: 0 1px 3px rgba(20, 30, 45, .12); border-radius: 3px; }&#13;
+.nh-ra .mainbox { padding: 26px 32px 30px; border-top: 4px solid #62D84E; }&#13;
+.nh-ra .orderbox { padding: 20px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 92px;&#13;
+                   border-top: 4px solid #62D84E; background: #F3F8F5; }&#13;
+.nh-ra .orderbox dl { margin: 0; display: flex; flex-direction: column; gap: 2px; }&#13;
+.nh-ra .orderbox dt { font-size: 15px; color: #5E6470; font-weight: 400; }&#13;
+.nh-ra .orderbox dd { margin: 0 0 8px; font-weight: 600; color: #1B2330; }&#13;
+&#13;
+/* Item header */&#13;
+.nh-ra .itemhead { display: flex; gap: 18px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #D6D9DE; }&#13;
+.nh-ra .itemhead .ic { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #E4EEFA; overflow: hidden; }&#13;
+.nh-ra .itemhead .ic img { width: 64px; height: 64px; }&#13;
+.nh-ra .itemdesc { padding-block: 16px; border-bottom: 1px solid #D6D9DE; max-width: 75ch; }&#13;
+&#13;
+/* Form */&#13;
+.nh-ra .form { display: flex; flex-direction: column; gap: 22px; margin-top: 22px; }&#13;
+.nh-ra .q { display: flex; flex-direction: column; gap: 6px; }&#13;
+.nh-ra .q &gt; label, .nh-ra .q &gt; .qlabel { font-weight: 600; color: #1B2330; margin: 0; }&#13;
+.nh-ra .req::before { content: "* "; color: #C8372D; }&#13;
+.nh-ra .help { font-size: 15px; color: #5E6470; }&#13;
+.nh-ra .err { font-size: 15px; color: #8A1F17; background: #FCE4E2; padding: 4px 8px; border-radius: 3px; align-self: flex-start; }&#13;
+.nh-ra .field { padding: 9px 12px; border-radius: 3px; border: 1px solid #B9BEC6; background: #fff; width: 100%; height: auto; }&#13;
+.nh-ra select.field { height: 44px; }&#13;
+.nh-ra .field:focus { border-color: #17703D; box-shadow: 0 0 0 2px rgba(23, 112, 61, .2); outline: none; }&#13;
+.nh-ra .radios { display: flex; flex-direction: column; gap: 6px; }&#13;
+.nh-ra .radios label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; margin: 0; }&#13;
+.nh-ra .radios input { width: 17px; height: 17px; margin: 0; accent-color: #17703D; }&#13;
+&#13;
+/* Notices */&#13;
+.nh-ra .notice { background: #E4EEFA; color: #0A3867; border-radius: 3px; padding: 12px 14px; font-size: 16px; }&#13;
+.nh-ra .notice.warn { background: #FFF1D1; color: #6B4700; }&#13;
+.nh-ra .notice.ok { background: #E3F4E7; color: #14632A; }&#13;
+.nh-ra .notice.bad { background: #FCE4E2; color: #8A1F17; }&#13;
+&#13;
+/* About you (optional) */&#13;
+.nh-ra fieldset { border: 1px solid #D6D9DE; border-radius: 3px; padding: 0; margin: 0; min-width: 0; }&#13;
+.nh-ra fieldset legend { display: contents; }&#13;
+.nh-ra fieldset .fh { background: #F7F8FA; border-bottom: 1px solid #D6D9DE; padding: 10px 16px; font-weight: 600; color: #1B2330; font-size: 17px; }&#13;
+.nh-ra fieldset .fb { padding: 16px; display: flex; flex-direction: column; gap: 18px; }&#13;
+.nh-ra .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }&#13;
+&#13;
+/* Buttons */&#13;
+.nh-ra .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 3px; padding: 9px 16px;&#13;
+              font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; font-size: 17px; line-height: 1.2; }&#13;
+.nh-ra .btn.primary { background: #62D84E; color: #032D42; }&#13;
+.nh-ra .btn.primary:hover { filter: brightness(1.1); color: #032D42; }&#13;
+.nh-ra .btn.primary[disabled] { opacity: .6; cursor: wait; }&#13;
+.nh-ra .btn.secondary { background: #fff; color: #17703D; border-color: #B9BEC6; }&#13;
+.nh-ra .btn.secondary:hover { background: #F7F8FA; }&#13;
+.nh-ra .btn.block { width: 100%; padding: 13px; font-size: 18px; font-weight: 700; }&#13;
+&#13;
+/* Signed out and submitted */&#13;
+.nh-ra .auth { padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 760px; border-top: 4px solid #62D84E; }&#13;
+.nh-ra .success { padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 760px; border-top: 4px solid #62D84E; }&#13;
+.nh-ra .success .num { font-size: 29px; font-weight: 700; color: #17703D; }&#13;
+.nh-ra .kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 16px; margin: 0; }&#13;
+.nh-ra .kv dt { color: #5E6470; font-weight: 400; }&#13;
+.nh-ra .kv dd { margin: 0; }&#13;
+&#13;
+/* Narrow screens */&#13;
+@media (max-width: 900px) {&#13;
+  .nh-ra .sp.item { grid-template-columns: 1fr; }&#13;
+  .nh-ra .orderbox { position: static; }&#13;
+}&#13;
+@media (max-width: 600px) {&#13;
+  .nh-ra .two { grid-template-columns: 1fr; }&#13;
+  .nh-ra .mainbox { padding: 18px; }&#13;
+  .nh-ra .crumbs { font-size: 16px; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>nh_request_assistance</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>NH - Request Assistance</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// Widget: NH - Request Assistance (ID: nh_request) Server script
+// The prototype's Request Assistance page. Saves the Assistance Request directly,
+// doing what the record producer script did, so Rule 1 (priority) and Flow 1 (routing) still run.
+(function () {
+  var TABLE = 'x_1234_neighborhub_assistance_request';
+  var COUNTYWIDE = 'countywide_all_of_maple_county';
+  var CATS = [
+    { value: 'job_placement', label: 'Job placement' },
+    { value: 'food', label: 'Food assistance' },
+    { value: 'housing', label: 'Housing assistance' },
+    { value: 'transportation', label: 'Transportation' }
+  ];
+  var URGENCY = [
+    { value: 'today', label: 'I need help today' },
+    { value: 'this_week', label: 'Within a week' },
+    { value: 'not_urgent', label: 'Not urgent' }
+  ];
+  var CONTACT = [
+    { value: 'email', label: 'Email' },
+    { value: 'phone', label: 'Phone call' },
+    { value: 'text', label: 'Text message' }
+  ];
+  var PRIORITY_FROM_URG = { today: 'Urgent', this_week: 'High', not_urgent: 'Standard' };
+  // Flow 1 routing, for the "Routed to" preview (user names of the coordinators)
+  var ROUTE = { food: 'david.okafor', job_placement: 'david.okafor', housing: 'maya.chen', transportation: 'maya.chen' };
+
+  function labelOf(list, value) {
+    for (var i = 0; i < list.length; i++) if (list[i].value == value) return list[i].label;
+    return '';
+  }
+  function userName(userName) {
+    var u = new GlideRecord('sys_user');
+    return (userName && u.get('user_name', userName)) ? u.getDisplayValue('name') : '';
+  }
+
+  // ---------- Submit ----------
+  if (input && input.action === 'submit') {
+    data.result = submit(input.form || {});
+    return;
+  }
+
+  function submit(f) {
+    if (!gs.isLoggedIn()) return { ok: false, message: 'Please sign in to request help.' };
+    var err = {};
+    var val = function (k) { return ((f[k] === undefined || f[k] === null) ? '' : String(f[k])).trim(); };
+    var cat = val('category'), urg = val('how_soon'), area = val('area'), cp = val('contact') || 'email';
+    if (!labelOf(CATS, cat)) err.category = 'Choose the kind of help you need.';
+    if (!val('desc')) err.desc = 'Tell us a little about your situation.';
+    if (!labelOf(URGENCY, urg)) err.how_soon = 'Choose how soon you need help.';
+    if (!area) err.area = 'Choose where you live.';
+    var phone = val('phone');
+    if (cp !== 'email' && !/^\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$|^\d{3}-\d{4}$/.test(phone))
+      err.phone = 'Type a phone number like 555-0101 or 312-555-0101.';
+    var num = function (k) {
+      var v = val(k).replace(/,/g, '');
+      if (v === '') return null;
+      if (!/^[0-9]{1,7}$/.test(v)) { err[k] = 'Please type a whole number using digits only, for example 2400.'; return null; }
+      return parseInt(v, 10);
+    };
+    var age = num('age'), hh = num('hh'), inc = num('inc');
+    for (var k in err) return { ok: false, errors: err };
+
+    var gr = new GlideRecord(TABLE);
+    gr.initialize();
+    gr.setValue('resident', gs.getUserID());
+    gr.setValue('category', cat);
+    gr.setValue('urgenc0', urg);
+    gr.setValue('service_area', area);
+    gr.setValue('contact_method', cp);
+    gr.setValue('description', val('desc'));
+    gr.setValue('short_description', val('short') || ('Help needed: ' + labelOf(CATS, cat)));
+    if (cp !== 'email') gr.setValue('contact_phone', phone);
+    if (age !== null) gr.setValue('age', age);
+    if (hh !== null) gr.setValue('household_size', hh);
+    if (inc !== null) gr.setValue('monthly_income', inc);
+    var county = val('county');
+    if (county === 'yes' || county === 'no') gr.setValue('county_resident', county);
+    if (val('resource')) gr.setValue('resource_of_interest', val('resource'));
+    var id = gr.insert();
+    if (!id) return { ok: false, message: 'We could not save your request. Please try again or call 211.' };
+
+    gr.get(id); // re-read: Rule 1 has set the priority
+    var me = gs.getUser();
+    return {
+      ok: true,
+      sys_id: id,
+      table: TABLE,
+      number: gr.getValue('number'),
+      category: labelOf(CATS, cat).toLowerCase(),
+      priority: gr.getDisplayValue('priority_level') || PRIORITY_FROM_URG[urg],
+      contact: labelOf(CONTACT, cp),
+      coordinator: userName(ROUTE[cat]) || 'a resource coordinator',
+      firstName: (gs.getUserDisplayName() || '').split(' ')[0],
+      email: me.getEmail() || ''
+    };
+  }
+
+  // ---------- Page data ----------
+  data.isGuest = !gs.isLoggedIn();
+  data.iconUrl = options.icon_url || 'nh-help.png';
+  data.myRequestsUrl = '?id=' + (options.my_requests_page || 'nh_my_requests');
+  data.cats = CATS;
+  data.urgency = URGENCY;
+  data.contact = CONTACT;
+  data.priorityFromUrg = PRIORITY_FROM_URG;
+  data.userName = gs.getUserDisplayName() || 'You';
+
+  data.routeNames = {};
+  for (var c in ROUTE) data.routeNames[c] = userName(ROUTE[c]) || 'A resource coordinator';
+
+  // Where do you live? (service areas; Countywide becomes "Somewhere else in Maple County", last)
+  data.areas = [];
+  var countywide = null;
+  var sa = new GlideRecord('x_1234_neighborhub_service_area');
+  if (sa.isValidField('active')) sa.addQuery('active', true);
+  sa.orderBy('name');
+  sa.query();
+  while (sa.next()) {
+    var label = sa.getDisplayValue();
+    if (sa.getValue('name') == COUNTYWIDE || /countywide/i.test(label)) {
+      countywide = { value: sa.getUniqueValue(), label: 'Somewhere else in Maple County' };
+    } else {
+      data.areas.push({ value: sa.getUniqueValue(), label: label });
+    }
+  }
+  if (countywide) data.areas.push(countywide);
+
+  // Pre-fill from the link: &category= (or &cat=), &how_soon= (or &urg=), &code=R-001
+  data.prefill = {
+    category: $sp.getParameter('category') || $sp.getParameter('cat') || '',
+    how_soon: $sp.getParameter('how_soon') || $sp.getParameter('urg') || '',
+    resource: '',
+    short: ''
+  };
+  var code = $sp.getParameter('code');
+  if (code) {
+    var res = new GlideRecord('x_1234_neighborhub_resource');
+    if (res.isValidField('code') && res.get('code', code)) {
+      data.prefill.resource = res.getUniqueValue();
+      data.prefill.short = 'Interested in ' + res.getDisplayValue();
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-13 03:39:05</sys_created_on>
+        <sys_id>3696c495186853107f446cd0eb5c575b</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>NH - Request Assistance</sys_name>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>sp_widget_3696c495186853107f446cd0eb5c575b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-13 15:44:48</sys_updated_on>
+        <template><![CDATA[<!-- Widget: NH - Request Assistance (ID: nh_request) HTML template: the prototype's page -->
+<div class="nh-ra">
+
+  <!-- Breadcrumb and Search Catalog -->
+  <div class="crumbbar">
+    <ol class="crumbs" aria-label="Breadcrumb">
+      <li><a href="?id=nh_home">Home</a></li>
+      <li ng-if="!c.done"><a href="?id=nh_home">Service Catalog</a></li>
+      <li ng-if="!c.done"><a href="?id=nh_home">Can We Help You?</a></li>
+      <li ng-if="!c.done"><span aria-current="page">Request Assistance</span></li>
+      <li ng-if="c.done"><a ng-href="{{data.myRequestsUrl}}">Requests</a></li>
+      <li ng-if="c.done"><span aria-current="page">{{c.done.number}}</span></li>
+    </ol>
+    <form class="search" role="search" ng-submit="c.search()" ng-if="!c.done">
+      <input type="search" ng-model="c.q" placeholder="Search Catalog" aria-label="Search Catalog">
+      <button type="submit" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.8-4.8"></path></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Signed out -->
+  <div class="box auth" ng-if="data.isGuest">
+    <h2>Sign in to request help</h2>
+    <p class="muted">Requests are tied to your NeighborHub account so you can check their status and see referral decisions.</p>
+    <div class="row">
+      <a class="btn primary" href="?id=nh_register">Create an account</a>
+      <a class="btn secondary" href="?id=login">Sign in</a>
+    </div>
+  </div>
+
+  <!-- Submitted -->
+  <div class="box success" role="status" ng-if="!data.isGuest && c.done">
+    <div class="notice ok">Request submitted.</div>
+    <div class="num">{{c.done.number}}</div>
+    <p>Thanks, {{c.done.firstName}}. Your request for <b>{{c.done.category}}</b> went to {{c.done.coordinator}}, a resource coordinator.<span ng-if="c.done.email"> We sent a confirmation to {{c.done.email}}.</span></p>
+    <dl class="kv">
+      <dt>Priority</dt><dd>{{c.done.priority}}</dd>
+      <dt>State</dt><dd>New</dd>
+      <dt>We'll contact you by</dt><dd>{{c.done.contact}}</dd>
+    </dl>
+    <div class="row">
+      <a class="btn primary" ng-href="{{data.myRequestsUrl}}">Track my request</a>
+      <a class="btn secondary" href="?id=nh_home">Back to catalog</a>
+    </div>
+  </div>
+
+  <!-- The form -->
+  <div class="sp item" ng-if="!data.isGuest && !c.done">
+    <section class="box mainbox">
+      <div class="itemhead">
+        <!-- The prototype's NeighborHub icon, drawn inline (no image upload needed) -->
+               <!-- The prototype's Request Assistance icon: hand holding a heart -->
+        <span class="ic" style="background:#EAF1FA">
+          <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 33c-9-6-14-10-14-16a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 6-5 10-14 16z" fill="#E5533D" stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M4 40h8v18H4z" fill="#0A3867" stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M12 42c5-1 9 0 13 3h9a3.5 3.5 0 0 1 0 7H24" fill="#F2C9A0" stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M12 56h22c4 0 7-2 10-4l12-8a3.6 3.6 0 0 0-4.5-5.6L40 45" fill="#F2C9A0" stroke="#0F2A4F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Request Assistance</h1>
+          <p class="muted" style="margin-top:4px">Get connected to help with job placement, food, housing or transportation.</p>
+        </div>
+      </div>
+      <div class="itemdesc">
+        <p>Tell us what you need and a NeighborHub coordinator will connect you with a local organization that can help, usually within two business days. Please do not include Social Security numbers, medical records or bank details. The "About you" questions are optional; they help us check whether a program fits you.</p>
+      </div>
+
+      <form class="form" id="nh-rf" novalidate ng-submit="c.submit()">
+        <div class="notice warn">Only share what we need to help you. Do not include Social Security numbers, medical records or bank details.</div>
+
+        <div class="q">
+          <label for="nh-cat" class="req">What kind of help do you need?</label>
+          <select class="field" id="nh-cat" style="max-width:420px" ng-model="c.f.category"
+                  ng-options="o.value as o.label for o in data.cats">
+            <option value="">-- None --</option>
+          </select>
+          <span class="help">Need something else? Choose the closest one and explain in the next box; a coordinator will point you in the right direction.</span>
+          <span class="err" ng-show="c.err.category">{{c.err.category}}</span>
+        </div>
+
+        <div class="q">
+          <label for="nh-short">In a few words, what do you need?</label>
+          <input class="field" id="nh-short" maxlength="120" placeholder="Groceries for my family this week" ng-model="c.f.short">
+        </div>
+
+        <div class="q">
+          <label for="nh-desc" class="req">Tell us a little more about your situation</label>
+          <textarea class="field" id="nh-desc" rows="4" ng-model="c.f.desc"></textarea>
+          <span class="err" ng-show="c.err.desc">{{c.err.desc}}</span>
+        </div>
+
+        <div class="q">
+          <span class="qlabel req" id="nh-urgl">How soon do you need help?</span>
+          <div class="radios" role="radiogroup" aria-labelledby="nh-urgl">
+            <label ng-repeat="u in data.urgency"><input type="radio" name="nh-urg" ng-model="c.f.how_soon" ng-value="u.value">{{u.label}}</label>
+          </div>
+          <span class="err" ng-show="c.err.how_soon">{{c.err.how_soon}}</span>
+        </div>
+
+        <div class="q">
+          <label for="nh-area" class="req">Where do you live?</label>
+          <select class="field" id="nh-area" style="max-width:420px" ng-model="c.f.area"
+                  ng-options="a.value as a.label for a in data.areas">
+            <option value="">-- None --</option>
+          </select>
+          <span class="err" ng-show="c.err.area">{{c.err.area}}</span>
+        </div>
+
+        <div class="q">
+          <span class="qlabel req" id="nh-cpl">How should we contact you?</span>
+          <div class="radios" role="radiogroup" aria-labelledby="nh-cpl">
+            <label ng-repeat="m in data.contact"><input type="radio" name="nh-cp" ng-model="c.f.contact" ng-value="m.value">{{m.label}}</label>
+          </div>
+        </div>
+
+        <div class="q" ng-if="c.f.contact !== 'email'">
+          <label for="nh-phone" class="req">Phone number</label>
+          <input class="field" id="nh-phone" inputmode="tel" placeholder="Example: 555-0101" style="max-width:260px" ng-model="c.f.phone">
+          <span class="err" ng-show="c.err.phone">{{c.err.phone}}</span>
+        </div>
+
+        <fieldset>
+          <legend><div class="fh">About you (optional)</div></legend>
+          <div class="fb">
+            <p class="help">These questions help us check whether a program fits you, for example an age range or an income limit. They are all optional. If you skip one, the organization reviews your referral instead. Never upload documents or share Social Security numbers here.</p>
+            <div class="two">
+              <div class="q">
+                <label for="nh-age">Your age</label>
+                <input class="field" id="nh-age" inputmode="numeric" ng-model="c.f.age">
+                <span class="help">Some programs are for certain ages.</span>
+                <span class="err" ng-show="c.err.age">{{c.err.age}}</span>
+              </div>
+              <div class="q">
+                <label for="nh-hh">How many people live in your home, including you?</label>
+                <input class="field" id="nh-hh" inputmode="numeric" ng-model="c.f.hh">
+                <span class="err" ng-show="c.err.hh">{{c.err.hh}}</span>
+              </div>
+              <div class="q">
+                <label for="nh-inc">About how much does your household earn per month, in dollars?</label>
+                <input class="field" id="nh-inc" inputmode="numeric" placeholder="Example: 2400" ng-model="c.f.inc">
+                <span class="help">An estimate is fine. Leave blank if you prefer; a partner will review.</span>
+                <span class="err" ng-show="c.err.inc">{{c.err.inc}}</span>
+              </div>
+              <div class="q">
+                <label for="nh-county">Do you live in Maple County?</label>
+                <select class="field" id="nh-county" ng-model="c.f.county">
+                  <option value="">-- None --</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="notice bad" ng-show="c.formErr" role="alert">Please fix the highlighted answers, then submit again.</div>
+        <div class="notice bad" ng-show="c.message" role="alert">{{c.message}}</div>
+      </form>
+    </section>
+
+    <aside class="box orderbox">
+      <button class="btn primary block" type="button" ng-disabled="c.busy" ng-click="c.submit()">
+        {{c.busy ? 'Submitting…' : 'Submit'}}
+      </button>
+      <dl>
+        <dt>Requested for</dt><dd>{{data.userName}}</dd>
+        <dt>Priority</dt><dd>{{c.priorityPreview()}}</dd>
+        <dt>Routed to</dt><dd>{{c.routePreview()}}</dd>
+        <dt>Typical response</dt><dd>Within 2 business days</dd>
+      </dl>
+      <p class="small muted">Need help right now? Call 211.</p>
+    </aside>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="va_branding_contact_menu">
+    <va_branding_contact_menu action="INSERT_OR_UPDATE">
+        <branding display_value="NeighborHub Hub-Bud">f6d04860d4e813107f44e11e9258ac43</branding>
+        <display_default_icon>true</display_default_icon>
+        <display_wait_time>true</display_wait_time>
+        <icon/>
+        <icon_hint/>
+        <label>Notification</label>
+        <order>1</order>
+        <sys_class_name>va_branding_contact_menu</sys_class_name>
+        <sys_created_by>tonieka.lloyd</sys_created_by>
+        <sys_created_on>2026-11-10 19:16:47</sys_created_on>
+        <sys_id>3c2104a0d4e813107f44e11e9258ace7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+        <sys_update_name>va_branding_contact_menu_3c2104a0d4e813107f44e11e9258ace7</sys_update_name>
+        <sys_updated_by>tonieka.lloyd</sys_updated_by>
+        <sys_updated_on>2026-11-10 19:16:47</sys_updated_on>
+        <type>Icon</type>
+        <value>notification</value>
+        <visible>true</visible>
+    </va_branding_contact_menu>
+</record_update>
