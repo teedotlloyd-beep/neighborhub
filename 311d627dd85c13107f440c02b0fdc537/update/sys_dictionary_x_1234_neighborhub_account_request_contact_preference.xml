@@ -2,7 +2,7 @@
     <sys_dictionary action="INSERT_OR_UPDATE" element="contact_preference" table="x_1234_neighborhub_account_request">
         <active>true</active>
         <array>false</array>
-        <attributes/>
+        <attributes>edge_encryption_enabled=true</attributes>
         <audit>false</audit>
         <calculation><![CDATA[(function calculatedFieldValue(current) {
 

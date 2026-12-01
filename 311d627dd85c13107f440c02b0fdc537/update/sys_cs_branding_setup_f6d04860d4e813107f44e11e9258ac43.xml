@@ -89,6 +89,6 @@
         <type_presence_delay>0</type_presence_delay>
         <unread_conversation_count_display_enabled>true</unread_conversation_count_display_enabled>
         <va_logo>9ff08c60d4e813107f44e11e9258ac3f</va_logo>
-        <va_profile display_value="Hub-Bud">1783d8a8d46c13107f44e11e9258ac3b</va_profile>
+        <va_profile display_value="">1783d8a8d46c13107f44e11e9258ac3b</va_profile>
     </sys_cs_branding_setup>
 </record_update>

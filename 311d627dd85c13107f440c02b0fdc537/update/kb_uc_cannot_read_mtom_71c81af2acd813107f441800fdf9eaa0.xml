@@ -15,6 +15,6 @@
         <sys_update_name>kb_uc_cannot_read_mtom_71c81af2acd813107f441800fdf9eaa0</sys_update_name>
         <sys_updated_by>thomas.pfister</sys_updated_by>
         <sys_updated_on>2026-11-05 19:49:56</sys_updated_on>
-        <user_criteria display_value="Guest User">734837a6c7a13010eadc357098c26091</user_criteria>
+        <user_criteria display_value="">734837a6c7a13010eadc357098c26091</user_criteria>
     </kb_uc_cannot_read_mtom>
 </record_update>

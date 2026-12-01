@@ -4,7 +4,7 @@
         <exclude_in_now_assist_genius_results>false</exclude_in_now_assist_genius_results>
         <exclude_in_regular_search>true</exclude_in_regular_search>
         <profile display_value="Now Assist in Virtual Agent - 1">243b7a5cd42013107f44e11e9258ac5d</profile>
-        <search_source display_value="Now Assist Topics">37cf281a77fcb110569156391e5a994e</search_source>
+        <search_source display_value="">37cf281a77fcb110569156391e5a994e</search_source>
         <sys_class_name>ais_search_profile_ais_search_source_m2m</sys_class_name>
         <sys_created_by>tonieka.lloyd</sys_created_by>
         <sys_created_on>2026-11-10 14:11:15</sys_created_on>

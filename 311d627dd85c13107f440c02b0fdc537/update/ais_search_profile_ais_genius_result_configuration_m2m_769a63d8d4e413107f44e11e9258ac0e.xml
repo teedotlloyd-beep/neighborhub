@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="ais_search_profile_ais_genius_result_configuration_m2m">
     <ais_search_profile_ais_genius_result_configuration_m2m action="INSERT_OR_UPDATE">
-        <genius_result_configuration display_value="Now Assist Actions">a17c66ef77b9f110be280d892c5a9986</genius_result_configuration>
+        <genius_result_configuration display_value="">a17c66ef77b9f110be280d892c5a9986</genius_result_configuration>
         <order>100</order>
         <profile display_value="Now Assist in Virtual Agent - 2">029aef98d4e413107f44e11e9258acaf</profile>
         <sys_class_name>ais_search_profile_ais_genius_result_configuration_m2m</sys_class_name>

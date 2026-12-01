@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="current" label="Record" language="en" table="var__m_sys_hub_flow_input_afd3b1beac5413107f441800fdf9ea9c">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>current</element>
+            <help/>
+            <hint/>
+            <label>Record</label>
+            <language>en</language>
+            <name>var__m_sys_hub_flow_input_afd3b1beac5413107f441800fdf9ea9c</name>
+            <plural/>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>tonieka.lloyd</sys_created_by>
+            <sys_created_on>2026-11-05 17:08:40</sys_created_on>
+            <sys_id>efd3b1beac5413107f441800fdf9eaab</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Record</sys_name>
+            <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="NeighborHub">311d627dd85c13107f440c02b0fdc537</sys_scope>
+            <sys_update_name>sys_documentation_var__m_sys_hub_flow_input_afd3b1beac5413107f441800fdf9ea9c_current_en</sys_update_name>
+            <sys_updated_by>tonieka.lloyd</sys_updated_by>
+            <sys_updated_on>2026-11-05 17:08:40</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

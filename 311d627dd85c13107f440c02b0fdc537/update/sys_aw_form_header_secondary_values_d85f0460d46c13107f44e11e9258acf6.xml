@@ -4,6 +4,7 @@
         <conditions/>
         <field>assigned_to</field>
         <form_header display_value="x_1234_neighborhub_assistance_request">49e00c60d4e813107f44e11e9258ac56</form_header>
+        <label/>
         <order>200</order>
         <roles/>
         <sys_class_name>sys_aw_form_header_secondary_values</sys_class_name>

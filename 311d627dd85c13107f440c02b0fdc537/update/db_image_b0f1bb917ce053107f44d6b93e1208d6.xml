@@ -33,13 +33,13 @@
         <image_width>256</image_width>
         <size_bytes>15709</size_bytes>
         <size_compressed>11341</size_compressed>
-        <state/>
+        <state>available</state>
         <sys_created_by>tonieka.lloyd</sys_created_by>
         <sys_created_on>2026-11-13 20:44:56</sys_created_on>
         <sys_id>a912ff917ce053107f44d6b93e1208a0</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_updated_by>tonieka.lloyd</sys_updated_by>
-        <sys_updated_on>2026-11-13 20:44:57</sys_updated_on>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_updated_by>guest</sys_updated_by>
+        <sys_updated_on>2026-12-01 02:02:25</sys_updated_on>
         <table_name>ZZ_YYdb_image</table_name>
         <table_sys_id>b0f1bb917ce053107f44d6b93e1208d6</table_sys_id>
     </sys_attachment>

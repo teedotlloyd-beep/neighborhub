@@ -20,7 +20,7 @@
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>
-        <super_class display_value="Task" name="task">24a46ebf292103107f44f3a98c1824ce</super_class>
+        <super_class display_value="Task" name="task">1521b6f78c5103100a22deb6dd2b4e61</super_class>
         <sys_class_name>sys_db_object</sys_class_name>
         <sys_created_by>thomas.pfister</sys_created_by>
         <sys_created_on>2026-11-02 19:17:09</sys_created_on>
