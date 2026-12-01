@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="28886644f02093107f449a66c6df224d" label="Account Request" max_length="40" name="x_1234_neighborhub_account_request" type="collection">
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="First Name" max_length="40" name="first_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Agreed to Terms" max_length="40" name="agreed_to_terms" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Service Area" max_length="32" name="service_area" reference="x_1234_neighborhub_service_area" type="reference"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Household Size" max_length="40" name="household_size" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Resident of Maple County" max_length="40" name="resident_of_maple_county" type="boolean"/>
+        <element label="Failure Reason" max_length="255" name="failure_reason" type="string"/>
+        <element label="Client IP" max_length="45" name="client_ip" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Created"/>
+                <element inactive_on_update="false" label="Failed"/>
+                <element inactive_on_update="false" label="Duplicate"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Age" max_length="40" name="age" type="integer"/>
+        <element label="Last Name" max_length="40" name="last_name" type="string"/>
+        <element label="Created From" max_length="40" name="created_from" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" default="Email" label="Contact Preference" max_length="40" name="contact_preference" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Email"/>
+                <element inactive_on_update="false" label="Phone call"/>
+                <element inactive_on_update="false" label="Text message"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Monthly Income" max_length="40" name="monthly_income" type="integer"/>
+        <index name="index">
+            <element name="service_area"/>
+        </index>
+        <index name="index2">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

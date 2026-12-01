@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="all_tables.text_index_translations=true,no_table_trace=true,update_synch=true" audit="true" create_roles="admin" db_object_id="ab103a738c1103100a22deb6dd2b4ebb" extends="sys_metadata" label="Access Control" max_length="40" name="sys_security_acl" text_index="true" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Role" max_length="40" name="u_role" type="string"/>
+    </element>
+</database>

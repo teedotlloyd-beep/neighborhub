@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="a82ba06ed4d813107f44152a835c52d8" extends="sys_import_set_row" label="NH Story Referrals" max_length="40" name="x_1234_neighborhub_nh_story_referrals" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=short_description" label="short_description" max_length="58" name="u_short_description" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=suggested_resources" label="suggested_resources" max_length="40" name="u_suggested_resources" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=community_resource" label="community_resource" max_length="40" name="u_community_resource" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=state" label="state" max_length="40" name="u_state" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=resident" label="resident" max_length="40" name="u_resident" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=decision" label="decision" max_length="40" name="u_decision" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=decided_by" label="decided_by" max_length="40" name="u_decided_by" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=assistance_request" label="assistance_request" max_length="40" name="u_assistance_request" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=assigned_to" label="assigned_to" max_length="40" name="u_assigned_to" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=decision_reasons" label="decision_reasons" max_length="109" name="u_decision_reasons" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=partner" label="partner" max_length="40" name="u_partner" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=outcome_notes" label="outcome_notes" max_length="71" name="u_outcome_notes" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=active" label="active" max_length="40" name="u_active" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=correlation_id" label="correlation_id" max_length="40" name="u_correlation_id" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=outcome" label="outcome" max_length="40" name="u_outcome" type="string"/>
+    </element>
+</database>

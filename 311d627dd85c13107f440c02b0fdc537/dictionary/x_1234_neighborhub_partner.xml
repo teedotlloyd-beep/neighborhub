@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="32b23a3dd89c13107f440c02b0fdc531" label="Partner" max_length="40" name="x_1234_neighborhub_partner" type="collection">
+        <element label="Notes" max_length="1000" name="notes" type="string"/>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="True" label="Active" max_length="255" name="active" type="boolean"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Service Area" mandatory="true" max_length="32" name="service_area" reference="x_1234_neighborhub_service_area" type="reference"/>
+        <element label="Hours" max_length="100" name="hours" type="string"/>
+        <element label="Contact Name" max_length="40" name="contact" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Staff Group" max_length="32" name="staff_group" reference="sys_user_group" type="reference"/>
+        <element label="Website" max_length="1024" name="website" type="url"/>
+        <element label="Email" max_length="100" name="email" type="string"/>
+        <element label="Verified Date" max_length="40" name="verified_date" type="glide_date"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Contact Name" max_length="80" name="contact_name" type="string"/>
+        <index name="index">
+            <element name="service_area"/>
+        </index>
+        <index name="index2">
+            <element name="staff_group"/>
+        </index>
+    </element>
+</database>

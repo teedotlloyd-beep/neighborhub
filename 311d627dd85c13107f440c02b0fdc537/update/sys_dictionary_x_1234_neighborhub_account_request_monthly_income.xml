@@ -53,7 +53,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>thomas.pfister</sys_created_by>
         <sys_created_on>2026-11-09 20:01:13</sys_created_on>
-        <sys_id>f8a14b00f02493107f449a66c6df22bb</sys_id>
         <sys_name>Monthly Income</sys_name>
         <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
         <sys_policy/>

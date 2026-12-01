@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="a5547631d8dc13107f440c02b0fdc533" extends="task" label="Referral" max_length="40" name="x_1234_neighborhub_referral" type="collection">
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Resource" mandatory="true" max_length="32" name="resource" reference="x_1234_neighborhub_resource" reference_qual="javascript: var q = 'active=true^nameNOT LIKER-0'; if (current.request.category) { q += '^category=' + current.request.category; } q;" type="reference" use_reference_qualifier="advanced"/>
+        <element label="Decision Reasons" max_length="1000" name="decision_reasons" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Partner" max_length="32" name="partner" reference="x_1234_neighborhub_partner" type="reference"/>
+        <element default="javascript:new GlideDate().getValue()" label="Referral Date" max_length="255" name="referral_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Decision" max_length="40" name="decision" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="0" value="approved"/>
+                <element inactive_on_update="false" label="Not approved" sequence="3" value="denied"/>
+                <element inactive_on_update="false" label="Being checked" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="Waiting for the partner" sequence="2" value="partner_review"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Request" mandatory="true" max_length="32" name="request" reference="x_1234_neighborhub_assistance_request" type="reference"/>
+        <element default="javascript:var fu = new GlideDateTime(); fu.addDaysUTC(7); fu.getValue();" label="Follow-Up Date" max_length="255" name="follow_up_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true,no_sort=true,slushbucket_ref_no_expand=true" label="Suggested Resources" max_length="1024" name="suggested_resources" reference="x_1234_neighborhub_resource" type="glide_list"/>
+        <element attributes="edge_encryption_enabled=true" choice="1" label="Decided by" max_length="255" name="decided_by" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Automatic" sequence="0" value="automatic"/>
+                <element inactive_on_update="false" label="Partner" sequence="1" value="partner"/>
+                <element inactive_on_update="false" label="Coordinator" sequence="2" value="coordinator"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Overdue" max_length="255" name="overdue" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Outcome" max_length="40" name="outcome" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Connected to services" sequence="0" value="connected"/>
+                <element inactive_on_update="false" label="Waitlisted" sequence="1" value="waitlisted"/>
+                <element inactive_on_update="false" label="Partner unable to help" sequence="3" value="partner_unable"/>
+                <element inactive_on_update="false" label="Resident did not respond" sequence="2" value="no_response"/>
+                <element inactive_on_update="false" label="Not eligible" sequence="4" value="not_eligible"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="False" label="Follow-up Overdue" max_length="255" name="follow_up_overdue" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Resident" mandatory="true" max_length="32" name="resident" reference="sys_user" type="reference"/>
+    </element>
+</database>

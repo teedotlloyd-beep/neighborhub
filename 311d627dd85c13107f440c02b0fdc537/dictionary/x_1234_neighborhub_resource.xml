@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="be03367dd89c13107f440c02b0fdc5c7" label="Resource" max_length="40" name="x_1234_neighborhub_resource" type="collection">
+        <element attributes="edge_encryption_enabled=true" default="False" label="Must Live in Service Area" max_length="40" name="must_live_in_service_area" type="boolean"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Category" mandatory="true" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Housing assistance" sequence="2" value="housing"/>
+                <element inactive_on_update="false" label="Food assistance" sequence="0" value="food"/>
+                <element inactive_on_update="false" label="Job placement" sequence="1" value="job_placement"/>
+                <element inactive_on_update="false" label="Transportation" sequence="3" value="transportation"/>
+            </choice>
+        </element>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element label="Website" max_length="1024" name="website" type="url"/>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Maximum Age" max_length="40" name="maximum_age" type="integer"/>
+        <element label="Hours" max_length="255" name="hours" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Decision" max_length="40" name="decision" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="unsucessful" sequence="3" value="unsucessful"/>
+                <element inactive_on_update="false" label="not approved" sequence="1" value="not_approved"/>
+                <element inactive_on_update="false" label="completed" sequence="2" value="completed"/>
+                <element inactive_on_update="false" label="approved" sequence="0" value="approved"/>
+            </choice>
+        </element>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string"/>
+        <element label="Verified Date" max_length="40" name="verified_date" type="glide_date"/>
+        <element attributes="edge_encryption_enabled=true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element display="true" label="Name" mandatory="true" max_length="120" name="name" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="False" label="Must Live in Maple County" max_length="255" name="county_only" type="boolean"/>
+        <element label="Address" max_length="255" name="address" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Minimum Age" max_length="40" name="minimum_age" type="integer"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Provider" mandatory="true" max_length="32" name="provider" reference="x_1234_neighborhub_partner" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Income Limit" max_length="40" name="income_limit" type="integer"/>
+        <element label="Description" max_length="4000" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" choice="3" label="Eligibility Type" mandatory="true" max_length="40" name="eligibility_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Open to everyone" sequence="0" value="open_access"/>
+                <element inactive_on_update="false" label="Program rules apply" sequence="2" value="program_specific"/>
+                <element inactive_on_update="false" label="Income-based" sequence="1" value="needs_based"/>
+            </choice>
+        </element>
+        <element attributes="edge_encryption_enabled=true" default="False" label="Partner Review" max_length="255" name="partner_review" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Partner" mandatory="true" max_length="32" name="partner" reference="x_1234_neighborhub_partner" type="reference"/>
+        <element label="Documents Needed" max_length="500" name="documents_needed" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Service Area" mandatory="true" max_length="32" name="service_area" reference="x_1234_neighborhub_service_area" type="reference"/>
+        <element label="Notes" max_length="1000" name="notes" type="string"/>
+        <index name="index">
+            <element name="partner"/>
+        </index>
+        <index name="index2">
+            <element name="provider"/>
+        </index>
+        <index name="index3">
+            <element name="service_area"/>
+        </index>
+    </element>
+</database>

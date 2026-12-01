@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="21003e75d89c13107f440c02b0fdc56c" label="Service Area" max_length="40" name="x_1234_neighborhub_service_area" type="collection">
+        <element attributes="edge_encryption_enabled=true" choice="3" display="true" label="Name" mandatory="true" max_length="100" name="name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Riverbend" sequence="3" value="riverbend"/>
+                <element inactive_on_update="false" label="Pine Ridge" sequence="6" value="pine_ridge"/>
+                <element inactive_on_update="false" label="Maple City - Eastside" sequence="2" value="maple_eastside"/>
+                <element inactive_on_update="false" label="Oak Hollow" sequence="5" value="oak_hollow"/>
+                <element inactive_on_update="false" label="Maple City - Downtown" sequence="1" value="maple_downtown"/>
+                <element inactive_on_update="false" label="Countywide (all of Maple County)" sequence="0" value="countywide_all_of_maple_county"/>
+                <element inactive_on_update="false" label="Cedar Grove" sequence="4" value="cedar_grove"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+    </element>
+</database>

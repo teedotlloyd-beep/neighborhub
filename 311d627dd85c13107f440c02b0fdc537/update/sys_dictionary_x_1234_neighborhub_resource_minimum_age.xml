@@ -48,7 +48,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>thomas.pfister</sys_created_by>
         <sys_created_on>2026-11-04 20:08:54</sys_created_on>
-        <sys_id>7d83d5e6d45053107f44152a835c52ec</sys_id>
         <sys_name>Minimum Age</sys_name>
         <sys_package display_value="NeighborHub" source="x_1234_neighborhub">311d627dd85c13107f440c02b0fdc537</sys_package>
         <sys_policy/>
