@@ -6,7 +6,7 @@ Capstone project for the **RiseUp with ServiceNow Professionals Program** (prese
 
 > All people, organizations and data in this project are fictional. Maple County, its 12 partner organizations and its 31 programs were created for the demo.
 
-![Portal home](screenshots/01-portal-home.png)
+![Portal home](screenshots/01-nbh-portal-home.png)
 
 ## The problem
 
@@ -66,8 +66,9 @@ Everything is native ServiceNow.
 
 | | |
 |---|---|
-| ![Resident Help and Hub-Bud](screenshots/02-resident-help-and-hub-bud.png) **Resident Help articles and Hub-Bud chat** | ![My Requests](screenshots/03-my-requests-and-referrals.png) **My Requests with referral decisions** |
-| ![Guided tour](screenshots/04-welcome-guided-tour.png) **Guided tour for new residents** | ![Impact dashboard](screenshots/05-impact-dashboard.png) **Impact dashboard for leadership** |
+| ![Resident Help and Hub-Bud](screenshots/04-nbh-resident-help-and-hub-hub-chat.png) **Resident Help articles and Hub-Bud chat** | ![My Requests](screenshots/02-nbh-my-requests-and-referrals.png) **My Requests with referral decisions** |
+| ![Guided tour](screenshots/03-nbh-welcome-guided-tour.png) **Guided tour for new residents** | ![Impact dashboard](screenshots/07-nbh-impact-dashboard.png) **Impact dashboard for leadership** |
+| ![Community Resources](screenshots/05-nbh-community-resources.png) **Community Resources** | ![Coordinator queue](screenshots/06-nbh-assigned-to-coordinator.png) **Requests assigned to a coordinator** |
 
 ## Challenges and what we did
 
